@@ -9,11 +9,11 @@ and perform downstream analysis such as motif discovery and pathway analysis.**
 
 >>Answers to marked questions with a 'Q', are for you to explore different output files, you do not need to include them in the report
 
-_Due to limit in time, you won't be running some analysis, but rather interpreting th_e results. These analyses can be performed using a web server (Galaxy, for instance), where you can choose an array of tools to produce the same output files you will be provided with. Throughout the practical, we include the command lines we have used in a linux environment to generate the output files._
+_Due to limit in time, you won't be running some analysis, but rather interpreting the results. These analyses can be performed using a web server (Galaxy, for instance), where you can choose an array of tools to produce the same output files you will be provided with. Throughout the practical, we include the command lines we have used in a linux environment to generate the output files._
 
 ##The Data
 
-CTCF is a transcription factor (TF) encoded by the `CTCF` gene. 
+CTCF is a transcription factor (TF) encoded by the _CTCF_ gene. 
 Among other things, CTCF is involved in the regulation of transcription, chromatin architecture and RNA splicing. 
 
 CTCF binds to DNA where this consensus sequence is present:  CCGCGNGGNGGCAG.  
