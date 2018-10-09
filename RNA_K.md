@@ -59,5 +59,11 @@ Sort the data by the last column "padj" and look at the 10 most significant gene
 ```
 head(resTC[order(resTC$padj),], 10)
 ```
-
-
+We can make a plot looking at differences between groups for a certain gene over the time course.
+``` 
+libary(ggplot2)
+fiss <- plotCounts(ddsTC, which(resTC$symbol=="urg1"),
+intgroup = c("minute","strain"), returnData = TRUE)
+ggplot(fiss,
+aes(x = as.numeric(minute), y = count, color = strain, group = strain)) +
+geom_point() + geom_smooth(se = FALSE, method = "loess") + scale_y_log10()
