@@ -47,7 +47,7 @@ res <-results(dds,name="strain_mut_vs_wt")
 ```
 Add symbol name to results table and sort by adjusted p-value (adjusted for multiple tests). Look at the most differentially expressed genes:
 ```
-res$symbol <- mcols(dds)$symbol
+res$symbol <- mcols(dds$symbol)
 head(res[order(res$padj),], 10)
 ```
 
