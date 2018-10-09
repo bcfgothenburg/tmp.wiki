@@ -34,6 +34,14 @@ Use samtools to index the files. You need to have an index for your alignmentfil
 
 ## Displaying the alignment file 
 
-Samtools is a great tool for 
+Samtools is a great tool for working with your alignment file. Create an index for all your reference bam files. 
+
+
 
 ## Parasite search
+
+From the human alignmentfile extract the unmapped reads and convert the unmapped reads to a fasta. 
+Tips, you can use samtools for extracting the reads and awk to create the fasta file. 
+
+Download the reference genome together with the gff annotation from this page  
+https://www.ncbi.nlm.nih.gov/genome/?term=txid5671[orgn]
