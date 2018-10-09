@@ -51,8 +51,13 @@ points after time 0 showed a strain-specific effect. Note therefore that this wi
 ddsTC <- DESeq(ddsTC, test="LRT", reduced = ~ strain + minute)
 resTC <- results(ddsTC)
 ```
-
-
-
+Add information about gene symbol to the results table:
+```
+resTC$symbol <- mcols(ddsTC)$symbol
+```
+Sort the data by the last column "padj" and look at the 10 most significant genes
+```
+head(resTC[order(resTC$padj),], 10)
+```
 
 
