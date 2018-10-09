@@ -13,19 +13,20 @@ Load DESeq2 and the dataset "fission" into R
 library(DESeq2)
 library("fission")
 data("fission")  #load specified dataset
+
 ```
 type:
 ```
 fission
 ```
-and then:
-```
-colData(fission)
-```
+>Q What information do you have in the columns of the dataset fission?
+>Q How many genes are there in the dataset?
 
-From this information answer the following questions:
->Q 
-
+and then find out some more about the column data:
+```
+data.frame(colData(fission))
+```
+>Q At how many time-points did they check the expression?
 
 
 
