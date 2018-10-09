@@ -1,14 +1,39 @@
-# Sequence processing
+### Analysis of next generation sequencing data
+<hr>
 
-dsfdsfsd
+In this section, you will follow the typical steps in the preprocessing of RNAseq data and interpret the resulting files.
 
-`fhfdgdfgdgdf`
+## Sequencing QC 
 
-## gfhfg
+We will start by looking at the quality of the sequencing data. [FastQC] 
+(http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
 
-# Differential Expression
+Run Fastqc on all samples, then Merge the reports using multiqc. Open the html report created from multiqc and inspect it. 
 
-In this exercise you will use an example dataset that you can download from bioconductor.
-In the R terminal type:
-`source("https://bioconductor.org/biocLite.R")`\
-`biocLite("fission")`
+>Q. How is the overall quality? What are your thoughts of the failed sequence duplication levels? 
+
+## QC Filtering 
+
+There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
+possible adapters left, etc. [Trim Galore!](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
+offers both quality and adapter trimming as well as quality control. 
+
+>Q. Give me the command on how to run trimGalore for your samples, make sure that you output a fastqc report for each samples. 
+
+Have a look at the quality of the trimmed reads using the mutiqc report. 
+
+>Q. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!
+
+## Mapping 
+
+Now that you have made sure that you have a good quality filtered dataset to continue with you can continue with the mapping. You need to go for an splice aware aligner that can handle the structure of RNA-seq. 
+
+>Q. Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment is sortedbycoordinates. 
+
+Use samtools to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
+
+## Displaying the alignment file 
+
+Samtools is a great tool for 
+
+## Parasite search
