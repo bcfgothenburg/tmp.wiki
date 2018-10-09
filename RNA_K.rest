@@ -1,29 +1,18 @@
----------------------
-B17-051 Metagenomics
----------------------
+------------------
+Differential Expression
+------------------
 
-Testing out different parameters to benchmark the metagenomics pipeline. 
+In this exercise you will use an example dataset that you can download from bioconductor. In the R terminal type: 
 
-We did not find that many HBV virus as we thought that we would. Next step is to look directy on the reads to see if w
-e have HBV in them. 
+::
+	source("https://bioconductor.org/biocLite.R")
+	biocLite("fission")
+:
+In this example yeast was exposed to oxidative stress, and half of the samples contained a deletion of the gene *atf21*. 
 
-Critical assessment of metagenome interpretation, a benchmark of metagenomics software
-----------------------------------------------------------------------------------------
-CAMI - critical assessment of metagenome interpretation
-
-Assembly: 
-
-* Overall performance, best MEGAHIT and Minia, worst was Ray. 
-* Closely related genomes, For closely related genomes MEGAHIT performed the best, still not very good though. 
-* Assemblers using multiple k-mers performes better (Minia, MEGAHIT and Meraga) than single k-mers.
-
-Binning:
-
-* genome binning and taxanomic binning 
-
-Links
---------
-
-For pathfinder outputs
-
-http://medstore.sahlgrenska.gu.se:8008/PathFinder/
+Load DESeq2 and the dataset "fission" into R
+::
+	library(DESeq2)
+	library("fission")
+	data("fission")  #load specified dataset
+:
