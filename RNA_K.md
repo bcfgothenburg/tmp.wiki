@@ -38,6 +38,12 @@ all(colnames(fission) == rownames(colData(fission)))
 ```
 >Q Are they in the same order?
 
+We will first use a simple design where we just compare mutants and wild type not taken into account differences at specific time points:
+```
+dds <- DESeqDataSet(fission, design=~ strain)
+dds = DESeq(dds, betaPrior=FALSE)
+resultsNames(dds)
+```
 Now we will use a design formula that models the strain difference at time 0, the difference
 over time, and any strain-specific differences over time (the interaction term strain:minute ).
 ```
