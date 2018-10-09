@@ -36,6 +36,8 @@ colnames(fission)
 rownames(colData(fission))
 all(colnames(fission) == rownames(colData(fission)))
 ```
+>Q Are they in the same order?
+
 Now we will use a design formula that models the strain difference at time 0, the difference
 over time, and any strain-specific differences over time (the interaction term strain:minute ).
 ```
