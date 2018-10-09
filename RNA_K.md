@@ -34,7 +34,7 @@ Look at all colnames and compare to colData rows.
 ```
 colnames(fission)
 rownames(colData(fission))
+all(colnames(fission) == rownames(colData(fission)))
 ```
-
 
 
