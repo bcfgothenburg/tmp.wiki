@@ -26,8 +26,15 @@ and then find out some more about the column data:
 ```
 data.frame(colData(fission))
 ```
->Q At how many time-points did they check the expression?
+>Q At how many time-points was the expression measured?
 
+Remember it is important that the samples IDs are in the same order in colData and in the dataset.
+Look at all colnames and compare to colData rows.
+
+```
+colnames(fission)
+rownames(colData(fission))
+```
 
 
 
