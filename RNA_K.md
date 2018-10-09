@@ -36,5 +36,21 @@ colnames(fission)
 rownames(colData(fission))
 all(colnames(fission) == rownames(colData(fission)))
 ```
+Now we will use a design formula that models the strain difference at time 0, the difference
+over time, and any strain-specific differences over time (the interaction term strain:minute ).
+```
+ddsTC <- DESeqDataSet(fission, ~ strain + minute + strain:minute)
+```
+Then perform a likelihood ratio test, where we remove the strain-specific
+differences over time. Genes with small p values from this test are those which at one or more time
+points after time 0 showed a strain-specific effect. Note therefore that this will not give small p values to genes that moved up or down over time in the same way in both strains.
+
+```
+ddsTC <- DESeq(ddsTC, test="LRT", reduced = ~ strain + minute)
+resTC <- results(ddsTC)
+```
+
+
+
 
 
