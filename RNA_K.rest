@@ -1,0 +1,29 @@
+---------------------
+B17-051 Metagenomics
+---------------------
+
+Testing out different parameters to benchmark the metagenomics pipeline. 
+
+We did not find that many HBV virus as we thought that we would. Next step is to look directy on the reads to see if w
+e have HBV in them. 
+
+Critical assessment of metagenome interpretation, a benchmark of metagenomics software
+----------------------------------------------------------------------------------------
+CAMI - critical assessment of metagenome interpretation
+
+Assembly: 
+
+* Overall performance, best MEGAHIT and Minia, worst was Ray. 
+* Closely related genomes, For closely related genomes MEGAHIT performed the best, still not very good though. 
+* Assemblers using multiple k-mers performes better (Minia, MEGAHIT and Meraga) than single k-mers.
+
+Binning:
+
+* genome binning and taxanomic binning 
+
+Links
+--------
+
+For pathfinder outputs
+
+http://medstore.sahlgrenska.gu.se:8008/PathFinder/
