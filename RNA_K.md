@@ -15,9 +15,13 @@ library("fission")
 data("fission")  #load specified dataset
 ```
 type:
-`fission`
-anf then:
-`colData(fission)`
+```
+fission
+```
+and then:
+```
+colData(fission)
+```
 
 From this information answer the following questions:
 >Q 
@@ -26,14 +30,3 @@ From this information answer the following questions:
 
 
 
-
-
-::	
-	fission
-
-then:
-
-::	
-	colData(fission)
-
-From this information answer the following questions:
