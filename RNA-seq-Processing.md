@@ -54,10 +54,9 @@ for i in *bam; do samtools view -f 68 $i | awk '{print "@"$1"\n"$10"\n+\n"$11}' 
 To save time the alignments have already been done using the command below. 
 
 ´´´
-# Creating the index 
 STAR --runMode genomeGenerate --genomeDir STAR_2.5.2b_Leishmania_infantum_JPCM5/ --genomeFastaFiles GCF_000002875.2_ASM287v2_genomic.fna --sjdbGTFfile GCF_000002875.2_ASM287v2_genomic.gff 
 ...
-# Runnning the alignment 
+
 STAR --runThreadN 16 --genomeDir STAR_2.5.2b_Leishmania_infantum_JPCM5/ --readFilesIn VL1Aligned.sortedByCoord.out.fastq --outFileNamePrefix VL1Aligned.sortedByCoord.out.fastq_Leishmania_infantum_JPCM5 --outSAMtype BAM SortedByCoordinate --sjdbGTFfile GCF_000002875.2_ASM287v2_genomic.gff 
 
 ```
