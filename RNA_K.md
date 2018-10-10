@@ -50,9 +50,19 @@ Add symbol name to results table and sort by adjusted p-value (adjusted for mult
 res$symbol <- mcols(dds)$symbol
 head(res[order(res$padj),], 10)
 ```
+>Q Is the deleted gene among gene among the differentially expressed? 
+>Q What could be the reason for that?
 
-Now we will use a design formula that models the strain difference at time 0, the difference
-over time, and any strain-specific differences over time (the interaction term strain:minute ).
+Now make a PCA in three different ways:
+```
+plotPCA( vsd, intgroup = c( "strain"))
+plotPCA( vsd, intgroup = c( "strain", "time"))
+plotPCA( vsd, intgroup = c( "strain","replicate"))
+
+```
+>Q Try to analyse the plots. What can you conclude about the data? 
+
+Now we will try another design formula that models the strain difference at time 0, the difference over time, and any strain-specific differences over time (the interaction term strain:minute ).
 ```
 ddsTC <- DESeqDataSet(fission, ~ strain + minute + strain:minute)
 ```
