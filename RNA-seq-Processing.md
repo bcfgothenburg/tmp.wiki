@@ -36,16 +36,20 @@ Use samtools to index the files. You need to have an index for your alignmentfil
 
 Samtools is a great tool for working with your alignment file. Create an index for one of your samples. 
 
-
 ## Parasite search
 
-From the human alignmentfile extract the unmapped reads and convert the unmapped reads to a fasta. 
-Tips, you can use samtools for extracting the reads and awk to create the fasta file. 
+From the human alignmentfile extract the unmapped first in pair reads and convert the unmapped reads to a fastq file. 
+Tips, you can use samtools view with the proper flag for extracting the reads and awk to create the fastq file.  
+
+for i in *bam; do samtools view -f 68 $i | awk '{print "@"$1"\n"$10"\n+\n"$11}' > ${i%.bam}.fastq; done
+
+>Q. How many unmapped sequences for the first in pair are there for sample VL1?
 
 Download the reference genome together with the gff annotation from this page  
 https://www.ncbi.nlm.nih.gov/genome/?term=txid5671[orgn]
 
 Create an STAR index file for your Leishmania infantum Reference 
 
-`time STAR --runMode genomeGenerate --genomeFastaFiles GCF_000002875.2_ASM287v2_genomic.fna --sjdbGTFfile GCF_000002875.2_ASM287v2_genomic.gff --genomeDir STAR_2.5.2b_Leishmania_infantum_JPCM5/`
+time STAR --runMode genomeGenerate --genomeFastaFiles GCF_000002875.2_ASM287v2_genomic.fna --sjdbGTFfile GCF_000002875.2_ASM287v2_genomic.gff --genomeDir STAR_2.5.2b_Leishmania_infantum_JPCM5/
 
+Run Star for one
