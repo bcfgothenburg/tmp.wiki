@@ -41,14 +41,14 @@ all(colnames(fission) == rownames(colData(fission)))
 We will first use a simple design where we just compare mutants and wild type not taken into account differences at specific time points:
 ```
 dds <- DESeqDataSet(fission, design=~ strain)
-dds = DESeq(dds, betaPrior=FALSE)
+dds = DESeq(dds)
 resultsNames(dds)
 res <-results(dds,name="strain_mut_vs_wt")
 ```
-Add symbol name to results table and sort by adjusted p-value (adjusted for multiple tests). Look at the most differentially expressed genes:
+Add symbol name to results table and sort by adjusted p-value (adjusted for multiple tests). Look at the 20 most differentially expressed genes:
 ```
-res$symbol <- mcols(dds$symbol)
-head(res[order(res$padj),], 10)
+res$symbol <- mcols(dds)$symbol
+head(res[order(res$padj),], 20)
 ```
 
 Now we will use a design formula that models the strain difference at time 0, the difference
