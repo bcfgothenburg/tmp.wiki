@@ -74,7 +74,7 @@ head(resTC[order(resTC$padj),], 10)
 ```
 We can make a plot looking at differences between groups for a certain gene over the time course.
 ``` 
-libary(ggplot2)
+library(ggplot2)
 fiss <- plotCounts(ddsTC, which(resTC$symbol=="urg1"),
 intgroup = c("minute","strain"), returnData = TRUE)
 ggplot(fiss,
