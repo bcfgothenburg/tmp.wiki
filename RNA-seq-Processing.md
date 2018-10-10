@@ -39,6 +39,7 @@ Samtools is a great tool for working with your alignment file. Create an index f
 ## Parasite search
 
 From the human alignmentfile extract the unmapped first in pair reads and convert the unmapped reads to a fastq file. 
+
 Tips, you can use samtools view with the proper flag for extracting the reads and awk to create the fastq file.  
 
 for i in *bam; do samtools view -f 68 $i | awk '{print "@"$1"\n"$10"\n+\n"$11}' > ${i%.bam}.fastq; done
