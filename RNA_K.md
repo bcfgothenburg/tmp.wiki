@@ -1,5 +1,51 @@
 # Differential Expression
 
+Load the program DESeq2 and read the count data "Para_samples.txt" and information about the samples
+
+```
+library(DESeq2)
+counts <- read.delim("counts_para.txt")
+samples.txt <-read.delim("Para_samples.txt")
+samples # look at samples
+samples$patient <-as.factor(samples$patient) # make sure patient number is not numeric
+
+```
+First run the following design:
+```
+ds <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~treatment)
+dst <- DESeq(ds)
+coldata(ds) # check data
+resultsNames(dat) # check results
+resDPN <-results(dst,name="treatment_DPN_vs_Control")
+head(resDPN[order(resDPN$padj),], 10) # look at 10 most associated for DPN treatment
+```
+>Q Do you find any significantly differentially expressed genes?
+
+Now transform the data using varianceStabilizingTransformation in a form that make it more suitable for clustering and visualisation (Blind means the dispersion will not be recalculated). Then plot the results of a Principal Component Analysis:
+
+```
+vsd <- vst(dst, blind = FALSE)
+plotPCA( vsdPara, intgroup = c( "patient", "treatment"))
+
+```
+
+
+ddsPara <- DESeqDataSet(parathyroidGenesSE, design = ~ patient + treatment)
+ddsPara <- DESeq(ddsPara)
+
+
+vsdPara <- vst(ddPara, blind=FALSE)
+plotPCA( vsd, intgroup = c( "patient", "treatmemt"))
+resPara <-results(ddsPara,name="treatment_DPN_vs_Control")
+head(resPara[order(resPara$padj),], 10)
+
+```
+You can also check differences between the two treatments DPN and OHT using the contrast argument:
+
+```
+DPN_OHT<-results(ddsPara,contrast=c("treatment","DPN","OHT"))
+head(DPN_OHT[order(DPN_OHT$padj),], 10)
+```
 In this exercise you will use an example dataset that you can download from bioconductor. In the R terminal type:
 ```
 source("https://bioconductor.org/biocLite.R")
@@ -53,9 +99,9 @@ head(res[order(res$padj),], 10)
 >Q Is the gene known to be affected among the differentially expressed? 
 >Q What could be the reason for that?
 
-Now we will transform data in a form that make it more suitable for clustering and imaging:
+Now we will transform data in a form that make it more suitable for clustering and visualisation:
 
-vsd <- varianceStabilizingTransformation(dds)
+vsd <- varianceStabilizingTransformation(dds, blind = FALSE)
 Now make a PCA in three different ways:
 ```
 plotPCA( vsd, intgroup = c( "strain"))
