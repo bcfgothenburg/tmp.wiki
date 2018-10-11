@@ -15,17 +15,17 @@ First run the following design:
 ds <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~treatment)
 dst <- DESeq(ds)
 data.frame(colData(ds)) # check data
-resultsNames(ds) # check results
+resultsNames(dst) # check results
 resDPN <-results(dst,name="treatment_DPN_vs_Control")
 head(resDPN[order(resDPN$padj),], 10) # look at 10 most associated for DPN treatment
 ```
->Q Do you find any significantly differentially expressed genes?
+>Q Do you find any significantly (padj < 0.05) differentially expressed genes?
 
 Now transform the data using varianceStabilizingTransformation in a form that make it more suitable for clustering and visualisation (Blind means the dispersion will not be recalculated). Then plot the results of a Principal Component Analysis:
 
 ```
 vsd <- vst(dst, blind = FALSE)
-plotPCA( vsdPara, intgroup = c( "patient", "treatment"))
+plotPCA( vsd, intgroup = c( "patient", "treatment"))
 
 ```
 
@@ -40,12 +40,14 @@ resDPN_paired <-results(dsp,name="treatment_DPN_vs_Control")
 head(resDPN_paired[order(resDPN_paired$padj),], 10)
 
 ```
+>Q Do you find any significant DEG now when using this paired design instead?
 You can also check differences between the two treatments DPN and OHT using the contrast argument:
 
 ```
 DPN_OHT<-results(dsp,contrast=c("treatment","DPN","OHT"))
 head(DPN_OHT[order(DPN_OHT$padj),], 10)
 ```
+
 
 Make a heat map??
 
