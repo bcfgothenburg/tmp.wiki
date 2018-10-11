@@ -14,7 +14,7 @@ First run the following design:
 ```
 ds <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~treatment)
 dst <- DESeq(ds)
-coldata(ds) # check data
+data.frame(colData(ds)) # check data
 resultsNames(ds) # check results
 resDPN <-results(dst,name="treatment_DPN_vs_Control")
 head(resDPN[order(resDPN$padj),], 10) # look at 10 most associated for DPN treatment
