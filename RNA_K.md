@@ -6,7 +6,7 @@ source("https://bioconductor.org/biocLite.R")
 biocLite("fission")
 ```
 
-In this example yeast was exposed to oxidative stress, and half of the samples contained a deletion of the gene **atf21**. 
+In this example yeast was exposed to oxidative stress, and half of the samples contained a deletion of a locus that affects expression levels of the **atf21** gene. 
 
 Load DESeq2 and the dataset "fission" into R
 ```
