@@ -1,11 +1,11 @@
 # Differential Expression
 
-Load the program DESeq2 and read the count data "Para_samples.txt" and information about the samples
+Load the program DESeq2 and read the count data ("Para_samples.txt") and information about the samples ("Para_samples.txt").
 
 ```
 library(DESeq2)
 counts <- read.delim("counts_para.txt")
-samples.txt <-read.delim("Para_samples.txt")
+samples <-read.delim("Para_samples.txt")
 samples # look at samples
 samples$patient <-as.factor(samples$patient) # make sure patient number is not numeric
 
@@ -29,23 +29,26 @@ plotPCA( vsdPara, intgroup = c( "patient", "treatment"))
 
 ```
 
+>Q What does the PCA plot tell you? What type of data cluster together?
 
-ddsPara <- DESeqDataSet(parathyroidGenesSE, design = ~ patient + treatment)
-ddsPara <- DESeq(ddsPara)
+Now we will try to do a paired analysis instead, since we have information for the same patient for different treatments (and in fact from two timepoints).
 
-
-vsdPara <- vst(ddPara, blind=FALSE)
-plotPCA( vsd, intgroup = c( "patient", "treatmemt"))
-resPara <-results(ddsPara,name="treatment_DPN_vs_Control")
-head(resPara[order(resPara$padj),], 10)
+```
+dsp <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~patient + treatment)
+dsp <- DESeq(dsp)
+resDPN_paired <-results(dsp,name="treatment_DPN_vs_Control")
+head(resDPN_paired[order(resDPN_paired$padj),], 10)
 
 ```
 You can also check differences between the two treatments DPN and OHT using the contrast argument:
 
 ```
-DPN_OHT<-results(ddsPara,contrast=c("treatment","DPN","OHT"))
+DPN_OHT<-results(dsp,contrast=c("treatment","DPN","OHT"))
 head(DPN_OHT[order(DPN_OHT$padj),], 10)
 ```
+
+Make a heat map??
+
 In this exercise you will use an example dataset that you can download from bioconductor. In the R terminal type:
 ```
 source("https://bioconductor.org/biocLite.R")
