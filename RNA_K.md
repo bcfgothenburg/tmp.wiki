@@ -36,7 +36,7 @@ colnames(fission)
 rownames(colData(fission))
 all(colnames(fission) == rownames(colData(fission)))
 ```
->Q Are they in the same order?
+>Q Are the IDs in the same order?
 
 We will first use a simple design where we just compare mutants and wild type not taken into account differences at specific time points:
 ```
@@ -50,13 +50,13 @@ Add symbol name to results table and sort by adjusted p-value (adjusted for mult
 res$symbol <- mcols(dds)$symbol
 head(res[order(res$padj),], 10)
 ```
->Q Is the deleted gene among gene among the differentially expressed? 
+>Q Is the gene known to be affected among the differentially expressed? 
 >Q What could be the reason for that?
 
 Now make a PCA in three different ways:
 ```
 plotPCA( vsd, intgroup = c( "strain"))
-plotPCA( vsd, intgroup = c( "strain", "time"))
+plotPCA( vsd, intgroup = c( "strain", "minute"))
 plotPCA( vsd, intgroup = c( "strain","replicate"))
 
 ```
@@ -67,8 +67,7 @@ Now we will try another design formula that models the strain difference at time
 ddsTC <- DESeqDataSet(fission, ~ strain + minute + strain:minute)
 ```
 Then perform a likelihood ratio test, where we remove the strain-specific
-differences over time. Genes with small p values from this test are those which at one or more time
-points after time 0 showed a strain-specific effect. Note therefore that this will not give small p values to genes that moved up or down over time in the same way in both strains.
+differences over time. Genes with small p values from this test are those which at one or more timepoints after time 0 showed a strain-specific effect. Note therefore that this will not give small p values to genes that moved up or down over time in the same way in both strains.
 
 ```
 ddsTC <- DESeq(ddsTC, test="LRT", reduced = ~ strain + minute)
@@ -85,8 +84,23 @@ head(resTC[order(resTC$padj),], 10)
 We can make a plot looking at differences between groups for a certain gene over the time course.
 ``` 
 library(ggplot2)
-fiss <- plotCounts(ddsTC, which(resTC$symbol=="urg1"),
+fiss <- plotCounts(ddsTC, which(resTC$symbol=="atf21"),
 intgroup = c("minute","strain"), returnData = TRUE)
 ggplot(fiss,
 aes(x = as.numeric(minute), y = count, color = strain, group = strain)) +
 geom_point() + geom_smooth(se = FALSE, method = "loess") + scale_y_log10()
+
+>Q From this plot can you explain why you didn't see "atf21" among your most differentially expressed in your previous design?
+
+As you can see different designs give different results. When we have used the same subject for instance before and after treatment, it is usually a good idea to use a paired design. In this case if we had a dataset with e.g. only the mutated we could have used a paired design to look at differences between different time points that absorbs baseline differences between subjects. Note that in your colData "replicate" give you information about which subject was measured for the different timepoints.   
+```
+design=~replicate + time
+
+```
+Note that the case we have here is a little bit more complicated, since we have this information nested in the two groups "wild type" and "mutated". If we want to make a paired design in this case and thus be able to ask questions both about differences between time points within groups, and also differences between groups we will have to use a formula like the following:
+
+```
+ddng <- DESeqDataSet(fission, design=~ strain + strain:replicate + strain:minute)
+ddng = DESeq(ddng)
+resultsNames(ddng)
+```
