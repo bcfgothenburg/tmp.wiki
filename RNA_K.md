@@ -41,6 +41,7 @@ head(resDPN_paired[order(resDPN_paired$padj),], 10)
 
 ```
 >Q Do you find any significant DEG now when using this paired design instead?
+
 You can also check differences between the two treatments DPN and OHT using the contrast argument:
 
 ```
@@ -51,7 +52,7 @@ head(DPN_OHT[order(DPN_OHT$padj),], 10)
 
 Make a heat map??
 
-In this exercise you will use an example dataset that you can download from bioconductor. In the R terminal type:
+We will now look at a another dataset, that you can download from bioconductor. In the R terminal type:
 ```
 source("https://bioconductor.org/biocLite.R")
 biocLite("fission")
@@ -59,9 +60,8 @@ biocLite("fission")
 
 In this example yeast was exposed to oxidative stress, and half of the samples contained a deletion of a locus that affects expression levels of the **atf21** gene. 
 
-Load DESeq2 and the dataset "fission" into R
+Load the data "fission" into R
 ```
-library(DESeq2)
 library("fission")
 data("fission")  #load specified dataset
 
@@ -146,15 +146,3 @@ geom_point() + geom_smooth(se = FALSE, method = "loess") + scale_y_log10()
 
 >Q From this plot can you explain why you didn't see "atf21" among your most differentially expressed in your previous design?
 
-As you can see different designs give different results. When we have used the same subject for instance before and after treatment, it is usually a good idea to use a paired design. In this case if we had a dataset with e.g. only the mutated we could have used a paired design to look at differences between different time points that absorbs baseline differences between subjects. Note that in your colData "replicate" give you information about which subject was measured for the different timepoints.   
-```
-design=~replicate + time
-
-```
-Note that the case we have here is a little bit more complicated, since we have this information nested in the two groups "wild type" and "mutated". If we want to make a paired design in this case and thus be able to ask questions both about differences between time points within groups, and also differences between groups we will have to use a formula like the following:
-
-```
-ddng <- DESeqDataSet(fission, design=~ strain + strain:replicate + strain:minute)
-ddng = DESeq(ddng)
-resultsNames(ddng)
-```
