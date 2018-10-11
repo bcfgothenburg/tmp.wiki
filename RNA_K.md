@@ -53,6 +53,9 @@ head(res[order(res$padj),], 10)
 >Q Is the gene known to be affected among the differentially expressed? 
 >Q What could be the reason for that?
 
+Now we will transform data in a form that make it more suitable for clustering and imaging:
+
+vsd <- varianceStabilizingTransformation(dds)
 Now make a PCA in three different ways:
 ```
 plotPCA( vsd, intgroup = c( "strain"))
