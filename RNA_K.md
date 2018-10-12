@@ -1,6 +1,14 @@
-# Differential Expression
+## DE analysis (DESeq2)
 
-Load the program DESeq2 and read the count data ("Para_samples.txt") and information about the samples ("Para_samples.txt").
+Here you will use ``DESeq2``, an R package that estimates variance-mean dependence in count data from high-throughput sequencing assays and tests for differential expression based on a model using the negative binomial distribution.
+
+Copy the files "Para_samples.txt" and "counts_para.txt" to your home directory.
+Start ``R`` in your local computer.
+Select your working directory (where you have the ``counts_para.txt`` file) by clicking: ``Session -> Set Working Directory -> Choose directory``
+
+> Copy/paste the following code but try to understand what each line is doing
+
+Load the program DESeq2 and read the count data ("counts_para.txt") and information about the samples ("Para_samples.txt").
 
 ```
 library(DESeq2)
@@ -145,4 +153,3 @@ aes(x = as.numeric(minute), y = count, color = strain, group = strain)) +
 geom_point() + geom_smooth(se = FALSE, method = "loess") + scale_y_log10()
 
 >Q From this plot can you explain why you didn't see "atf21" among your most differentially expressed in your previous design?
-
