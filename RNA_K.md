@@ -120,7 +120,7 @@ dds = DESeq(dds)
 resultsNames(dds)
 res <-results(dds,name="strain_mut_vs_wt")
 ```
-Add symbol name to results table and sort by adjusted p-value (adjusted for multiple tests). Look at the 10 most differentially expressed genes:
+This dataset has metadata (mcols) that you can use. Add symbol name to results table and sort by adjusted p-value (adjusted for multiple tests). Look at the 10 most differentially expressed genes:
 ```
 res$symbol <- mcols(dds)$symbol
 head(res[order(res$padj),], 10)
@@ -130,8 +130,10 @@ head(res[order(res$padj),], 10)
 
 Now we will transform data in a form that make it more suitable for clustering and visualisation:
 
+```
 vsd <- varianceStabilizingTransformation(dds, blind = FALSE)
-Now make a PCA in three different ways:
+```
+Then make a PCA in three different ways:
 ```
 plotPCA( vsd, intgroup = c( "strain"))
 plotPCA( vsd, intgroup = c( "strain", "minute"))
