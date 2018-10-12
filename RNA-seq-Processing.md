@@ -51,9 +51,18 @@ For the first in pair read (remember [this] (https://broadinstitute.github.io/pi
 Next have a look at the second in pair read. 
 
 >Q. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. What might this be an indication of?  
- 
+
 ## Displaying the alignment file in igv 
 
-## Count the reads that aligns towards the 
+Load the alignmentfile of V2 into IGV. Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
+
+>Q. Is your dataset stranded, stranded reverse or unstranded? 
+
+## Counting
+
+Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 1 only. 
+
+Run Htseq on all samples. 
+
 
 
