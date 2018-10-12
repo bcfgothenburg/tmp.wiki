@@ -90,6 +90,7 @@ data("fission")  #load specified dataset
 
 ```
 type:
+
 ```
 fission
 ```
