@@ -69,7 +69,7 @@ DPN_OHT_order <-DPN_OHT[order(DPN_OHT$padj),]
 res_top <- DPN_OHT_order[1:20,]
 ```
 Now we will select the 20 most significant genes and visualize the results with a heatmap.
-``
+```
 vsd_counts<-as.matrix(assay(vsd))
 top_counts <- vsd_counts[rownames(vsd_counts)%in%rownames(res_top),]
 pheatmap(top_counts, main="Top 20 significant DE genes (0.01)")
