@@ -34,36 +34,26 @@ Now that you have made sure that you have a good quality filtered dataset to con
 
 Use samtools to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
 
-## Displaying the alignment file 
+## Working with the bam file 
 
-Samtools is a great tool for working with your alignment file. Create an index for the alignment file of VL3 
+Samtools is a great tool for working with your alignment file. Create an index for the alignment file of VL2
 
-Use samtools view to extract an unmapped read and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database.
+Use samtools view to extract an unmapped read and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this] (https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
 
 >Q. What did you find out about your read? 
-  
 
+Use samtools to grep for read ERR1523948.6246788 in the alignment file VL2. What you will see is the both pairs of that read. 
 
-## Parasite search
+For the first in pair read (remember [this] (https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). 
 
-Next step is to have a look at the reads belonging to Leihimania infantum parasite. We do this by extracting the unmapped reads from the human alignment. Then using these reads that we know does not belong to human and realign it towards the parasite reference genome. Due to lack of time we will ony use the first read in pairs and treat the sample as single end. 
+>Q. M in the cigar means matches, but what do you think N means and why do you think it is much more common to see it in the RNA seq data than in the DNA seq data? 
 
-The Leihimania genome was dowloaded from this page together with the reference annotations.  
-https://www.ncbi.nlm.nih.gov/genome/?term=txid5671[orgn]
+Next have a look at the second in pair read. 
 
-From the human alignmentfile extract the unmapped first in pair reads and convert the unmapped reads to a fastq file. 
+>Q. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. What might this be an indication of?  
+ 
+## Displaying the alignment file in igv 
 
-Tips, you can use samtools view with the proper flag for extracting the reads and awk to create the fastq file.  
+## Count the reads that aligns towards the 
 
-for i in *bam; do samtools view -f 68 $i | awk '{print "@"$1"\n"$10"\n+\n"$11}' > ${i%.bam}.fastq; done
-
->Q. How many unmapped sequences for the first in pair are there for sample VL1?
-
-To save time the alignments have already been done using the command below. 
-
-```
-STAR --runMode genomeGenerate --genomeDir STAR_2.5.2b_Leishmania_infantum_JPCM5/ --genomeFastaFiles GCF_000002875.2_ASM287v2_genomic.fna --sjdbGTFfile GCF_000002875.2_ASM287v2_genomic.gff 
-...
-STAR --runThreadN 16 --genomeDir STAR_2.5.2b_Leishmania_infantum_JPCM5/ --readFilesIn VL1Aligned.sortedByCoord.out.fastq --outFileNamePrefix VL1Aligned.sortedByCoord.out.fastq_Leishmania_infantum_JPCM5 --outSAMtype BAM SortedByCoordinate --sjdbGTFfile GCF_000002875.2_ASM287v2_genomic.gff 
-```
 
