@@ -64,5 +64,9 @@ Finally we need to count the data to see how many reads we have at each feature.
 
 Run Htseq on all samples. 
 
+>Q. Can you say something about the expression between the samples? 
+
+>Q. Which gene has most counts on sample C1? 
+
 
 
