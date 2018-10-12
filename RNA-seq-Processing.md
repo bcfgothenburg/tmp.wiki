@@ -12,6 +12,8 @@ Run Fastqc on all samples, then Merge the reports using multiqc. Open the html r
 
 >Q. How is the overall quality? What are your thoughts of the failed sequence duplication levels? 
 
+## Fastq Screen 
+
 ## QC Filtering 
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
@@ -34,7 +36,13 @@ Use samtools to index the files. You need to have an index for your alignmentfil
 
 ## Displaying the alignment file 
 
-Samtools is a great tool for working with your alignment file. Create an index for one of your samples. 
+Samtools is a great tool for working with your alignment file. Create an index for the alignment file of VL3 
+
+Use samtools view to extract an unmapped read and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database.
+
+>Q. What did you find out about your read? 
+  
+
 
 ## Parasite search
 
