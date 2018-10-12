@@ -169,5 +169,5 @@ intgroup = c("minute","strain"), returnData = TRUE)
 ggplot(fiss,
 aes(x = as.numeric(minute), y = count, color = strain, group = strain)) +
 geom_point() + geom_smooth(se = FALSE, method = "loess") + scale_y_log10()
-
+```
 >Q From this plot can you explain why you didn't see "atf21" among your most differentially expressed in your previous design?
