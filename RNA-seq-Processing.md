@@ -54,19 +54,17 @@ Next have a look at the second in pair read.
 
 ## Displaying the alignment file in igv 
 
-Load the alignmentfile of V2 into IGV. Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
+Load one alignment file into IGV. Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
 
 >Q. Is your dataset stranded, stranded reverse or unstranded? 
 
 ## Counting
 
 Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 21 only. 
+Run Htseq on all samples for chromome 21. 
 
-Run Htseq on all samples. 
+>Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression? 
 
->Q. Can you say something about the expression between the samples? 
-
->Q. Which gene has most counts on sample C1? 
 
 
 
