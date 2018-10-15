@@ -70,9 +70,13 @@ res_top <- DPN_OHT_order[1:20,]
 ```
 Now we will select the 20 most significant genes and visualize the results with a heatmap.
 ```
+vsd <- vst(dsp, blind = FALSE)
 vsd_counts<-as.matrix(assay(vsd))
 top_counts <- vsd_counts[rownames(vsd_counts)%in%rownames(res_top),]
-pheatmap(top_counts, main="Top 20 significant DE genes (0.01)")
+top_counts_mean <- top_counts - rowMeans(top_counts)
+library(pheatmap)
+colnames(top_counts_mean)<-colData(dsp)$treatment
+pheatmap(top_counts_mean, main="Top 20 significant DE genes (0.01)")
 ```
 
 We will now look at a another dataset, that you can download from bioconductor. In the R terminal type:
