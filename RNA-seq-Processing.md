@@ -34,6 +34,12 @@ Now that you have made sure that you have a good quality filtered dataset to con
 
 Use samtools to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
 
+## Quality Control of the Alignment file
+
+Run samtools flagstat and idxstat on all alignment files. Run run multiqc to merge the reports. 
+
+>Q. How it the quality? 
+
 ## Working with the bam file 
 
 Samtools is a great tool for working with your alignment file. Create an index for the alignment file of VL2
