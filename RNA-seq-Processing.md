@@ -60,7 +60,7 @@ Load the alignmentfile of V2 into IGV. Make sure that you have the alingment fil
 
 ## Counting
 
-Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 1 only. 
+Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 21 only. 
 
 Run Htseq on all samples. 
 
