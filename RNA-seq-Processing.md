@@ -34,11 +34,15 @@ Now that you have made sure that you have a good quality filtered dataset to con
 
 Use samtools to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
 
-## Quality Control of the Alignment file
+## Quality Control of the Alignment file using samtools and RseqQC 
 
-Run samtools flagstat and idxstat on all alignment files. Run run multiqc to merge the reports. 
+Run samtools flagstat and idxstat on all alignment files. Save all outputs in the aligment 
 
 >Q. How it the quality? 
+
+## Rseq QC 
+
+Rseqc is a program containing multiple python scripts that gives you information about the quality of your data. Use the program to look at the read distribution and the junction annotation 
 
 ## Working with the bam file 
 
@@ -67,7 +71,7 @@ Load one alignment file into IGV. Make sure that you have the alingment file and
 ## Counting
 
 Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 21 only. 
-Run Htseq on all samples for chromome 21. 
+Run Htseq on all samples for chromome 21. Use the gene symbols as identifiers.
 
 >Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression? 
 
