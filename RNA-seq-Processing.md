@@ -41,7 +41,7 @@ Run [Samtools](http://www.htslib.org/doc/samtools.html) flagstat and [Samtools](
 
 ## Rseq QC 
 
-Rseqc is a program containing multiple python scripts that gives you information about the quality of your data. 
+[Rseqc](http://rseqc.sourceforge.net/) is a program consisting of multiple python scripts that can give you information about the quality of your data.
 
 >Q. Which script would you use if you wanted to know if you wanted to know if your library was stranded or not?
 
