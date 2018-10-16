@@ -50,7 +50,7 @@ Rseqc is a program containing multiple python scripts that gives you information
 
 ## Working with the bam file 
 
-Samtools is a great tool for working with your alignment file. Create an index for the alignment file of VL2
+[Samtools] (http://www.htslib.org/doc/samtools.html) is a great tool for working with your alignment file. Create an index for the alignment file of VL2
 
 Use samtools view to extract an unmapped read and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this] (https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
 
@@ -69,7 +69,6 @@ Next have a look at the second in pair read.
 The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample. 
 
 >Q. Give me the commandline for the alignment of VL2. 
-
 
 ## Displaying the alignment file in igv 
 
