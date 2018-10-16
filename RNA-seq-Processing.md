@@ -7,7 +7,7 @@ In this section, you will follow the typical steps in the preprocessing of RNAse
 
 We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
 
-Run Fastqc on all samples, then Merge the reports using multiqc. Open the html report created from multiqc and inspect it. 
+Run Fastqc on your raw fastqs, then Merge the reports using multiqc. Open the html report created from multiqc and inspect it. 
 
 >Q. How is the overall quality? What are your thoughts of the failed sequence duplication levels? 
 
@@ -21,21 +21,21 @@ offers both quality and adapter trimming as well as quality control.
 
 Have a look at the quality of the trimmed reads using the mutiqc report. 
 
->Q. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!
+>Q. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore. 
 
 ## Mapping 
 
-Now that you have made sure that you have a good quality filtered dataset to continue with you can continue with the mapping. You need to go for an splice aware aligner that can handle the structure of RNA-seq. One example of a splice aware aligner is [STAR](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) which is the tool we go for here. 
+Now that you have made sure that you have a good quality dataset you can continue with the mapping. You need to go for an splice aware aligner that can handle the structure of RNA-seq. One example of a splice aware aligner is [STAR](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) which is the tool we go for here. 
 
-To save time dont run star, you can find the outputs under alignments. 
+To save time don't run star, you can find the outputs under alignments. 
 
 >Q. Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment output will be sortedbycoordinates. 
 
-Use [Samtools](http://www.htslib.org/doc/samtools.html) to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
+Use [Samtools](http://www.htslib.org/doc/samtools.html) to index the files. You need to have indexes for all your alignmentfiles to use samtools functionalities. 
 
 ## Quality Control of the Alignment file using samtools and RseqQC 
 
-Run samtools flagstat and idxstat on all alignment files. Save all outputs in the aligment 
+Run [Samtools](http://www.htslib.org/doc/samtools.html) flagstat and [Samtools](http://www.htslib.org/doc/samtools.html) idxstat on all alignment files. Then use multiqc to merge the reports. 
 
 >Q. How it the quality? 
 
