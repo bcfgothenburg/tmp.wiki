@@ -1,6 +1,6 @@
 ## DE analysis (DESeq2)
 
-Here you will use ``DESeq2``, an R package that estimates variance-mean dependence in count data from high-throughput sequencing assays and tests for differential expression based on a model using the negative binomial distribution.
+Here you will use ``DESeq2``, an R package that estimates variance-mean dependence in count data from high-throughput sequencing assays and tests for differential expression based on a model using the negative binomial distribution. In this exercise you will try some different design options.
 
 Copy the files "Para_samples.txt" and "counts_para.txt" to your home directory.
 Start ``R`` in your local computer.
