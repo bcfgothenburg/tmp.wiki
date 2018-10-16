@@ -27,7 +27,9 @@ Have a look at the quality of the trimmed reads using the mutiqc report.
 
 Now that you have made sure that you have a good quality filtered dataset to continue with you can continue with the mapping. You need to go for an splice aware aligner that can handle the structure of RNA-seq. One example of a splice aware aligner is [STAR](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) which is the tool we go for here. 
 
->Q. To save time Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment output will be sortedbycoordinates. 
+Dont run! 
+
+>Q. Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment output will be sortedbycoordinates. 
 
 Use [Samtools](http://www.htslib.org/doc/samtools.html) to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
 
