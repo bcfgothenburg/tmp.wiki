@@ -5,8 +5,7 @@ In this section, you will follow the typical steps in the preprocessing of RNAse
 
 ## Sequencing QC 
 
-We will start by looking at the quality of the sequencing data. [FastQC] 
-(http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
+We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
 
 Run Fastqc on all samples, then Merge the reports using multiqc. Open the html report created from multiqc and inspect it. 
 
