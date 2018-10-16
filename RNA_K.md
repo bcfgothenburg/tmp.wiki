@@ -174,11 +174,13 @@ res30[which.min(resTC$padj),]
 We are now going to make a heat map with the log2 values from the Waldtest for the most significant genes found with the LRT test.
 
 ```
+library(pheatmap)
 betas <- coef(ddsTC)
 colnames(betas)
 topGenes <- head(order(resTC$padj),20)
-mat <- betas[topGenes, -c(1,2)] thr <- 3
-mat[mat < -thr] <- -thr mat[mat > thr] <- thr
-pheatmap(mat, breaks=seq(from=-thr, to=thr, length=101),
-cluster_col=FALSE)
+mat <- betas[topGenes, -c(1,2)]
+thr <- 3
+mat[mat < -thr] <- -thr 
+mat[mat > thr] <- thr
+pheatmap(mat, breaks=seq(from=-thr, to=thr, length=101),cluster_col=FALSE)
 ```
