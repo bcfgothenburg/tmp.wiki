@@ -30,7 +30,7 @@ Have a look at the quality of the trimmed reads using the mutiqc report.
 
 Now that you have made sure that you have a good quality filtered dataset to continue with you can continue with the mapping. You need to go for an splice aware aligner that can handle the structure of RNA-seq. 
 
->Q. Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment is sortedbycoordinates. 
+>Q. Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment output will be sortedbycoordinates. 
 
 Use samtools to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
 
@@ -47,7 +47,6 @@ Rseqc is a program containing multiple python scripts that gives you information
 >Q. Which script would you use if you wanted to know if you wanted to know if your library was stranded or not?
 
 >Q. Which script would you use if you wanted to know if your samples were fragmented? Please give me the command on how you would run it on your data. To save time i run the program for you, have a look at the file QC_fragmented.pdf. Do you think you have a problem with fragmentation? 
-
 
 ## Working with the bam file 
 
@@ -66,6 +65,11 @@ For the first in pair read (remember [this] (https://broadinstitute.github.io/pi
 Next have a look at the second in pair read. 
 
 >Q. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. What might this be an indication of?  
+
+The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample. 
+
+>Q. Give me the commandline for the alignment of VL2. 
+
 
 ## Displaying the alignment file in igv 
 
