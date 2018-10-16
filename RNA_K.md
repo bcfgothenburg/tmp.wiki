@@ -120,7 +120,6 @@ res$symbol <- mcols(dds)$symbol
 head(res[order(res$padj),], 10)
 ```
 >Q Is the gene known to be affected among the differentially expressed? 
->Q What could be the reason for that?
 
 Now we will transform data in a form that make it more suitable for clustering and visualisation:
 
@@ -165,3 +164,21 @@ aes(x = as.numeric(minute), y = count, color = strain, group = strain)) +
 geom_point() + geom_smooth(se = FALSE, method = "loess") + scale_y_log10()
 ```
 >Q From this plot can you explain why you didn't see "atf21" among your most differentially expressed in your previous design?
+
+If you want to look at differences for the specific time points you can a Wald test using the test argument:
+
+```
+res30 <- results(ddsTC, name="strainmut.minute30", test="Wald")
+res30[which.min(resTC$padj),]
+```
+We are now going to make a heat map with the log2 values from the Waldtest for the most significant genes found with the LRT test.
+
+```
+betas <- coef(ddsTC)
+colnames(betas)
+topGenes <- head(order(resTC$padj),20)
+mat <- betas[topGenes, -c(1,2)] thr <- 3
+mat[mat < -thr] <- -thr mat[mat > thr] <- thr
+pheatmap(mat, breaks=seq(from=-thr, to=thr, length=101),
+cluster_col=FALSE)
+```
