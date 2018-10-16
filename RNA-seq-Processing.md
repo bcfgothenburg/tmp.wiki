@@ -12,8 +12,6 @@ Run Fastqc on all samples, then Merge the reports using multiqc. Open the html r
 
 >Q. How is the overall quality? What are your thoughts of the failed sequence duplication levels? 
 
-## Fastq Screen 
-
 ## QC Filtering 
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
