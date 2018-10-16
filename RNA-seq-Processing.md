@@ -14,7 +14,7 @@ Run Fastqc on all samples, then Merge the reports using multiqc. Open the html r
 ## QC Filtering 
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
-possible adapters left, etc. [Trim Galore!](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
+possible adapters left, etc. [Trim Galore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
 offers both quality and adapter trimming as well as quality control. 
 
 >Q. Give me the command on how to run trimGalore for your samples, make sure that you output a fastqc report for each samples. 
@@ -29,7 +29,7 @@ Now that you have made sure that you have a good quality filtered dataset to con
 
 >Q. Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment output will be sortedbycoordinates. 
 
-Use samtools to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
+Use [Samtools](http://www.htslib.org/doc/samtools.html) to index the files. You need to have an index for your alignmentfile to use samtools functionalities. 
 
 ## Quality Control of the Alignment file using samtools and RseqQC 
 
@@ -47,7 +47,7 @@ Rseqc is a program containing multiple python scripts that gives you information
 
 ## Working with the bam file 
 
-[Samtools] (http://www.htslib.org/doc/samtools.html) is a great tool for working with your alignment file. Create an index for the alignment file of VL2
+[Samtools](http://www.htslib.org/doc/samtools.html) is a great tool for working with your alignment file. Create an index for the alignment file of VL2
 
 Use samtools view to extract an unmapped read and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this] (https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
 
