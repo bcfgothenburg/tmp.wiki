@@ -42,7 +42,12 @@ Run samtools flagstat and idxstat on all alignment files. Save all outputs in th
 
 ## Rseq QC 
 
-Rseqc is a program containing multiple python scripts that gives you information about the quality of your data. Use the program to look at the read distribution and the junction annotation 
+Rseqc is a program containing multiple python scripts that gives you information about the quality of your data. 
+
+>Q. Which script would you use if you wanted to know if you wanted to know if your library was stranded or not?
+
+>Q. Which script would you use if you wanted to know if your samples were fragmented? Please give me the command on how you would run it on your data. To save time i run the program for you, have a look at the file QC_fragmented.pdf. Do you think you have a problem with fragmentation? 
+
 
 ## Working with the bam file 
 
@@ -52,7 +57,7 @@ Use samtools view to extract an unmapped read and [blast] (https://blast.ncbi.nl
 
 >Q. What did you find out about your read? 
 
-Use samtools to grep for read ERR1523948.6246788 in the alignment file VL2. What you will see is the both pairs of that read. 
+Use samtools to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
 
 For the first in pair read (remember [this] (https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). 
 
@@ -71,7 +76,7 @@ Load one alignment file into IGV. Make sure that you have the alingment file and
 ## Counting
 
 Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 21 only. 
-Run Htseq on all samples for chromome 21. Use the gene symbols as identifiers.
+Run Htseq on all samples for chromome 21. Please use the gene symbols as identifiers. You can find the reference gtf in db. 
 
 >Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression? 
 
