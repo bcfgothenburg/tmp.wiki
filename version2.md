@@ -76,7 +76,7 @@ TPMS are calculated by:
 2. Count up all the RPK values in a sample and divide this number by 1,000,000. This is your “per million” scaling factor.
 3. Divide the RPK values by the “per million” scaling factor. This gives you TPM.
 
->Q. 
+>Q. Which normalization method is preferable when comparing samples between different experiments? 
 
 
 
