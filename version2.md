@@ -41,5 +41,14 @@ The header of the alignmentfile contains information of present chromosomes but 
 
 >Q. Give me the commandline that created the alignment of VL2. 
 
+## IGV 
+
+
+Load one alignment file into IGV. Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
+
+>Q. Is your dataset stranded, stranded reverse or unstranded?
+
 ## Counting
+
+Next step is to count the amount of reads aligned towards the genes in the reference genome. To save time we only focus on chromosome 21. 
 
