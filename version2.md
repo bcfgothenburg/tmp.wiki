@@ -23,7 +23,7 @@ Make links to the entire alignment files and the 21 chromosome Alignment files.
 
 ## Working with the bam file
 
-Use samtools view to extract an unmapped read from the alignment file VL2 and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this] (https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
+Use samtools view to extract an unmapped read from the alignment file VL2 and [blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
 
 >Q. What did you find out about your read? 
 
