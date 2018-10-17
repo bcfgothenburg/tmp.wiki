@@ -66,4 +66,8 @@ You cannot say anything of the expression by only using the counts as they are n
 
 Have a look at [this](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) page and read about RPKM and TMPs. 
 
+>Q. What is the difference between rpkm and tpm? 
+
+
+
 
