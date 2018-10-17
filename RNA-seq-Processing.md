@@ -4,15 +4,15 @@
 In this section, you will follow the typical steps in the preprocessing of RNAseq data and interpret the resulting files.
 Start by copying the output folder (/home/teacher11/RNASeq/OutPuts/) to your home directory. 
 
-Create links to your home directory to all the files in /home/teacher11/DownSampling/. These are the files that we will use for the quality filtering and the alignment. 
+Create links to your home directory to all the files in /home/teacher11/DownSampling/. These are the files that we will use for the quality filtering. 
 
-Create links t 
+Create links to your home directory to the AlignmentFiles in RNASeq/Alignments
 
 ## Sequencing QC 
 
 We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
 
-Run Fastqc on a fastq file of choice. Have a look at the quality of the sample. Then go to the folder Fastqc_BeforeFiltering and merge the reports you finde there using multiqc. Open the html report created from multiqc and inspect it. 
+Have a look at the multiqc report of your raw fastq files, you can find it in . Have a look at the quality of the sample. Then go to the folder Fastqc_BeforeFiltering and merge the reports you finde there using multiqc. Open the html report created from multiqc and inspect it. 
 
 >Q. How is the overall quality? What are your thoughts of the failed sequence duplication levels? 
 
@@ -22,17 +22,18 @@ There are a lot of tools that can help us to trim our data based on quality, eit
 possible adapters left, etc. [Trim Galore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
 offers both quality and adapter trimming as well as quality control. 
 
->Q. Give me the command on how to run trimGalore for your samples, make sure that you output a fastqc report for each samples. 
+Run Trimgalore on all the downsampled samples, dont forget to run in paired end mode. Run fastqc on the trimmed fastq and merge the reports using multiqc. 
 
-Have a look at the quality of the trimmed reads using the mutiqc report. 
+>Q. Give me the command on how to run trimGalore for one of your samples. 
+>Q. For sample Ctrl1_1_100, how many reads were trimmed? 
+ 
+Have a look at the multiqc file that i prepared for all the trimmed fastq files in OutPuts/Fastqc_AfterFiltering
 
->Q. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore. 
+>Q. What is your thoughts about the new quality?  
 
 ## Mapping 
 
 Now that you have made sure that you have a good quality dataset you can continue with the mapping. You need to go for an splice aware aligner that can handle the structure of RNA-seq. One example of a splice aware aligner is [STAR](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) which is the tool we go for here. 
-
-To save time don't run star, you can find the outputs under alignments. 
 
 >Q. Give me the command-line for running STAR where you include the unmapped and chimeric reads within the alignment file. Make sure that the alignment output will be sortedbycoordinates. 
 
@@ -83,7 +84,7 @@ Load one alignment file into IGV. Make sure that you have the alingment file and
 ## Counting
 
 Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 21 only. 
-Run Htseq on all samples for chromome 21. Please use the gene names from the gtf as identifiers. You can find the reference gtf in db. 
+Run Htseq on all samples for chromome 21. You can find the reference gtf  (Homo_sapiens.GRCh37.75.gtf) in teacher11/RNASeq/db/Homo_sapiens.GRCh37.75_chr21.gtf. 
 
 >Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression for this gene? 
 
