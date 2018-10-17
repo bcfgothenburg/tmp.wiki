@@ -64,5 +64,6 @@ OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamf
 
 You cannot say anything of the expression by only using the counts as they are not normalized. You need to normalize your samples in a manner so the seuqeuncing depth is taken into account. There are multiple ways of doing this, I will show you how to calculate TMP and RPKMS. Deseq2 which is the program we will use for looking at the differential expression use another way using size factors, but more about this later. 
 
+Have a look at [this](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) page and read about RPKM and TMPs. 
 
 
