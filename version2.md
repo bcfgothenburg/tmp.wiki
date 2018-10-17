@@ -52,3 +52,13 @@ Load one alignment file into IGV. Make sure that you have the alingment file and
 
 Next step is to count the amount of reads aligned towards the genes in the reference genome. To save time we only focus on chromosome 21. 
 
+There are multiple tools to extract the gene counts, we focus on [HTseq](https://htseq.readthedocs.io/en/release_0.10.0/) here 
+
+Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for all your samples. You can find the reference gtf  (Homo_sapiens.GRCh37.75.gtf) in teacher11/RNASeq/db/Homo_sapiens.GRCh37.75_chr21.gtf. 
+
+OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamfile. Pipe from samtools view into htseq-count to avoid this problem. 
+
+ 
+
+
+
