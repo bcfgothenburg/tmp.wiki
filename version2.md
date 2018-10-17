@@ -64,7 +64,7 @@ OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamf
 
 You cannot say anything of the expression by only using the counts as they are not normalized. You need to normalize your samples in a manner so the seuqeuncing depth is taken into account. There are multiple ways of doing this, I will show you how to calculate TMP and RPKMS. Deseq2 which is the program we will use for looking at the differential expression use another way using size factors, but more about this later. 
 
-Taken from [this](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) page you are calculating **RPKMS ** by: 
+Taken from [this](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) page you are calculating **RPKMS** by: 
 
 1. Count up the total reads in a sample and divide that number by 1,000,000 – this is our “per million” scaling factor.
 2. Divide the read counts by the “per million” scaling factor. This normalizes for sequencing depth, giving you reads per million (RPM)
