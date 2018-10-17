@@ -84,7 +84,7 @@ Load one alignment file into IGV. Make sure that you have the alingment file and
 ## Counting
 
 Finally we need to count the data to see how many reads we have at each feature. We are doing this using the program HTseq. Because of the lack of time we will run the program for chromosome 21 only. 
-Run Htseq on all samples for chromome 21. You can find the reference gtf  (Homo_sapiens.GRCh37.75.gtf) in teacher11/RNASeq/db/Homo_sapiens.GRCh37.75_chr21.gtf. 
+Run Htseq on all samples for chromome 21. You can find the reference gtf  (Homo_sapiens.GRCh37.75.gtf) in teacher11/RNASeq/db/Homo_sapiens.GRCh37.75_chr21.gtf which is a gtf that only contains the annotation for chromsome 21. 
 
 >Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression for this gene? 
 
