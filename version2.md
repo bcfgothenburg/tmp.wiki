@@ -7,7 +7,7 @@ Make links to the entire alignment files and the 21 chromosome Alignment files.
 
 ## Alignment QC Samtools
 
-[Samtools](http://www.htslib.org/doc/samtools.html) is a great tool to gather the alignment statisics. Use [samtools](http://www.htslib.org/doc/samtools.html) to create flagstat files and index files for all samples for the entire alignment files. Merge the reports using multiqc. Have a look at the multiqc output 
+[Samtools](http://www.htslib.org/doc/samtools.html) is a great tool to gather the alignment statisics. Use [samtools](http://www.htslib.org/doc/samtools.html) to create flagstat files and idxstat files for all samples. Merge the reports using multiqc. Have a look at the multiqc output.
 
 >Q. Which samples has the largest amount of total reads? How many reads? 
 
