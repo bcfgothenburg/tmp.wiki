@@ -2,12 +2,13 @@
 <hr>
 
 In this section, you will follow the typical steps in the preprocessing of RNAseq data and interpret the resulting files.
-
+Start by copying the OutPuts folder (/home/teacher11/RNASeq/OutPuts/) to your home directory. 
+ 
 ## Sequencing QC 
 
 We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
 
-Run Fastqc on your raw fastqs, then Merge the reports using multiqc. Open the html report created from multiqc and inspect it. 
+Run Fastqc on a fastq file of choice. Have a look at the quality of the sample. Then go to the folder Fastqc_BeforeFiltering and merge the reports you finde there using multiqc. Open the html report created from multiqc and inspect it. 
 
 >Q. How is the overall quality? What are your thoughts of the failed sequence duplication levels? 
 
@@ -49,7 +50,7 @@ Run [Samtools](http://www.htslib.org/doc/samtools.html) flagstat and [Samtools](
 
 ## Working with the bam file 
 
-[Samtools](http://www.htslib.org/doc/samtools.html) is a great tool for working with your alignment file. Create an index for the alignment file of VL2
+[Samtools](http://www.htslib.org/doc/samtools.html) is a great tool for working with your alignment file. 
 
 Use samtools view to extract an unmapped read and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this] (https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
 
