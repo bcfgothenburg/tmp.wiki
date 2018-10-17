@@ -88,7 +88,7 @@ Run Htseq on all samples for chromome 21. You can find the reference gtf  (Homo_
 
 >Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression for this gene? 
 
-
+>Q. What is the sum of a sample in the TMP? 
 
 
 
