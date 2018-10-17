@@ -61,6 +61,7 @@ OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamf
 >Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression for this gene? 
 
 
+## Normalization 
 
 
 
