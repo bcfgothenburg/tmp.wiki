@@ -58,7 +58,10 @@ Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for all
 
 OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamfile. Pipe from samtools view into htseq-count to avoid this problem. 
 
- 
+>Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression for this gene? 
+
+
+
 
 
 
