@@ -60,6 +60,12 @@ OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamf
 
 >Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression for this gene? 
 
+Have a look at the 5 last rows in the count files. 
+
+>Q. What information does these rows give you? 
+
+Remove the 5 last rows for all the count files. Then merge the new count files using the python script Merge_CountTables.py. The script will output a file called MergedTable.txt. Have a look at it. 
+ 
 ## Normalization 
 
 You cannot say anything of the expression by only using the counts as they are not normalized. You need to normalize your samples in a manner so the seuqeuncing depth is taken into account. There are multiple ways of doing this, I will show you how to calculate TMP and RPKMS. Deseq2 which is the program we will use for looking at the differential expression use another way using size factors, but more about this later. 
@@ -78,5 +84,8 @@ TPMS are calculated by:
 
 >Q. Which normalization method is preferable when comparing samples between different experiments? 
 
+Calculate the TPMs using the script calcTPMS_Human_GRCH37.R for the output from Merge_CountTables.py. 
+
+>Q. Have a look at tpms for the gene with the highest read counts for C1. Can you say something about the expression now? 
 
 
