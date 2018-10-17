@@ -6,13 +6,13 @@ Start by copying the output folder (/home/teacher11/RNASeq/OutPuts/) to your hom
 
 Create links to your home directory to all the files in /home/teacher11/DownSampling/. These are the files that we will use for the quality filtering. 
 
-Create links to your home directory to the AlignmentFiles in RNASeq/Alignments
+Create links to your home directory to the AlignmentFiles in RNASeq/Alignments and RNASeq/Alignments_Chromosome21. 
 
 ## Sequencing QC 
 
 We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
 
-Have a look at the multiqc report of your raw fastq files, you can find it in . Have a look at the quality of the sample. Then go to the folder Fastqc_BeforeFiltering and merge the reports you finde there using multiqc. Open the html report created from multiqc and inspect it. 
+Go to the folder OutPuts/Fastqc_BeforeFiltering and merge the reports you find there using multiqc. Open the html report created from multiqc and inspect it. 
 
 >Q. How is the overall quality? What are your thoughts of the failed sequence duplication levels? 
 
@@ -22,7 +22,7 @@ There are a lot of tools that can help us to trim our data based on quality, eit
 possible adapters left, etc. [Trim Galore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
 offers both quality and adapter trimming as well as quality control. 
 
-Run Trimgalore on all the downsampled samples, dont forget to run in paired end mode. Run fastqc on the trimmed fastq and merge the reports using multiqc. 
+Run Trimgalore on all the downsampled samples. Don't forget to run in paired end mode. Make sure that the output from trimgalore also includes an fastqc report. Merge all the fastqc reports using multiqc. 
 
 >Q. Give me the command on how to run trimGalore for one of your samples. 
 >Q. For sample Ctrl1_1_100, how many reads were trimmed? 
