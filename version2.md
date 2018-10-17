@@ -70,7 +70,11 @@ Taken from [this](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explaine
 2. Divide the read counts by the “per million” scaling factor. This normalizes for sequencing depth, giving you reads per million (RPM)
 3. Divide the RPM values by the length of the gene, in kilobases. This gives you RPKM.
 
-TPMS
+TPMS are calculated by: 
+
+1. Divide the read counts by the length of each gene in kilobases. This gives you reads per kilobase (RPK).
+2. Count up all the RPK values in a sample and divide this number by 1,000,000. This is your “per million” scaling factor.
+3. Divide the RPK values by the “per million” scaling factor. This gives you TPM.
 
 >Q. 
 
