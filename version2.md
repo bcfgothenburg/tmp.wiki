@@ -39,5 +39,5 @@ Next have a look at the second in pair read.
 
 The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample. This can be handy if you don't know how the alignment was created. Use samtools to view the header. 
 
->Q. Give me the commandline for that created the alignment of VL2. 
+>Q. Give me the commandline that created the alignment of VL2. 
 
