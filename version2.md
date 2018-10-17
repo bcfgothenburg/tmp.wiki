@@ -29,7 +29,7 @@ Use samtools view to extract an unmapped read from the alignment file VL2 and [b
 
 Use samtools to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
 
-For the first in pair read (remember [this] (https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). 
+For the first in pair read (rember [this](https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). 
 
 >Q. M in the cigar means matches, but what do you think N means and why do you think it is much more common to see it in the RNA seq data than in the DNA seq data? 
 
