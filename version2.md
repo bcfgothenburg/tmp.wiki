@@ -37,7 +37,7 @@ Next have a look at the second in pair read.
 
 >Q. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. What might this be an indication of?  
 
-The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample. This can be handy if you don't know how the alignment was created. 
+The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample. This can be handy if you don't know how the alignment was created. Use samtools to view the header. 
 
 >Q. Give me the commandline for that created the alignment of VL2. 
 
