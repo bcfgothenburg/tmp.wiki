@@ -2,8 +2,12 @@
 <hr>
 
 In this section, you will follow the typical steps in the preprocessing of RNAseq data and interpret the resulting files.
-Start by copying the OutPuts folder (/home/teacher11/RNASeq/OutPuts/) to your home directory. 
- 
+Start by copying the output folder (/home/teacher11/RNASeq/OutPuts/) to your home directory. 
+
+Create links to your home directory to all the files in /home/teacher11/DownSampling/. These are the files that we will use for the quality filtering and the alignment. 
+
+Create links t 
+
 ## Sequencing QC 
 
 We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/)
