@@ -88,4 +88,8 @@ Calculate the TPMs using the script calcTPMS_Human_GRCH37.R for the output from 
 
 >Q. Have a look at tpms for the gene with the highest read counts for C1. Can you say something about the expression now? 
 
+>Q. What is the sum of a sample in the TPM?
+
+
+
 
