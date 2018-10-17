@@ -41,3 +41,5 @@ The header of the alignmentfile contains information of present chromosomes but 
 
 >Q. Give me the commandline that created the alignment of VL2. 
 
+## Counting
+
