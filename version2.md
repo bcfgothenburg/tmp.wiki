@@ -24,3 +24,16 @@ Make links to the entire alignment files and the 21 chromosome Alignment files.
 ## Working with the bam file
 
 Use samtools view to extract an unmapped read from the alignment file VL2 and [blast] (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this] (https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
+
+>Q. What did you find out about your read? 
+
+Use samtools to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
+
+For the first in pair read (remember [this] (https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). 
+
+>Q. M in the cigar means matches, but what do you think N means and why do you think it is much more common to see it in the RNA seq data than in the DNA seq data? 
+
+Next have a look at the second in pair read. 
+
+>Q. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. What might this be an indication of?  
+
