@@ -16,7 +16,7 @@ Have a look at the summary report to display the sample quality.
 
 >Q. How many barcodes has an total amount of UMIs of 2222? 
 
-## Loupe cell browser
+### Loupe cell browser
 
 Load the 9K cloupe file into Loupe cell browser and answer the following following questions. 
 
@@ -33,11 +33,7 @@ Use the lasso tool to create your own cluster of cells, any one that you find in
 Finally import the list that defines marker genes. Do a global expression analysis for the celltype *** 
 >Q. Which is your highest expressed gene among your significant genes in your analysis? 
 
-
-
-
-
- 
+## Cell Ranger R-kit 
 
 
 
