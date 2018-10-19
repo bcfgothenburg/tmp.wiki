@@ -26,7 +26,11 @@ Load the 9K cloupe file into Loupe cell browser and answer the following followi
 
 >Q. Which gene is the most significant gene when comparing cluster 1 and cluster 2 locally? 
 
-Import the list that defines marker genes. Do a global expression analysis for the celltype *** 
+Use the lasso tool to create your own cluster of cells, any one that you find interesting and run an global analysis of your cluster. 
+
+>Q. Read about your top 3 highest significant genes. Did you detect any cell markers? 
+
+Finally import the list that defines marker genes. Do a global expression analysis for the celltype *** 
 >Q. Which is your highest expressed gene among your significant genes in your analysis? 
 
 
