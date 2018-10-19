@@ -18,7 +18,15 @@ Have a look at the summary report to display the sample quality.
 
 ## Loupe cell browser
 
-Load the 9K cloupe file into Loupe cell browser. 
+Load the 9K cloupe file into Loupe cell browser and answer the following following questions. 
+
+>Q. What is the difference between graph based and kmer clustering? When would you prefer one over the other? 
+
+>Q. Which gene is the most significant gene for cluster 1, globally when using kmer clustering? How many siginificant genes are there in this analysis when using a treshold of 0.05? 
+
+>Q. Which gene is the most significant gene when comparing cluster 1 and cluster 2 locally? 
+
+ 
 
  
 
