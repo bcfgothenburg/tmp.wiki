@@ -6,5 +6,8 @@ In this practical will will focus on the expression dataset from E18 mouse. The 
 
 If you have not installed the Loupe cell browser already you can find it [here](https://www.10xgenomics.com/videos/software-demos/)
 
+## Graphbased clustering vs Kmeans 
+
+
 
 
