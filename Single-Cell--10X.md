@@ -16,9 +16,12 @@ Have a look at the summary report to display the sample quality.
 
 >Q. How many barcodes has an total amount of UMIs of 2222? 
 
-## Graphbased clustering vs Kmeans 
+## Loupe cell browser
 
-The graphbased clustering for Loupe cell browser is a tsne. 
+Load the 9K cloupe file into Loupe cell browser. 
+
+ 
+
 
 
 
