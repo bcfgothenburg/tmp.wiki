@@ -14,7 +14,7 @@ Have a look at the summary report to display the sample quality.
 
 >Q. For this sample if you have 20K reads in a cell. How many genes to you expect to detect? 
 
->Q. 
+>Q. How many barcodes has an total amount of UMIs of 2222? 
 
 ## Graphbased clustering vs Kmeans 
 
