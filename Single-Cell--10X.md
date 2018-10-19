@@ -12,6 +12,9 @@ Have a look at the summary report to display the sample quality.
 
 >Q. How many reads mapped in intronic regions?  
 
+>Q. For this sample if you have 20K reads in a cell. How many genes to you expect to detect? 
+
+>Q. 
 
 ## Graphbased clustering vs Kmeans 
 
