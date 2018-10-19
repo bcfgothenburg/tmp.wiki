@@ -6,8 +6,16 @@ In this practical will will focus on the expression dataset from E18 mouse. The 
 
 If you have not installed the Loupe cell browser already you can find it [here](https://www.10xgenomics.com/videos/software-demos/)
 
+## Quality Control 
+
+Have a look at the summary report to display the sample quality. 
+
+>Q. How many reads mapped in intronic regions?  
+
+
 ## Graphbased clustering vs Kmeans 
 
+The graphbased clustering for Loupe cell browser is a tsne. 
 
 
 
