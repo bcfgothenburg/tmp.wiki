@@ -40,7 +40,7 @@ You can find the article [here](https://academic.oup.com/jid/article-lookup/doi/
 
 >Q. Which script from [Rseqc](http://rseqc.sourceforge.net/) would you use if you wanted to know if you wanted to know if your library was stranded or not? 
 
->Q. Run the script infer_experiment.py. What did you find out about the experiment? 
+>Q. Run the script infer_experiment.py (You can find it in the script folder). You can use the following reference bed file (/home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed). What did you find out about the experiment? 
 
 >Q. Which script would you use from [Rseqc](http://rseqc.sourceforge.net/) if you wanted to know if your samples were fragmented? Please give me the command on how you would run it on your data. To save time i run the program for you, have a look at the file geneBodyCoverage.curves.pdf (/home/teacher11/Analysis_of_NGS_data_RNA_seq/geneBodyCoverage.curves.pdf). Do you think you have a problem with fragmentation? 
 
@@ -77,7 +77,7 @@ Next step is to count the amount of reads aligned towards the genes in the refer
 
 There are multiple tools to extract the gene counts, we focus on [HTseq](https://htseq.readthedocs.io/en/release_0.10.0/) here 
 
-Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for all your samples. You can find the reference gtf  (Homo_sapiens.GRCh37.75.gtf) in teacher11/RNASeq/db/Homo_sapiens.GRCh37.75_chr21.gtf. 
+Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for all your samples. You can find the reference gtf  (Homo_sapiens.GRCh37.75.gtf) in /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/Homo_sapiens.GRCh37.75_chr21.gtf. 
 
 OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamfile. Pipe from samtools view into htseq-count to avoid this problem. 
 
