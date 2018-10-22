@@ -7,11 +7,9 @@ Make links to the files in the folder Alignment (/home/teacher11/RNASeq/Version2
 
 Finally copy over the scripts found in /home/teacher11/RNASeq/Version2/Scripts. 
 
-## The data
-
 ## The Data
 
-Leishmaniasis, is a disease caused by protozoan parasites of the genus Leishmania and spread by the bite of certain types of sandflies. The raw data (``fastq`` files) were downloaded from [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) under the project ``E-MTAB-4902``. 
+For the first part we will be using samples that investigates Leishamias, which is a disease caused by protozoan parasites of the genus Leishmania. The raw data (``fastq`` files) were downloaded from [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) under the project ``E-MTAB-4902``. 
 
 These are the samples used:
 	
