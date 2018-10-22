@@ -134,6 +134,15 @@ plotPCA( vsd, intgroup = c( "strain", "minute"))
 plotPCA( vsd, intgroup = c( "strain","replicate"))
 
 ```
+```
+If you want to look at the plots together, try these commands:
+library(lattice)
+library(gridExtra)
+plotPCA( vsd, intgroup = c( "strain", "minute")) -> p1
+p2 <- plotPCA( vsd, intgroup = c( "strain","replicate"))
+plotPCA( vsd, intgroup = c( "strain")) -> p3
+grid.arrange(p1,p2,p3)
+```
 >Q Try to analyse the plots. What can you conclude about the data? 
 
 Now we will try another design formula that models the strain difference at time 0, the difference over time, and any strain-specific differences over time (the interaction term strain:minute ).
