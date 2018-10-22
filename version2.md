@@ -5,7 +5,7 @@ Just a reminder, a typical workflow for RNA-seq involves quality control, filter
 
 Make links to the files in the folder Alignment (/home/teacher11/RNASeq/Version2/Alignment) which contains the full size alignment files together with the index files and the 21 chromosome Alignment files (/home/teacher11/RNASeq/Version2/Alignment_Chromosome21). 
 
-Also Copy over the scripts found in /home/teacher11/RNASeq/Version2/Scripts. 
+Finally copy over the scripts found in /home/teacher11/RNASeq/Version2/Scripts. 
 
 ## Alignment QC Samtools
 
