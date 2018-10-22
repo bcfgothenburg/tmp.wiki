@@ -7,6 +7,27 @@ Make links to the files in the folder Alignment (/home/teacher11/RNASeq/Version2
 
 Finally copy over the scripts found in /home/teacher11/RNASeq/Version2/Scripts. 
 
+## The data
+
+## The Data
+
+Leishmaniasis, is a disease caused by protozoan parasites of the genus Leishmania and spread by the bite of certain types of sandflies. The raw data (``fastq`` files) were downloaded from [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) under the project ``E-MTAB-4902``. 
+
+These are the samples used:
+	
+| Run Accession | Type                   | ID    |
+|---------------|------------------------|-------|
+| ERR1523942    | Normal                 | Ctrl1 |
+| ERR1523943    | Normal                 | Ctrl2 |
+| ERR1523944    | Normal                 | Ctrl3 |
+| ERR1523945    | Normal                 | Ctrl4 |
+| ERR1523946    | Normal                 | Ctrl5 |
+| ERR1523947    | Visceral Leishmaniasis | VL1   |
+| ERR1523948    | Visceral Leishmaniasis | VL2   |
+| ERR1523949    | Visceral Leishmaniasis | VL3   |
+
+You can find the article [here](https://academic.oup.com/jid/article-lookup/doi/10.1093/infdis/jiw446)
+
 ## Alignment QC Samtools
 
 [Samtools](http://www.htslib.org/doc/samtools.html) is a great tool to gather the alignment statisics. Use [samtools](http://www.htslib.org/doc/samtools.html) to create flagstat files and idxstat files for all samples. Merge the reports using multiqc. Have a look at the multiqc output.
