@@ -21,7 +21,7 @@ Also Copy over the scripts found in /home/teacher11/RNASeq/Version2/Scripts.
 
 >Q. Which script from [Rseqc](http://rseqc.sourceforge.net/) would you use if you wanted to know if you wanted to know if your library was stranded or not?
 
->Q. Which script would you use from [Rseqc](http://rseqc.sourceforge.net/) if you wanted to know if your samples were fragmented? Please give me the command on how you would run it on your data. To save time i run the program for you, have a look at the file QC_fragmented.pdf. Do you think you have a problem with fragmentation? 
+>Q. Which script would you use from [Rseqc](http://rseqc.sourceforge.net/) if you wanted to know if your samples were fragmented? Please give me the command on how you would run it on your data. To save time i run the program for you, have a look at the file geneBodyCoverage.curves.pdf (/home/teacher11/Analysis_of_NGS_data_RNA_seq/geneBodyCoverage.curves.pdf). Do you think you have a problem with fragmentation? 
 
 ## Working with the bam file
 
