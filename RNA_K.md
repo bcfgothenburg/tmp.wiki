@@ -14,6 +14,7 @@ Load the program DESeq2 and read the count data ("counts_para.txt") and informat
 ```
 library(DESeq2)
 counts <- read.delim("counts_para.txt")
+head(counts) # look at the data
 samples <-read.delim("Para_samples.txt")
 samples # check what information you have about the samples 
 samples$patient <-as.factor(samples$patient) # make sure patient number is not numeric
@@ -45,6 +46,8 @@ Now we will try to do a paired analysis instead, since we have information for t
 ```
 dsp <- DESeqDataSetFromMatrix(countData=counts, colData=samples, design=~patient + treatment)
 dsp <- DESeq(dsp)
+resultsNames(dsp) # check results
+
 resDPN_paired <-results(dsp,name="treatment_DPN_vs_Control")
 head(resDPN_paired[order(resDPN_paired$padj),], 10)
 
@@ -57,7 +60,7 @@ You can also check differences between the two treatments DPN and OHT using the 
 DPN_OHT<-results(dsp,contrast=c("treatment","DPN","OHT"))
 head(DPN_OHT[order(DPN_OHT$padj),], 10)
 ```
-Q> Check how many genes have a adjusted p-value < 0.01?
+>Q Check how many genes have a adjusted p-value < 0.01?
 
 ```
 DPN_OHT_sig <- DPN_OHT[ which(DPN_OHT$padj < 0.01), ]
@@ -70,6 +73,8 @@ DPN_OHT_order <-DPN_OHT[order(DPN_OHT$padj),]
 res_top <- DPN_OHT_order[1:20,]
 ```
 
+# Time course analysis
+
 We will now look at a another dataset, that you can download from bioconductor. In the R terminal type:
 ```
 source("https://bioconductor.org/biocLite.R")
@@ -78,15 +83,10 @@ biocLite("fission")
 
 In this example yeast was exposed to oxidative stress, and half of the samples contained a deletion of a locus that affects expression levels of the **atf21** gene. 
 
-Load the data "fission" into R
+Load the data "fission" into R and look at the data:
 ```
 library("fission")
 data("fission")  #load specified dataset
-
-```
-type:
-
-```
 fission
 ```
 >Q What information do you have in the columns of the dataset fission?
@@ -127,7 +127,7 @@ Now we will transform data in a form that make it more suitable for clustering a
 ```
 vsd <- varianceStabilizingTransformation(dds, blind = FALSE)
 ```
-Then make a PCA in three different ways:
+Then let's make a PCA in three different ways:
 ```
 plotPCA( vsd, intgroup = c( "strain"))
 plotPCA( vsd, intgroup = c( "strain", "minute"))
@@ -140,7 +140,7 @@ Now we will try another design formula that models the strain difference at time
 ```
 ddsTC <- DESeqDataSet(fission, ~ strain + minute + strain:minute)
 ```
-Then perform a likelihood ratio test, where we remove the strain-specific
+Then perform a likelihood ratio test (LRT), where we remove the strain-specific
 differences over time. Genes with small p values from this test are those which at one or more timepoints after time 0 showed a strain-specific effect. Note therefore that this will not give small p values to genes that moved up or down over time in the same way in both strains.
 
 ```
