@@ -120,7 +120,7 @@ This dataset has metadata (mcols) that you can use. Add symbol name to results t
 res$symbol <- mcols(dds)$symbol
 head(res[order(res$padj),], 10)
 ```
->Q Is the gene known to be affected among the differentially expressed? 
+>Q Is the "atf21" gene, known to be affected, among the differentially expressed? 
 
 Now we will transform data in a form that make it more suitable for clustering and visualisation:
 
