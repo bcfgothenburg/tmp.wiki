@@ -195,3 +195,5 @@ mat[mat < -thr] <- -thr
 mat[mat > thr] <- thr
 pheatmap(mat, breaks=seq(from=-thr, to=thr, length=101),cluster_col=FALSE)
 ```
+
+>Q Look at foldchages between 0 and 15 min. Which 4 genes have the highest difference in fold change between mutants and wild type?
