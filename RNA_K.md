@@ -4,7 +4,11 @@ Now you will use ``DESeq2``, an R package that estimates variance-mean dependenc
 
 We will first use a publicly available dataset from the article by Felix Haglund et al., “Evidence of a Functional Estrogen Receptor in Parathyroid Adenomas”, J Clin Endocrin Metab, Sep 2012. The purpose of the experiment was to investigate the role of the estrogen receptor in parathyroid tumors. The investigators derived primary cultures of parathyroid adenoma cells from 4 patients. These primary cultures were treated with diarylpropionitrile (DPN), an estrogen receptor β agonist, or with 4-hydroxytamoxifen (OHT). RNA was extracted at 24 hours and 48 hours from cultures under treatment and control.
 
-Copy the files "Para_samples.txt" and "counts_para.txt" to your home directory.
+Copy the files "Para_samples.txt" and "counts_para.txt" to your local computer.
+```
+scp username@rudy.biomedicine.gu.se://home/teacher11/RNASeq/Para_samples.txt .
+scp username@rudy.biomedicine.gu.se://home/teacher11/RNASeq/counts_para.txt .
+```
 Start ``R`` in your local computer.
 Select your working directory (where you have the ``counts_para.txt`` file) by clicking: ``Session -> Set Working Directory -> Choose directory``
 
