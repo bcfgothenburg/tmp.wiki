@@ -64,7 +64,7 @@ The header of the alignmentfile contains information of present chromosomes but 
 
 ## IGV 
 
-Load one alignment file into IGV. Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
+Load one alignment file into [IGV](http://software.broadinstitute.org/software/igv/). Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
 
 >Q. Is your dataset stranded, stranded reverse or unstranded?
 
