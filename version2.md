@@ -44,11 +44,11 @@ You can find the article [here](https://academic.oup.com/jid/article-lookup/doi/
 
 ## Working with the bam file
 
-Use samtools view to extract an unmapped read from the alignment file VL2 and [blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
+Use [Samtools view](http://www.htslib.org/doc/samtools.html) to extract an unmapped read from the alignment file VL2 and [blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
 
 >Q. What did you find out about your read? 
 
-Use samtools to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
+Use [Samtools](http://www.htslib.org/doc/samtools.html) to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
 
 For the first in pair read (rember [this](https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). 
 
@@ -63,7 +63,6 @@ The header of the alignmentfile contains information of present chromosomes but 
 >Q. Give me the commandline that created the alignment of VL2. 
 
 ## IGV 
-
 
 Load one alignment file into IGV. Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
 
