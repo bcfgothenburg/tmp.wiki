@@ -111,7 +111,12 @@ Next have a look at the second in pair read. Here you can find an S and an M in 
 
 Load one alignment file into [IGV](http://software.broadinstitute.org/software/igv/). Make sure that you have the alingment file and the indexed file in the same folder. Then zoom into your favourite gene (Make sure that your gene have some coverage).  
 
->Q. Is your dataset stranded, stranded reverse or unstranded?
+>Q. Use IGV to see view if your alignment is stranded or not. Does igv support what you found using the infer_experiment.py script? 
+
+Remeber that we talked about softclipping in the section below? Go to preferences to only view the sofclipped reads. 
+
+>Q. Can you find any regions with a large depth of softclipped reads? 
+
 
 ## Counting
 
