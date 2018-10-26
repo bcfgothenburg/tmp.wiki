@@ -2,7 +2,9 @@
 
 As you have already performed the quality filtering and alignment step we are taking on the analysis from the alignment files. 
 
-Just a reminder, a typical workflow for RNA-seq involves quality control, filtering, Alignment and Counting. 
+Your task is to hand-in an answer to all the questions below. 
+
+>Q. What are the typical steps you perform to obtain the alignment file? 
 
 Make links to the files in the folder Alignment (/home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment) which contains the full size alignment files together with the index files.
 
