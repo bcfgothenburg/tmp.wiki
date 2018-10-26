@@ -158,7 +158,9 @@ Deseq2 wants a count matrix as input meaning you have to merge all your count fi
 
 The next steps is to analyse the data in DEseq2. To learn to process paired data and time series data we choose two different datasets. But when you are done with DEseq2 statistical analysis part you can can come back here and analyse the leishmania dataset if you are curious. This is totally optional. You dont have to hand in anything for this optional part. 
 
-## Optional 
+## Optional Statistical Analysis Leishmania 
+
+
 
 
 
