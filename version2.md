@@ -79,7 +79,7 @@ The header of the alignmentfile contains information of present chromosomes but 
 
 [Rseqc](http://rseqc.sourceforge.net/) is a program consisting of multiple python scripts that can give you information about the quality of your data. 
 
-The script infer_experiment.py from [Rseqc](http://rseqc.sourceforge.net/) is really handy when you want information about what kind of sequencing stratiegies that have been used (paired end, single end, stranded, non stranded). 
+The script infer_experiment.py from [Rseqc](http://rseqc.sourceforge.net/) is really handy when you want information about what kind of sequencing strategies that have been used (paired end, single end, stranded, non stranded). 
 
 >Q. Run the script infer_experiment.py on one of the alignments (You can find it in the script folder). You can use the following reference bed file (/home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed). What did you find out about the experiment? 
 
@@ -99,13 +99,13 @@ From the unmapped file get the sequence from ERR1523942.5750075 and [blast](http
 
 >Q. What did you find out about the read? 
 
-Use [Samtools](http://www.htslib.org/doc/samtools.html) to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
+Use [Samtools](http://www.htslib.org/doc/samtools.html) to grep for read ERR1523948.6246788 in the alignmentfile VL2. This will give the both pairs of that read. 
 
 For the first in pair read (rember [this](https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). The cigar from the alignmentfile contains information about how the read mapped. 
 
 >Q. M in the cigar means matches and N means that there has been a skip in the alignment compared to the reference. The N is common in RNA-seq. Why do you think that is? Tip: Remeber that we are mapping towards the entire reference genome. Not the transcriptome. 
 
-Next have a look at the second in pair read. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. This might be indication of many thing, there might be a drop in the sequencing quality, problem in the alignment but also there might be a clue about fusions. Have this in mind when we are going to the following section about IGV. 
+Next have a look at the second in pair read. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. This might be indication of many thing, there might be a drop in the sequencing quality, problem in the alignment but also there might be a clue about fusions (one part of the rna being inserted somewhere else in the genome). Have this in mind when we are going to the following section about IGV. 
 
 ## IGV 
 
