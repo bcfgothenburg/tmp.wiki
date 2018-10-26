@@ -3,7 +3,11 @@
 As you have already performed the quality filtering and alignment step we are taking on the analysis at the alignment files. 
 Just a reminder, a typical workflow for RNA-seq involves quality control, filtering, Alignment and Counting. 
 
-Make links to the files in the folder Alignment (/home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment) which contains the full size alignment files together with the index files and the 21 chromosome Alignment files (/home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment_Chromosome21). 
+Make links to the files in the folder Alignment (/home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment) which contains the full size alignment files together with the index files.
+
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/
 
 Finally copy over the scripts found in /home/teacher11/Analysis_of_NGS_data_RNA_seq/Scripts. 
 
