@@ -71,14 +71,15 @@ for i in  *sortedByCoord.out.bam; do  samtools flagstat $i >  ${i%.bam}.flagstat
 
 >Q. Do you think the people involved in the study are male or female? 
 
-The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample was run. This can be handy if you don't know how the alignment was created. Use samtools to view the header. 
+The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample was run. This can be handy if you don't know how the alignment was created. Use samtools view  with the flag -H to display the header. 
 
 >Q. Give me the commandline that created the alignment of VL2. 
-
 
 ## Alignment QC using RseqC 
 
 [Rseqc](http://rseqc.sourceforge.net/) is a program consisting of multiple python scripts that can give you information about the quality of your data. 
+
+The script infer_experiment.py from [Rseqc](http://rseqc.sourceforge.net/) is really handy when you want information about what kind of sequencing stratiegies that have been used (paired end, single end, stranded, non stranded). 
 
 >Q. Run the script infer_experiment.py on one of the alignments (You can find it in the script folder). You can use the following reference bed file (/home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed). What did you find out about the experiment? 
 
