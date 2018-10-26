@@ -56,7 +56,6 @@ ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/VL3.ens.counts VL3.ens
 
 ```
 
-
 ## The Data
 
 For the first part we will be using samples that investigates Leishamias, which is a disease caused by protozoan parasites of the genus Leishmania. The raw data (``fastq`` files) were downloaded from [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) under the project ``E-MTAB-4902``. 
@@ -80,7 +79,7 @@ You can find the article [here](https://academic.oup.com/jid/article-lookup/doi/
 
 [Samtools](http://www.htslib.org/doc/samtools.html) is a great tool to gather the alignment statisics. Use [samtools](http://www.htslib.org/doc/samtools.html) to create flagstat files and idxstat files for all samples. Merge the reports using multiqc. Have a look at the multiqc output.
 
-Remember use a loop to run a command on multiple samples. See below how you can do it for the flagstat command. Try this for the idxstat command as well. 
+Remember how to use a loop to run a command on multiple samples. See below how you can do it for the flagstat command. Try this for the idxstat command as well. 
 
 ```
 for i in  *sortedByCoord.out.bam; do  samtools flagstat $i >  ${i%.bam}.flagstat;done
@@ -124,7 +123,7 @@ For the first in pair read (rember [this](https://broadinstitute.github.io/picar
 
 >Q. M in the cigar means matches and N means that there has been a skip in the alignment compared to the reference. The N is common in RNA-seq. Why do you think that is? Tip: Remeber that we are mapping towards the entire reference genome. Not the transcriptome. 
 
-Next have a look at the second in pair read. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. This might be indication of many thing, there might be a drop in the sequencing quality, problem in the alignment but also there might be a clue about fusions (one part of the rna being inserted somewhere else in the genome). Have this in mind when we are going to the following section about IGV. 
+Next have a look at the second in pair read. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. This might be indications of many things, there might be a drop in the sequencing quality, problem in the alignment but this might also be a clue about possible fusions (one part of the gene being inserted somewhereelse in the genome). Have this in mind when we are going to the following section about IGV. 
 
 ## IGV 
 
@@ -140,11 +139,11 @@ Remeber that we talked about softclipping in the section below? Go to preference
 
 Next step is to count the amount of reads aligned towards the genes in the reference genome. To save time we only focus on chromosome 21. 
 
-First extract all the reads that mapps towards chromsome 21 for one sample of your choosing save them to an samfile. 
+Extract all the reads that mapps towards chromsome 21 for one sample of your choosing and save them as a samfile. 
 
 There are multiple tools to extract the gene counts, here we are focusing on [HTseq](https://htseq.readthedocs.io/en/release_0.10.0/). 
 
-Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for your sam file that you created. Use the reference gtf file that you created a link towards in the beginning of the tasks (Homo_sapiens.GRCh37.75_chr21.gtf). An gtf file is a file containing the feature coordinates in the reference genome.  
+Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for your sam file that you created. Use the reference gtf file that you created a link towards in the beginning of the tasks (Homo_sapiens.GRCh37.75_chr21.gtf). A gtf file is a file containing feature coordinates in the reference genome.  
 
 Obs! Please ignore the warnings from htseq that tells you about missing pairs. This is because you only extracted reads towards chromosome 21. The missing pairs are mapping towards other chromsomes. 
 
@@ -156,8 +155,7 @@ Have a look at end of the count file. Here is statistics about the alignment and
 
 Deseq2 needs a count matrix as input meaning you have to merge all your count files so all columns represent one sample and all the rows represent one gene. Go to the count folder and merge all the count files using the command paste (paste merges all count tables, before using paste you need to know that the gene tables are in the same order and contains the same amount of data). 
 
-The next step is to analyse the data in DEseq2. To learn to process paired data and time series data we choose two other datasets. If you are curious on the statistical analysis you can come back here to analyse it using the code below.
-This is totally optional. You dont have to hand in anything for optional part. 
+The next step is to analyse the data in DEseq2. To learn to process paired data and time series data we choose two other datasets. If you are curious on the statistical analysis of this dataset you can come back here to analyse it using the code below. This is totally optional. You dont have to hand in anything for optional part. 
 
 ### Optional Statistical Analysis Leishmania 
 
