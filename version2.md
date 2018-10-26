@@ -83,7 +83,9 @@ The script infer_experiment.py from [Rseqc](http://rseqc.sourceforge.net/) is re
 
 >Q. Run the script infer_experiment.py on one of the alignments (You can find it in the script folder). You can use the following reference bed file (/home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed). What did you find out about the experiment? 
 
->Q. Which script would you use from [Rseqc](http://rseqc.sourceforge.net/) if you wanted to know if your samples were fragmented? Please give me the command on how you would run it on your data. To save time i run the program for you, have a look at the file geneBodyCoverage.curves.pdf (/home/teacher11/Analysis_of_NGS_data_RNA_seq/geneBodyCoverage.curves.pdf). Do you think we have a problem with fragmentation? 
+Sometimes you can have problem with the RNA beeing fragmented. You can detect this by having more coverage over the RNA at one end compared to the other. You can display this using the script geneBody_coverage.py. The fragmentation analysis is really slow so to save time I have run it for you. Have a look at the file `/home/teacher11/Analysis_of_NGS_data_RNA_seq/geneBodyCoverage.curves.pdf`
+
+>Q. Do you think we have a problem with fragmentation? 
 
 ## Working with the bam file
 
@@ -129,29 +131,6 @@ Have a look at the 5 last rows in the count files.
 
 Remove the 5 last rows for all the count files. Then merge the new count files using the python script Merge_CountTables.py. The script will output a file called MergedTable.txt. Have a look at it. 
  
-## Normalization 
-
-You cannot say anything of the expression by only using the counts as they are not normalized. You need to normalize your samples in a manner so the seuqeuncing depth is taken into account. There are multiple ways of doing this, I will show you how to calculate TMP and RPKMS. Deseq2 which is the program we will use for looking at the differential expression use another way using size factors, but more about this later. 
-
-Taken from [this](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/) page you are calculating **RPKMS** by: 
-
-1. Count up the total reads in a sample and divide that number by 1,000,000 – this is our “per million” scaling factor.
-2. Divide the read counts by the “per million” scaling factor. This normalizes for sequencing depth, giving you reads per million (RPM)
-3. Divide the RPM values by the length of the gene, in kilobases. This gives you RPKM.
-
-**TPMS** are calculated by: 
-
-1. Divide the read counts by the length of each gene in kilobases. This gives you reads per kilobase (RPK).
-2. Count up all the RPK values in a sample and divide this number by 1,000,000. This is your “per million” scaling factor.
-3. Divide the RPK values by the “per million” scaling factor. This gives you TPM.
-
->Q. Which normalization method is preferable when comparing samples between different experiments? 
-
-Calculate the TPMs using the script calcTPMS_Human_GRCH37.R for the output from Merge_CountTables.py. 
-
->Q. Have a look at tpms for the gene with the highest read counts for C1. Can you say something about the expression now? 
-
->Q. What is the sum of a sample in the TPM?
 
 
 
