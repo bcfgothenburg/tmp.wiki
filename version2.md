@@ -91,11 +91,13 @@ Sometimes you can have problem with the RNA beeing fragmented. You can detect th
 
 [Samtools](http://www.htslib.org/doc/samtools.html) is a good program for displaying and filtering the your alignment files. 
 
-Use samtools view with the flag for filter (-f) to extract all the unmapped reads from the alignmentfile Ctrl1Aligned.sortedByCoord.out.bam. You need to use the flag value found in column 2 from the alignment file to do this. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to set the correct value to f. 
+Use samtools view with the flag for filter (-f) to extract all the unmapped reads from the alignmentfile Ctrl1Aligned.sortedByCoord.out.bam and save to a new file. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to find the correct value to f. The flag values are found in the second column in the alignment file and contains the properties of the different reads (mapped, unmapped, first in pair, mapping strain etc)  
 
 >Q. How many unmapped reads do you have in sample Ctrl1Aligned.sortedByCoord.out.bam? 
 
->Q. What did you find out about your read? 
+From the unmapped file get the sequence from ERR1523942.5750075 and [blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. 
+
+>Q. What did you find out about the read? 
 
 Use [Samtools](http://www.htslib.org/doc/samtools.html) to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
 
