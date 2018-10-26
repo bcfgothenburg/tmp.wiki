@@ -6,6 +6,7 @@ Just a reminder, a typical workflow for RNA-seq involves quality control, filter
 Make links to the files in the folder Alignment (/home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment) which contains the full size alignment files together with the index files.
 
 ```
+# Links to the Alignment files
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam Ctrl1Aligned.sortedByCoord.out.bam
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam Ctrl2Aligned.sortedByCoord.out.bam
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl3Aligned.sortedByCoord.out.bam Ctrl3Aligned.sortedByCoord.out.bam
@@ -14,6 +15,8 @@ ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl5Aligned.sorted
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedByCoord.out.bam VL1Aligned.sortedByCoord.out.bam
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam VL2Aligned.sortedByCoord.out.bam
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam VL3Aligned.sortedByCoord.out.bam
+
+# Links to the index files
 
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam.bai Ctrl1Aligned.sortedByCoord.out.bam.bai
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam.bai Ctrl2Aligned.sortedByCoord.out.bam.bai
@@ -24,15 +27,14 @@ ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedBy
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam.bai VL2Aligned.sortedByCoord.out.bam.bai
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam.bai VL3Aligned.sortedByCoord.out.bam.bai
 
-#create links to the databases files 
+# Links to the database files
 
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/Homo_sapiens.GRCh37.75_chr21.gtf
 
 ```
 
-create links to the databases files 
 
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed
 ## The Data
 
 For the first part we will be using samples that investigates Leishamias, which is a disease caused by protozoan parasites of the genus Leishmania. The raw data (``fastq`` files) were downloaded from [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) under the project ``E-MTAB-4902``. 
