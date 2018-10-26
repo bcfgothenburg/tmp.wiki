@@ -58,8 +58,10 @@ You can find the article [here](https://academic.oup.com/jid/article-lookup/doi/
 
 [Samtools](http://www.htslib.org/doc/samtools.html) is a great tool to gather the alignment statisics. Use [samtools](http://www.htslib.org/doc/samtools.html) to create flagstat files and idxstat files for all samples. Merge the reports using multiqc. Have a look at the multiqc output.
 
+Remember use a loop to run a command on multiple samples. See below how you can do it for the flagstat command. Try this for the idxstat command as well. 
+
 ```
-test
+for i in  *sortedByCoord.out.bam; do  samtools flagstat $i >  ${i%.bam}.flagstat;done
 ```
 
 >Q. Which samples has the largest amount of total reads? How many reads? 
