@@ -117,26 +117,27 @@ Remeber that we talked about softclipping in the section below? Go to preference
 
 >Q. Can you find any regions with a large depth of softclipped reads? 
 
-
 ## Counting
 
 Next step is to count the amount of reads aligned towards the genes in the reference genome. To save time we only focus on chromosome 21. 
 
-There are multiple tools to extract the gene counts, we focus on [HTseq](https://htseq.readthedocs.io/en/release_0.10.0/) here 
+First extract all the reads that mapps towards chromsome 21 for one sample of your choosing save them to an samfile. 
 
-Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for all your samples. You can find the reference gtf  (Homo_sapiens.GRCh37.75.gtf) in /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/Homo_sapiens.GRCh37.75_chr21.gtf. 
+There are multiple tools to extract the gene counts, here we are focusing on [HTseq](https://htseq.readthedocs.io/en/release_0.10.0/). 
 
-OBS! Htseq in rudy is of an old version. Therefore the program won't handle bamfile. Pipe from samtools view into htseq-count to avoid this problem. 
+Use Htseq-count to count amount of reads mapped to genes to chromsome 21 for your sam file that you created. Use the reference gtf file that you created a link towards in the beginning of the tasks (Homo_sapiens.GRCh37.75_chr21.gtf). An gtf file is a file containing the feature coordinates in the reference genome.  
 
->Q. Which gene has most counts in sample C1? Have a look at this gene for all the samples. Can you say something about the expression for this gene? 
+Obs! Please ignore the warnings from htseq that tells you about missing pairs. This is because you only extracted reads towards chromosome 21. The missing pairs are mapping towards other chromsomes. 
 
-Have a look at the 5 last rows in the count files. 
-
->Q. What information does these rows give you? 
-
-Remove the 5 last rows for all the count files. Then merge the new count files using the python script Merge_CountTables.py. The script will output a file called MergedTable.txt. Have a look at it. 
+>Q. How many genes do you have in the count file that have no expression? 
  
+>Q. Which gene have the highest amount of count? 
 
+Have a look at end of the count file. Here is statistics about the alignment and how many reads that were mapping towards annotated features. Always have a look at these last rows when you have the output from htseq but before you start running the statistical analysis remove them so these numbers won't affect the following steps. 
+
+Deseq2 wants a count matrix as input meaning you have to merge all your count files so all columns represent one sample and all the rows represent one gene. You can merge all your samples either using paste (if you have the same amount of genes and same sorting order in all your countfiles). 
+
+Now lets go to the statistical analysis in R. 
 
 
 
