@@ -157,7 +157,7 @@ Deseq2 needs a count matrix as input meaning you have to merge all your count fi
 
 The next step is to analyse the data in DEseq2. To learn to process paired data and time series data we choose two other datasets. If you are curious on the statistical analysis of this dataset you can come back here to analyse it using the code below. This is totally optional. You dont have to hand in anything for optional part. 
 
-### Optional Statistical Analysis Leishmania 
+# Optional Statistical Analysis Leishmania 
 
 Here you will use ``DESeq2``, an R package that estimates variance-mean dependence in count data from high-throughput sequencing assays and tests for differential expression based on a model using the negative binomial distribution.
 
