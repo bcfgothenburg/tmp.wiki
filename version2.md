@@ -71,6 +71,9 @@ for i in  *sortedByCoord.out.bam; do  samtools flagstat $i >  ${i%.bam}.flagstat
 
 >Q. Do you think the people involved in the study are male or female? 
 
+The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample was run. This can be handy if you don't know how the alignment was created. Use samtools to view the header. 
+
+>Q. Give me the commandline that created the alignment of VL2. 
 
 
 ## Alignment QC using RseqC 
