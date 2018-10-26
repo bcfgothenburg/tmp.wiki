@@ -6,10 +6,18 @@ Your task is to hand-in an answer to all the questions below.
 
 >Q. What are the typical steps you perform to obtain the alignment file? 
 
-Make links to the files in the folder Alignment (/home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment) which contains the full size alignment files together with the index files.
+Create the folders db, Alignment and Counts in your home directory 
 
 ```
-# Links to the Alignment files
+mkdir db
+mkdir Alignments
+mkdir Counts
+```
+
+Create links to the following files to your created folders 
+
+```
+# Links to the Alignment files to your Alignments folder
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam Ctrl1Aligned.sortedByCoord.out.bam
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam Ctrl2Aligned.sortedByCoord.out.bam
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl3Aligned.sortedByCoord.out.bam Ctrl3Aligned.sortedByCoord.out.bam
@@ -19,7 +27,7 @@ ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedBy
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam VL2Aligned.sortedByCoord.out.bam
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam VL3Aligned.sortedByCoord.out.bam
 
-# Links to the index files
+# Links to the index files to your Alignments folder 
 
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam.bai Ctrl1Aligned.sortedByCoord.out.bam.bai
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam.bai Ctrl2Aligned.sortedByCoord.out.bam.bai
@@ -30,10 +38,21 @@ ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedBy
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam.bai VL2Aligned.sortedByCoord.out.bam.bai
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam.bai VL3Aligned.sortedByCoord.out.bam.bai
 
-# Links to the database files
+# Links to the database files to your database folder 
 
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/Homo_sapiens.GRCh37.75_chr21.gtf
+
+# Links to the Count files to your Count folder 
+
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/Ctrl1.ens.counts Ctrl1.ens.counts
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/Ctrl2.ens.counts Ctrl2.ens.counts
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/Ctrl3.ens.counts Ctrl3.ens.counts
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/Ctrl4.ens.counts Ctrl4.ens.counts
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/Ctrl5.ens.counts Ctrl5.ens.counts
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/VL1.ens.counts VL1.ens.counts
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/VL2.ens.counts VL2.ens.counts
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Counts/VL3.ens.counts VL3.ens.counts
 
 ```
 
@@ -135,7 +154,11 @@ Obs! Please ignore the warnings from htseq that tells you about missing pairs. T
 
 Have a look at end of the count file. Here is statistics about the alignment and how many reads that were mapping towards annotated features. Always have a look at these last rows when you have the output from htseq but before you start running the statistical analysis remove them so these numbers won't affect the following steps. 
 
-Deseq2 wants a count matrix as input meaning you have to merge all your count files so all columns represent one sample and all the rows represent one gene. You can merge all your samples either using paste (if you have the same amount of genes and same sorting order in all your countfiles). 
+Deseq2 wants a count matrix as input meaning you have to merge all your count files so all columns represent one sample and all the rows represent one gene.
+You can merge all your samples using Paste. Do this for the counts files 
+
+
+You can merge all your samples either using paste (if you have the same amount of genes and same sorting order in all your countfiles). 
 
 Now lets go to the statistical analysis in R. 
 
