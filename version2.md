@@ -23,41 +23,12 @@ ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl5Aligned.sorted
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedByCoord.out.bam.bai VL1Aligned.sortedByCoord.out.bam.bai
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam.bai VL2Aligned.sortedByCoord.out.bam.bai
 ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam.bai VL3Aligned.sortedByCoord.out.bam.bai
+
+#create links to the databases files 
+
+ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed
+
 ```
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam Ctrl1Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam Ctrl2Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl3Aligned.sortedByCoord.out.bam Ctrl3Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl4Aligned.sortedByCoord.out.bam Ctrl4Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl5Aligned.sortedByCoord.out.bam Ctrl5Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedByCoord.out.bam VL1Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam VL2Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam VL3Aligned.sortedByCoord.out.bam
-
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam.bai Ctrl1Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam.bai Ctrl2Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl3Aligned.sortedByCoord.out.bam.bai Ctrl3Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl4Aligned.sortedByCoord.out.bam.bai Ctrl4Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl5Aligned.sortedByCoord.out.bam.bai Ctrl5Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedByCoord.out.bam.bai VL1Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam.bai VL2Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam.bai VL3Aligned.sortedByCoord.out.bam.bai`
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam Ctrl1Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam Ctrl2Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl3Aligned.sortedByCoord.out.bam Ctrl3Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl4Aligned.sortedByCoord.out.bam Ctrl4Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl5Aligned.sortedByCoord.out.bam Ctrl5Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedByCoord.out.bam VL1Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam VL2Aligned.sortedByCoord.out.bam
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam VL3Aligned.sortedByCoord.out.bam
-
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl1Aligned.sortedByCoord.out.bam.bai Ctrl1Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl2Aligned.sortedByCoord.out.bam.bai Ctrl2Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl3Aligned.sortedByCoord.out.bam.bai Ctrl3Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl4Aligned.sortedByCoord.out.bam.bai Ctrl4Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/Ctrl5Aligned.sortedByCoord.out.bam.bai Ctrl5Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL1Aligned.sortedByCoord.out.bam.bai VL1Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL2Aligned.sortedByCoord.out.bam.bai VL2Aligned.sortedByCoord.out.bam.bai
-ln -s /home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment/VL3Aligned.sortedByCoord.out.bam.bai VL3Aligned.sortedByCoord.out.bam.bai
 
 create links to the databases files 
 
