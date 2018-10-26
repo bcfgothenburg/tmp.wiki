@@ -83,13 +83,17 @@ The script infer_experiment.py from [Rseqc](http://rseqc.sourceforge.net/) is re
 
 >Q. Run the script infer_experiment.py on one of the alignments (You can find it in the script folder). You can use the following reference bed file (/home/teacher11/Analysis_of_NGS_data_RNA_seq/db/hg19_RefSeq.bed). What did you find out about the experiment? 
 
-Sometimes you can have problem with the RNA beeing fragmented. You can detect this by having more coverage over the RNA at one end compared to the other. You can display this using the script geneBody_coverage.py. The fragmentation analysis is really slow so to save time I have run it for you. Have a look at the file `/home/teacher11/Analysis_of_NGS_data_RNA_seq/geneBodyCoverage.curves.pdf`
+Sometimes you can have problem with the RNA beeing fragmented. You can detect this by having more coverage over the RNA at one end compared to the other. You can display this using the script geneBody_coverage.py. The fragmentation analysis is really slow so to save time I have run it for you. Have a look at the file /home/teacher11/Analysis_of_NGS_data_RNA_seq/geneBodyCoverage.curves.pdf. 
 
 >Q. Do you think we have a problem with fragmentation? 
 
 ## Working with the bam file
 
-Use [Samtools view](http://www.htslib.org/doc/samtools.html) to extract an unmapped read from the alignment file VL2 and [blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) it towards the nr database. Hint use the flags values which is found in column 2 in the alignment file. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to decode it. 
+[Samtools](http://www.htslib.org/doc/samtools.html) is a good program for displaying and filtering the your alignment files. 
+
+Use samtools view with the flag for filter (-f) to extract all the unmapped reads from the alignmentfile Ctrl1Aligned.sortedByCoord.out.bam. You need to use the flag value found in column 2 from the alignment file to do this. You can use [this](https://broadinstitute.github.io/picard/explain-flags.html) page to set the correct value to f. 
+
+>Q. How many unmapped reads do you have in sample Ctrl1Aligned.sortedByCoord.out.bam? 
 
 >Q. What did you find out about your read? 
 
