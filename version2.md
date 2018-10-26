@@ -1,6 +1,7 @@
 ### RNA seq Processing 
 
-As you have already performed the quality filtering and alignment step we are taking on the analysis at the alignment files. 
+As you have already performed the quality filtering and alignment step we are taking on the analysis from the alignment files. 
+
 Just a reminder, a typical workflow for RNA-seq involves quality control, filtering, Alignment and Counting. 
 
 Make links to the files in the folder Alignment (/home/teacher11/Analysis_of_NGS_data_RNA_seq/Alignment) which contains the full size alignment files together with the index files.
@@ -67,6 +68,8 @@ for i in  *sortedByCoord.out.bam; do  samtools flagstat $i >  ${i%.bam}.flagstat
 >Q. Which samples has the largest amount of total reads? How many reads? 
 
 >Q. Do you think the people involved in the study are male or female? 
+
+
 
 ## Alignment QC using RseqC 
 
