@@ -200,7 +200,7 @@ Now we load the gene counts:
 
 ```r
 # Reading the sample information 
-counts <- read.table("geneCounts.txt", header=TRUE, row.names=1, sep="\t", as.is=TRUE)
+counts <- read.table("geneCounts.txt", header=TRUE, row.names=1, sep="\t", as.is=TRUE) # OBS change the name to the filename of your count file! 
 head(counts)
 ```
 
@@ -349,7 +349,7 @@ head(res_ann)
 [Here](https://bioconductor.org/packages/release/bioc/vignettes/biomaRt/inst/doc/biomaRt.html) you can find more information on how to use the ``biomaRt`` package.
 
 
-Now let's save our results to a text file. This file will used later on for the the GO and pathway analyses:
+Now let's save our results to a text file.
 
 ```r
 write.table(res_ann, file="VL_vs_Ctrl_DE.txt", col.names=TRUE, row.names=TRUE, sep="\t", quote=FALSE, na="NA")
