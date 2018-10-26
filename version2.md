@@ -156,6 +156,10 @@ Have a look at end of the count file. Here is statistics about the alignment and
 
 Deseq2 wants a count matrix as input meaning you have to merge all your count files so all columns represent one sample and all the rows represent one gene. Go to the count folder and merge all the count files using the command paste (paste merges all count tables, before using paste you need to know that the gene tables are in the same order and contains the same amount of data). 
 
+The next steps is to analyse the data in DEseq2. To learn to process paired data and time series data we choose two different datasets. But when you are done with DEseq2 statistical analysis part you can can come back here and analyse the leishmania dataset if you are curious. This is totally optional. You dont have to hand in anything for this optional part. 
+
+## Optional 
+
 
 
 
