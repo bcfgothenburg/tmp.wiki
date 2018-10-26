@@ -101,17 +101,11 @@ From the unmapped file get the sequence from ERR1523942.5750075 and [blast](http
 
 Use [Samtools](http://www.htslib.org/doc/samtools.html) to grep for read ERR1523948.6246788 in the alignmentfile VL2. What you will see is the both pairs of that read. 
 
-For the first in pair read (rember [this](https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). 
+For the first in pair read (rember [this](https://broadinstitute.github.io/picard/explain-flags.html) page) have a look at the cigar (column 6). The cigar from the alignmentfile contains information about how the read mapped. 
 
->Q. M in the cigar means matches, but what do you think N means and why do you think it is much more common to see it in the RNA seq data than in the DNA seq data? 
+>Q. M in the cigar means matches and N means that there has been a skip in the alignment compared to the reference. The N is common in RNA-seq. Why do you think that is? Tip: Remeber that we are mapping towards the entire reference genome. Not the transcriptome. 
 
-Next have a look at the second in pair read. 
-
->Q. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. What might this be an indication of?  
-
-The header of the alignmentfile contains information of present chromosomes but also how the command line for the sample was run. This can be handy if you don't know how the alignment was created. Use samtools to view the header. 
-
->Q. Give me the commandline that created the alignment of VL2. 
+Next have a look at the second in pair read. Here you can find an S and an M in the cigar string. S stands for softclipping, meaning that the first part of the read is clipped away while the second part of the read mapps perfectly. This might be indication of many thing, there might be a drop in the sequencing quality, problem in the alignment but also there might be a clue about fusions. Have this in mind when we are going to the following section about IGV. 
 
 ## IGV 
 
