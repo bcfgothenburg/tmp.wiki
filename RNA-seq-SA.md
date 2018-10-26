@@ -1,4 +1,4 @@
-### RNA seq Processing 
+# RNA seq Processing 
 
 As you have already performed the quality filtering and alignment step we are taking on the analysis from the alignment files. 
 
