@@ -58,6 +58,10 @@ You can find the article [here](https://academic.oup.com/jid/article-lookup/doi/
 
 [Samtools](http://www.htslib.org/doc/samtools.html) is a great tool to gather the alignment statisics. Use [samtools](http://www.htslib.org/doc/samtools.html) to create flagstat files and idxstat files for all samples. Merge the reports using multiqc. Have a look at the multiqc output.
 
+```
+test
+```
+
 >Q. Which samples has the largest amount of total reads? How many reads? 
 
 >Q. Do you think the people involved in the study are male or female? 
