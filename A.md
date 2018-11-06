@@ -6,10 +6,10 @@ The aim with this practical is to introduce you to some R packages for the analy
 
 ## The Data
 
-The scRNA-seq data can be found at the ArrayExpress database at EMBL-EBI under accession number E-MTAB-6142.
+The scRNA-seq data can be found at the ArrayExpress database at EMBL-EBI under accession number [E-MTAB-6142](https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-6142/).
 In total, we have 96 samples (cells), these were sorted according to cell cycle phases G1, S and G2/M obtaining 32 cells for each phase.
 
-The Smart-seq2 protocol was used to generate the libraries and they were sequenced in an Illumina NextSeq500. ERCC  spike-in controls where added to 
+The Smart-seq2 protocol was used to generate the libraries and they were sequenced in an Illumina NextSeq500. ERCC  spike-in controls were used.
 
 
 
