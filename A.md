@@ -11,6 +11,60 @@ In total, we have 96 samples (cells), these were sorted according to cell cycle 
 
 The Smart-seq2 protocol was used to generate the libraries and they were sequenced in an Illumina NextSeq500. ERCC  spike-in controls were used.
 
+## From QC to gene counts
 
+Here we will just interpret the results from these processes, if you want to know more on how to run these tools, you can have look [here](https://github.com/bcfgothenburg/VT18/wiki/RNAseq-II:-QC-and-data-preprocessing). Just remember that most of these tools run in a Unix environment.
 
+### QC
 
+A first in any sequencing project is to check the quality of the sequencing data. 
+
+[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program
+that generates general statistics from high throughput data (and pipelines), creating an HTML 
+report per sample. To gather all the statistics from all the samples we use [MultiQC](http://multiqc.info/), a tool that summarizes different types of analysis into a single report.
+
+Have a look at the ``raw_multiqc.html`` report and answer the following:
+
+>Q. What is the difference between these files: S_99.1 and S_99.2? 
+
+>Q. Which sample has the higher amount of reads?
+
+>Q. Are there any samples labeled as "Failed" under the "Sequence Quality Histograms"? Would you keep those samples for further analysis?
+
+>Q. Why do all the samples "Failed" the "Per Base Sequence Content"? 
+
+>Q. Why do most of the samplers are labeled as "Warning" under the "Sequence Duplication Levels"?
+
+>Q. What does having "Adapter Content" mean?
+
+### Filtering/trimming
+
+The next step is to filter/trim our data based on its quality. There are different tools for doing this such as [FastX](http://hannonlab.cshl.edu/fastx_toolkit/), [Trim Galore!](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/) and [PRINSEQ](http://prinseq.sourceforge.net/) among others. For this example, we used ``PRINSEQ``.
+
+>Q. What would be your filtering/trimming strategy?
+
+### Mapping
+
+Once you have a really nice dataset, it is time to map our reads to the reference genome. When using ERCC controls, it is common to add all these sequences to the reference genome, so we can identify these reads and use them for normalization. 
+
+There are different mappers for RNAseq data, the most common are: [Tophat](http://ccb.jhu.edu/software/tophat/index.shtml), [STAR](https://github.com/alexdobin/STAR) and [HISAT](https://ccb.jhu.edu/software/hisat2/index.shtml). For our example, ``STAR`` was used for the mapping and we used ``MultiQC`` again to compile the results. Open the ``alignment_multiqc.html`` report and answer the following:
+
+>Q. What is the range of "% Aligned" reads among your samples?
+
+>Q. What percentage of "Unmapped" reads do you have among your samples (approx)?  
+
+>Q. Are there any samples we should remove due to low number of mapped reads? Which ones?
+
+### Feature counts
+
+Now that we have our reads mapped to the reference genome, we need to count the amount of reads per gene. For that you can use [HTseq](http://htseq.readthedocs.io/en/master/count.html) or [featureCounts](http://bioinf.wehi.edu.au/featureCounts/), among others. These tools take a GTF file (a gene description text file) and counts the amount of reads on those regions. Here we used ``HTSeq`` and generated the ``all.counts`` file.
+
+Open the file and inspect its content.
+
+>Q. What are the columns and rows? 
+
+>Q. How many genes and ERCC controls are quantified?
+
+##
+
+Now 
