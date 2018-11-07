@@ -21,11 +21,18 @@ A first in any sequencing project is to check the quality of the sequencing data
 
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program
 that generates general statistics from high throughput data (and pipelines), creating an HTML 
-report per sample. To gather all the statistics from all the samples we use [MultiQC](http://multiqc.info/), a tool that summarizes different types of analysis into a single report.
+report per sample. To gather all the statistics from all the samples we use [MultiQC](http://multiqc.info/), a tool that summarizes different types of analysis into a single report:
 
-Have a look at the ``raw_multiqc.html`` report and answer the following:
+```
+fastqc -o . G1_34.1.fastq
+fastqc -o . G1_34.2.fastq
+...
+multiqc -i raw -n raw_multiqc .
+```
 
->Q. What is the difference between these files: S_99.1 and S_99.2? 
+Open the ``raw_multiqc.html`` report in a web browser and answer the following:
+
+>Q. Why are there 2 files from the same sample, for instance: S_99.1 and S_99.2? 
 
 >Q. Which sample has the higher amount of reads?
 
@@ -41,13 +48,34 @@ Have a look at the ``raw_multiqc.html`` report and answer the following:
 
 The next step is to filter/trim our data based on its quality. There are different tools for doing this such as [FastX](http://hannonlab.cshl.edu/fastx_toolkit/), [Trim Galore!](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/) and [PRINSEQ](http://prinseq.sourceforge.net/) among others. For this example, we used ``PRINSEQ``.
 
->Q. What would be your filtering/trimming strategy?
+```
+prinseq_lite -fastq G1_34.1.fastq -fastq2 G1_34.2.fastq \
+     -min_len 20 \
+     -min_qual_mean 20 \
+     -ns_max_p 10 \
+     -trim_qual_right 2 \
+     -out_bad null \
+     -out_good G1_34 
+```
+>Q. Explain how we are filtering the data, according to the expression above
 
 ### Mapping
 
 Once you have a really nice dataset, it is time to map our reads to the reference genome. When using ERCC controls, it is common to add all these sequences to the reference genome, so we can identify these reads and use them for normalization. 
 
-There are different mappers for RNAseq data, the most common are: [Tophat](http://ccb.jhu.edu/software/tophat/index.shtml), [STAR](https://github.com/alexdobin/STAR) and [HISAT](https://ccb.jhu.edu/software/hisat2/index.shtml). For our example, ``STAR`` was used for the mapping and we used ``MultiQC`` again to compile the results. Open the ``alignment_multiqc.html`` report and answer the following:
+There are different mappers for RNAseq data, the most common are: [Tophat](http://ccb.jhu.edu/software/tophat/index.shtml), [STAR](https://github.com/alexdobin/STAR) and [HISAT](https://ccb.jhu.edu/software/hisat2/index.shtml). For our example, ``STAR`` was used for the mapping and we used ``MultiQC`` again to compile the results. 
+
+```
+STAR --genomeDir GRCh38.90_ECCR/StarIndex_2.5.2b \
+     --readFilesIn G1_34.1.fastq G1_34.2.fastq \
+     --outSAMtype BAM SortedByCoordinate \
+     --outFileNamePrefix G1_34_ \
+     --runThreadN 16  
+
+multiqc -i alignment -n alignment_multiqc .
+```
+
+Open the ``alignment_multiqc.html`` report and answer the following:
 
 >Q. What is the range of "% Aligned" reads among your samples?
 
@@ -57,9 +85,13 @@ There are different mappers for RNAseq data, the most common are: [Tophat](http:
 
 ### Feature counts
 
-Now that we have our reads mapped to the reference genome, we need to count the amount of reads per gene. For that you can use [HTseq](http://htseq.readthedocs.io/en/master/count.html) or [featureCounts](http://bioinf.wehi.edu.au/featureCounts/), among others. These tools take a GTF file (a gene description text file) and counts the amount of reads on those regions. Here we used ``HTSeq`` and generated the ``all.counts`` file.
+Now that we have our reads mapped to the reference genome, we need to count the amount of reads per gene. For that you can use [HTseq](http://htseq.readthedocs.io/en/master/count.html) or [featureCounts](http://bioinf.wehi.edu.au/featureCounts/), among others. These tools take a GTF file (a gene description text file) and counts the amount of reads on those regions. Here we used ``HTSeq`` and generated the ``all.counts`` file with a costume script.
 
-Open the file and inspect its content.
+```
+htseq-count -f bam -r pos -s no -m union G1_34_Aligned.sortedByCoord.out.bam Homo_sapiens.GRCh38.90.ERCC.gtf
+mergeCountsRNA.pl > all.counts
+```
+Open the ``all.counts`` file and inspect its content.
 
 >Q. What are the columns and rows? 
 
