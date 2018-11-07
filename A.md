@@ -2,7 +2,7 @@
 
 The aim with this practical is to introduce you to some R packages for the analysis of single cell RNAseq data (scRNAseq). In this section we will work with Smart-Seq data derived from single cells progressing through the cell cycle without prior syncrhonization. You can find more information about this study [here](https://www.sciencedirect.com/science/article/pii/S002228361730493X).
 
-*Please have in mind that every scRNAseq project is different and since there are no golden standards yet, most of the analyses are tailored made. This is just an introduction of some of the data characteristics, principles and analyses that are general to many single cell sequencing applications.*
+**Please have in mind that every scRNAseq project is different and since there are no golden standards yet, most of the analyses are tailored made. This is just an introduction of some of the data characteristics, principles and analyses that are general to many single cell sequencing applications.**
 
 ## The Data
 
@@ -13,7 +13,7 @@ The Smart-seq2 protocol was used to generate the libraries and they were sequenc
 
 ## From QC to gene counts
 
-Here we will just interpret the results from these processes, if you want to know more on how to run these tools, you can have look [here](https://github.com/bcfgothenburg/VT18/wiki/RNAseq-II:-QC-and-data-preprocessing). Just remember that most of these tools run in a Unix environment.
+For this section you will be interpreting the results from a series of processes. Most of the tools mentioned here, run in a Unix environment and you will not be running them, however we are providing you with the code to process one sample as an example. If you want to know more on how to run these tools, you can have look [here](https://github.com/bcfgothenburg/VT18/wiki/RNAseq-II:-QC-and-data-preprocessing). 
 
 ### QC
 
