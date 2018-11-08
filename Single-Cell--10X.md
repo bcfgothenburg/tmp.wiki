@@ -25,8 +25,8 @@ Loupe cell browser is a software developed by 10X. The cellranger pipeline outpu
 Load the 9K .cloupe file into Loupe cell browser. 
 
 There are two different clustering algorithms from cellranger. The graphbased and the K-means. 
-* The graph-based builds a sparse nearest-neighbor graph. The amount of K (neighbours) are scaled by the total amount of cells. 
-* The K-mean clustering is instead a clustering method where the user defines the amount of K (clusters). 
+* The `graph-based` clustering builds a sparse nearest-neighbor graph. The amount of K (neighbours) are scaled by the total amount of cells. 
+* The `K-mean` clustering is instead a clustering method where the user defines the amount of K (clusters). 
 
 >Q. Mention a case were you would might want to try K-mean clustering over the graph-based. 
 
