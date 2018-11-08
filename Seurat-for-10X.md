@@ -143,5 +143,32 @@ You can also save the most variable genes as a text file. Here we print the most
 PrintPCA(object = brainobject, pcs.print = 1:5, genes.print = 5, use.full = FALSE) 
 ```
 
+Change in the code so you print most variable genes from PC 10. 
 
+> Q. Which are the 10 most variable genes from the PC10 (both directions)? 
 
+Seurat clusters the cells based on the PC score therefore you need to know how many pcs to use for the tSNE clustering. 
+You need to ask yourself how many PCs you need to capture the overall variation through the dataset. You can descide how many PCs to choose by looking at their standard deviation. You can estimate this by using the bowelplot, choosing the PCs you have before you detect a elbow in the graph. 
+
+```
+PCElbowPlot(object = brainobject) 
+```
+> Q. How many PCs would you use throughout the rest of the clustering analysis? 
+
+## Finding the clusters  
+
+Next step is to create the TSNE using the 15 first PCs. The resolution is a parameter that sets the granularity of the clusters. If you increse the resolution you will detect more clusters. 
+
+```
+brainobject <- FindClusters(object = brainobject, reduction.type = "pca", dims.use = 1:15, resolution = 0.6, print.output = 0, save.SNN = TRUE)
+```
+Your clusters are saved in the brainobject where every cell is sorted into a cluster. By using the level function in R you can display the different groups within the brainobject identity.  
+
+```
+levels(brainobject@ident)
+```
+> Q. How many clusters did you find? 
+
+## TSNE 
+
+Now we can plot the clusters that we detected into a tSNE. Here we display the tsne plots for the first 15 PCs 
