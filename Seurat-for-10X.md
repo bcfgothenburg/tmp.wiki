@@ -171,6 +171,16 @@ levels(brainobject@ident)
 ```
 > Q. How many clusters did you find? 
 
-## TSNE 
+## tSNE
 
-Now we can plot the clusters that we detected into a tSNE. Here we display the tsne plots for the first 15 PCs 
+A tSNE is similair to the PCA and is used for dimensionality reduction and visualization. But unlike the PCA the tSNE search for patterns in a non-linear style. 
+
+Next step is to plot the clusters that were detected in the FindClusters step into a tSNE. Here we display the tSNE plot for the first 15 PCs.
+
+```
+brainobject <- RunTSNE(object = brainobject, dims.use = 1:15, do.fast = TRUE)
+TSNEPlot(object = brainobject, do.label = T) # Add the labels to each clusters
+```
+
+## Cell Markers through the clusters 
+
