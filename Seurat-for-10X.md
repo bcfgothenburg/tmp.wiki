@@ -17,6 +17,7 @@ library(dplyr)
 Set working path to directory containing the filtered_gene_bc_matrices folder 
 ```
 # change the path to the full path to your filtered_gene_bc_matrices
+
 setwd("/filtered_gene_bc_matrices")
 
 ```
