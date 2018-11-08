@@ -115,7 +115,9 @@ brainobject <- ScaleData(object = brainobject, vars.to.regress ="nUMI",display.p
 
 ## PCA  
 
-By default the most variable genes are used, those are the genes that we detected in the FindVariableGenes step. First step is to do the PCA calculation. 
+Remember the PCA is a linnear algorithm. The idea is to find the first PC which captures the largest variance in the data. When that "line" is set the second PC is set to be orthogonal to the first that has the highest variance among the possible outcomes.  
+
+By default the most variable genes are used to calculate the PCs, those are the genes that we detected in the FindVariableGenes step. 
 
 ```
 brainobject <- RunPCA(object = brainobject, pc.genes = brainobject@var.genes, do.print = FALSE)
