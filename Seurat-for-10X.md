@@ -1,6 +1,6 @@
 ## Dataset 
 
-For this analysis we will be using the 9K braincell [dataset](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k) from E18 Mouse. 
+For this analysis we will be using the 9K brain-cells [dataset](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k) from the E18 Mouse. 
 
 You can download the required files from the [GU-box](https://gubox.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca). Download the compressed folder  filtered_gene_bc_matrices.zip and unzip it in a folder of your choice. 
 
