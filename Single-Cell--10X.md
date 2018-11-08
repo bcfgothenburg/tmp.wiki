@@ -6,7 +6,7 @@ In this practical will will focus on the expression dataset from E18 mouse. The 
 
 Download the cloupe file (neuron_9k_cloupe.cloupe) and the quality html file (neuron_9k_web_summary.html) from the [gubox](https://gubox.app.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca). 
 
-To dowload Cloupe click the following [link](https://support.10xgenomics.com/single-cell-gene-expression/software/downloads/latest). 
+To dowload the software Cloupe click the following [link](https://support.10xgenomics.com/single-cell-gene-expression/software/downloads/latest). 
 
 ## Quality Control 
 
@@ -25,10 +25,8 @@ Loupe cell browser is a software developed by 10X. The cellranger pipeline outpu
 Load the 9K .cloupe file into Loupe cell browser. 
 
 There are two different clustering algorithms from cellranger. The graphbased and the K-means. 
-
-The graph-based builds a sparse nearest-neighbor graph. The amount of K (neighbours) are scaled by the total amount of cells. 
-
-The K-mean clustering is instead a clustering method where the user defines the amount of K (clusters). 
+* The graph-based builds a sparse nearest-neighbor graph. The amount of K (neighbours) are scaled by the total amount of cells. 
+* The K-mean clustering is instead a clustering method where the user defines the amount of K (clusters). 
 
 >Q. Mention a case were you would might want to try K-mean clustering over the graph-based. 
 
