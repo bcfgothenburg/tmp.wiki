@@ -47,3 +47,9 @@ brainobject
 ```
 > Q. How many genes and cells were removed in the importing step? 
 
+## Filtering
+
+Here we are creating the violin plots that shows the amount of genes per cell and the umi-counts per cell. 
+
+
+
