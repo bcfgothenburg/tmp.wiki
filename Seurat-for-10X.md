@@ -209,7 +209,7 @@ as.data.frame(brainobject.markers %>% group_by(cluster) %>% top_n(2, avg_diff))
 
 > Q. Olig1 is a marker for which cluster? What is the P-value? 
 
-Olig1 is a known marker for oligodendrocytes. Displaying the counts in a vioploin plot gives a quick overview of the amount of counts in all the different clusters. 
+Olig1 is a known marker for oligodendrocytes. Displaying the counts in a vioploin plot gives a quick overview of the amount of counts (normalized) in all the different clusters. 
 
 ```
 VlnPlot(object = brainobject, features.plot = "Olig1")
