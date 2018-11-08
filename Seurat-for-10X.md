@@ -27,6 +27,11 @@ Read in the 10X data by putting the path to the mm10 folder within filtered_gene
 brain.data <- Read10X(data.dir = "filtered_gene_bc_matrices/mm10/")
 
 ```
+Have a look at the dimensions of the brain.data rawdata object. 
 
+```
+brain.data@Dim
+
+```
 
 
