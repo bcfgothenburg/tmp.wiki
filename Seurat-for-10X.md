@@ -76,7 +76,7 @@ raw.filt<-as.matrix(brainobject@data)
 ```
 ## Normalization
 
-Seurat uses a global scaling normalization method called LogNormalize that normalizes the gene expression measurments for each cell by the total expression, multiplies this by a scaling factor (10 000) and log transforms the results. Similair to cpm counts. 
+Seurat uses a global scaling normalization method called LogNormalize that normalizes the gene expression measurments for each cell by the total counts in the cell, multiplies this by a scaling factor (10 000) and log transforms the results. Similair to cpm counts. 
 
 ```
 brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", 
