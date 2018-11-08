@@ -67,5 +67,11 @@ Lets have a look at the dimensions of the newly filtered dataset.
 dim(brainobject@data)
 ```
 
- 
+> Q. How many genes and cells do you have left in the filtered dataset?  
+
+Saving the raw data filtered raw data as a matrix.  
+
+```
+raw.filt<-as.matrix(brainobject@data)
+```
 
