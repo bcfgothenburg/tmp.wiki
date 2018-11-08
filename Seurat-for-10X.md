@@ -84,3 +84,28 @@ brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNorm
 ```
 
 The filtered normalized values are saved under data in the seurat object. Below we are plotting the count distributions between the filtered dataset and the normalized filtered dataset. 
+
+```
+par(mfrow=c(1,2))
+hist(raw.filt, main="Filtered Raw", xlab="Raw", col = "red")
+hist(as.matrix(brainobject@data), main = "Filtered Normalized", xlab="Norm", col="blue") 
+```
+> Q. What is the new range of count values that is most common after the normalization? 
+
+The dispersion plot is for detecting the highest variable genes. The algorithm calculates the average expression and dispersion for each gene and places them into bins. A z-score is then calculated within each bin, this is for controlling the relationship between variability and average expression. These are the genes that will be used for creating the clusters. 
+
+
+```
+par(mfrow=c(1,1))
+brainobject <- FindVariableGenes(object = brainobject, mean.function = ExpMean, dispersion.function = LogVMR, x.low.cutoff = 0.0125, x.high.cutoff = 3, y.cutoff = 0.5)  #  Cut offs for displaying the variable genes. 
+```
+Counting amount of genes from the var.genes from the brainobject. 
+
+```
+length(x = brainobject@var.genes)
+```
+> Q. How many genes did we detect as highly variable in the dataset? 
+
+## Scaling
+
+Data scaling is for removing sources of variation that might not be of interst. Variation can appear from many different sources but the idea of the clustering is for the most cases to capture the biological variation. Variation due to technical noice, batch effects etc.  You can use multiple models to regress out the different variations, in the example below we are using the UMI counts to scale out depth dependend effects that were not removed in the first normalization. 
