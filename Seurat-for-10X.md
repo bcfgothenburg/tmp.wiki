@@ -78,5 +78,9 @@ raw.filt<-as.matrix(brainobject@data)
 
 Seurat uses a global scaling normalization method called LogNormalize that normalizes the gene expression measurments for each cell by the total expression, multiplies this by a scaling factor (10 000) and log transforms the results. Similair to cpm counts. 
 
+```
+brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", 
+    scale.factor = 10000)
+```
 
-
+The filtered normalized values are saved under data in the seurat object. Below we are plotting the count distributions between the filtered dataset and the normalized filtered dataset. 
