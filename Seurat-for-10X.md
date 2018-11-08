@@ -184,3 +184,48 @@ TSNEPlot(object = brainobject, do.label = T) # Add the labels to each clusters
 
 ## Cell Markers through the clusters 
 
+You can use the clusters to detect specfic cluster markers. These markers can be used as potential cell markers. There are 2 ways of extracting the markers, you can compare one cluster to the rest.
+
+```
+# Find markers of cluster 9 compared to the rest of the clusters 
+cluster9.markers <- FindMarkers(object = brainobject, ident.1 = 9, min.pct = 0.25)
+# min.pct, gene must be detected in atleast 25% in one of the two groups
+
+# Print top 5 cluster 9 markers 
+print(x = head(x = cluster9.markers, n = 5)) 
+```
+Or you can compare one cluster to another. 
+
+```
+cluster2vscluster3.markers = FindMarkers(object = brainobject, ident.1 = 2, ident.2 = 3, min.pct = 0.25)
+print(x = head(x = cluster2vscluster3.markers, n = 5)) 
+```
+You can summarize your findings by printing all cluster markers compared to the remaning cells. Here we display the top 3 most significant markers for all the clusters (with a positive foldchange).
+
+```
+brainobject.markers <- FindAllMarkers(object = brainobject, only.pos = TRUE, min.pct = 0.25, thresh.use = 0.25)
+as.data.frame(brainobject.markers %>% group_by(cluster) %>% top_n(2, avg_diff)) 
+``` 
+
+> Q. Olig1 is a marker for which cluster? What is the P-value? 
+
+Olig1 is a known marker for oligodendrocytes. Displaying the counts in a vioploin plot gives a quick overview of the amount of counts in all the different clusters. 
+
+```
+VlnPlot(object = brainobject, features.plot = "Olig1")
+```
+When you have your cell markers you can colour your tSNE by the expression of these markers. Here we plot a couple of the highest variable genes detected through the clusters. Higher expression means a darker colour.  
+
+```
+FeaturePlot(object = brainobject, features.plot = c("Pcp4", "Lhx6", "Htr3a", "Islr2", "Dok5", "Opcml", "Fabp7", "Olig1","Reln"), cols.use = c("grey", "red"), reduction.use = "tsne")
+```
+> Q. Which cluster is  Lhx6 a marker for? 
+
+Finally we can visualize the top 5 markers (based on highest difference, significant) for each cluster. The values are the filtered and normalized from the brain object. 
+
+```
+top5 <- brainobject.markers %>% group_by(cluster) %>% top_n(5, avg_diff)
+DoHeatmap(object = brainobject, genes.use = top5$gene, slim.col.label = TRUE, col.low = "blue",col.mid = "grey",col.high = "red",remove.key = TRUE)
+```
+
+> Q. What does the red color in the heatmap mean? Low expression or high expression? 
