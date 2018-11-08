@@ -10,7 +10,7 @@ To dowload Cloupe click the following [link](https://support.10xgenomics.com/sin
 
 ## Quality Control 
 
-Have a look at the summary report to display the sample quality. 
+The summary report gathers different statistics from the cell ranger pipeline. Have a look at it to display the overall sample quality. 
 
 >Q. How many reads mapped in intronic regions?  
 
@@ -20,9 +20,18 @@ Have a look at the summary report to display the sample quality.
 
 ### Loupe cell browser
 
-Load the 9K cloupe file into Loupe cell browser and answer the following following questions. 
+Loupe cell browser is a software developed by 10X. The cellranger pipeline outputs a .cloupe file that you can load into the software. Here you can perform differential expression analyses for the computed clusters. 
 
->Q. What is the difference between graph based and kmer clustering? When would you prefer one over the other? 
+Load the 9K .cloupe file into Loupe cell browser. 
+
+There are two different clustering algorithms from cellranger. The graphbased and the K-means. 
+
+The graph-based builds a sparse nearest-neighbor graph. The amount of K (neighbours) are scaled by the total amount of cells. 
+
+The K-mean clustering is instead a clustering method where the user defines the amount of K (clusters). 
+
+>Q. Mention a case were you would might want to try K-mean clustering over the graph-based. 
+
 
 >Q. Which gene is the most significant gene for cluster 1, globally when using kmer clustering? How many siginificant genes are there in this analysis when using a treshold of 0.05? 
 
