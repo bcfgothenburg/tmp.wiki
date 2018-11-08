@@ -94,7 +94,6 @@ hist(as.matrix(brainobject@data), main = "Filtered Normalized", xlab="Norm", col
 
 The dispersion plot is for detecting the highest variable genes. The algorithm calculates the average expression and dispersion for each gene and places them into bins. A z-score is then calculated within each bin, this is for controlling the relationship between variability and average expression. These are the genes that will be used for creating the clusters. 
 
-
 ```
 par(mfrow=c(1,1))
 brainobject <- FindVariableGenes(object = brainobject, mean.function = ExpMean, dispersion.function = LogVMR, x.low.cutoff = 0.0125, x.high.cutoff = 3, y.cutoff = 0.5)  #  Cut offs for displaying the variable genes. 
@@ -108,4 +107,32 @@ length(x = brainobject@var.genes)
 
 ## Scaling
 
-Data scaling is for removing sources of variation that might not be of interst. Variation can appear from many different sources but the idea of the clustering is for the most cases to capture the biological variation. Variation due to technical noice, batch effects etc.  You can use multiple models to regress out the different variations, in the example below we are using the UMI counts to scale out depth dependend effects that were not removed in the first normalization. 
+Data scaling is for removing sources of variation that are not of interest to you, this variation might be due to technical noice, batch effects etc. You can use multiple models to regress out the different variations, in the example below we are using the UMI counts to scale out depth dependend effects that were not removed in the first normalization. 
+
+```
+brainobject <- ScaleData(object = brainobject, vars.to.regress ="nUMI",display.progress = FALSE)
+```
+
+## PCA  
+
+By default the most variable genes are used, those are the genes that we detected in the FindVariableGenes step. First step is to do the PCA calculation. 
+
+```
+brainobject <- RunPCA(object = brainobject, pc.genes = brainobject@var.genes, do.print = FALSE)
+```
+Next step is to visualize the PCA. Here we are using the first 2 dimensions to plot the common PCA. 
+
+```
+PCAPlot(object = brainobject, dim.1 = 1, dim.2 = 2)
+```
+Maybe you are interested in to see which genes that pulls the highest variation in the different PCs. You can almost see these genes as biomarkers. You can get a quick overview of these by visualize them in a heatmap. 
+
+```
+PCHeatmap(object = brainobject, pc.use = 1, cells.use = 500, do.balanced = TRUE, label.columns = FALSE)
+```
+All sources of variation are not captured in PC1 or PC2, there might also be interesting variation in the remaning PCs. 
+Next step is to display the 10 most varianble genes from the first 12 PCS. 
+
+```
+PCHeatmap(object = brainobject, pc.use = 1:12, cells.use = 500, do.balanced = TRUE, label.columns = FALSE, use.full = FALSE, num.genes = 10)
+```
