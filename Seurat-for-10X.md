@@ -21,5 +21,7 @@ Set working path to directory containing the filtered_gene_bc_matrices folder
 setwd("/filtered_gene_bc_matrices")
 
 ```
+Read in the 10X data by putting the path to the mm10 folder within filter
+
 
 
