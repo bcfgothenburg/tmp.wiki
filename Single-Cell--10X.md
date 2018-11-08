@@ -2,7 +2,9 @@
 
 ### Downloads
 
-In this practical will will focus on the expression dataset from E18 mouse. The sample contains 9K brain cells. You can find the data [here](http://cf.10xgenomics.com/samples/cell-exp/2.0.1/neuron_9k/neuron_9k_cloupe.cloupe). Also download the quality control file from [here](http://cf.10xgenomics.com/samples/cell-exp/2.0.1/neuron_9k/neuron_9k_web_summary.html) 
+In this practical will will focus on the expression dataset from E18 mouse. The sample contains 9K brain-cells. You can find the data [here](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k). 
+
+Download the cloupe file (neuron_9k_cloupe.cloupe) and the quality html file (neuron_9k_web_summary.html) from [here](https://gubox.app.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca). 
 
 If you have not installed the Loupe cell browser already you can find it [here](https://support.10xgenomics.com/single-cell-gene-expression/software/downloads/latest)
 
