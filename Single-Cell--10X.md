@@ -28,7 +28,7 @@ There are two different clustering algorithms from cellranger. The graphbased an
 * The `graph-based` clustering builds a sparse nearest-neighbor graph. The amount of K (neighbours) are scaled by the total amount of cells. 
 * The `K-mean` clustering is instead a clustering method where the user defines the amount of K (clusters). 
 
->Q. Mention a case were you would might want to try K-mean clustering over the graph-based. 
+>Q. Give an example of a case were you would want to use K-mean clustering over the graph-based. 
 
 
 >Q. Which gene is the most significant gene for cluster 1, globally when using kmer clustering? How many siginificant genes are there in this analysis when using a treshold of 0.05? 
