@@ -1,4 +1,4 @@
-``## Dataset 
+## Dataset 
 
 For this analysis we will be using 9000 brain cells from E18 Mouse. You find the data [here](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k). We will be using the Gene / cell matrix filtered.  
 
@@ -27,11 +27,29 @@ Read in the 10X data by putting the path to the `mm10` folder within filtered_ge
 brain.data <- Read10X(data.dir = "filtered_gene_bc_matrices/mm10/")
 
 ```
-Have a look at the dimensions of the brain.data rawdata object. 
+Lets have a look at the dimensions of the brain.data rawdata object. 
 
 ```
 brain.data@Dim
 
 ```
 
+> Q. How many genes and cells do you have in your filtered gene matrix? 
+
+Next step is to create the seurat object. We are doing a first filtering step here were we only keep cells that have atlest 200 detected genes. For gene filtering we are keeping the genes that are found in atleast 3 cells. 
+
+```
+
+brainobject <- CreateSeuratObject(raw.data = brain.data, min.cells = 3, min.genes = 200, 
+    project = "10X_Mbrain")
+
+```
+Have a look at the created brainobject
+
+```{r}
+
+brainobject
+
+```
+> Q. How many genes and cells were removed in the importing step? 
 
