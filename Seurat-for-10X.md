@@ -12,7 +12,6 @@ Install the required packages dplyr and seurat. If you already have them install
 
 library(Seurat)
 library(dplyr)
-
 ```
 Set working path to directory containing the filtered_gene_bc_matrices folder 
 ```
@@ -25,13 +24,12 @@ Read in the 10X data by putting the path to the `mm10` folder within filtered_ge
 
 ```
 brain.data <- Read10X(data.dir = "filtered_gene_bc_matrices/mm10/")
-
 ```
+
 Lets have a look at the dimensions of the brain.data rawdata object. 
 
 ```
 brain.data@Dim
-
 ```
 
 > Q. How many genes and cells do you have in your filtered gene matrix? 
@@ -39,17 +37,13 @@ brain.data@Dim
 Next step is to create the seurat object. We are doing a first filtering step here were we only keep cells that have atlest 200 detected genes. For gene filtering we are keeping the genes that are found in atleast 3 cells. 
 
 ```
-
 brainobject <- CreateSeuratObject(raw.data = brain.data, min.cells = 3, min.genes = 200, 
     project = "10X_Mbrain")
-
 ```
 Have a look at the created brainobject
 
 ```{r}
-
 brainobject
-
 ```
 > Q. How many genes and cells were removed in the importing step? 
 
