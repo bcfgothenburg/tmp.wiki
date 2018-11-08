@@ -51,5 +51,21 @@ brainobject
 
 Here we are creating the violin plots that shows the amount of genes per cell and the umi-counts per cell. 
 
+```
+VlnPlot(object = brainobject, features.plot = c("nGene", "nUMI"), nCol = 2)
+```
+> Q. How many genes are approximately detected on average in all the cells? 
 
+Next step is to do a harsher filtering removing the cells that have a gene count of > 2 500 or < 200.  
+
+```
+brainobject <- FilterCells(object = brainobject, subset.names = "nGene", low.thresholds = 200, high.thresholds = 2500)
+```
+Lets have a look at the dimensions of the newly filtered dataset. 
+
+```
+dim(brainobject@data)
+```
+
+ 
 
