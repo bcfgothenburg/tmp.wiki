@@ -76,11 +76,10 @@ raw.filt<-as.matrix(brainobject@data)
 ```
 ## Normalization
 
-Seurat uses a global scaling normalization method called LogNormalize that normalizes the gene expression measurments for each cell by the total amount of counts in the cell, multiplies this by a scaling factor (10 000) and log transforms the results. Similair to cpm counts. 
+Seurat uses a global scaling normalization method called LogNormalize that normalizes the gene expression measurments for each cell by the total amount of counts in the cell, multiplies this by a scaling factor (10 000) and log transforms the results. This is similair to cpm counts. 
 
 ```
-brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", 
-    scale.factor = 10000)
+brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", scale.factor = 10000)
 ```
 
 The filtered normalized values are saved under data in the seurat object. Below we are plotting the count distributions between the filtered dataset and the normalized filtered dataset. 
@@ -115,7 +114,7 @@ brainobject <- ScaleData(object = brainobject, vars.to.regress ="nUMI",display.p
 
 ## PCA  
 
-Remember the PCA is a linnear algorithm. The idea is to find the first PC which captures the largest variance in the data. When that "line" is set the second PC is set to be orthogonal to the first that has the highest variance among the possible outcomes.  
+Remember that the PCA is a linear algorithm. The idea is to find the first PC which captures the largest variance in the data. When that "line" is set the second PC is set to be orthogonal to the first that has the highest variance among the possible outcomes.  
 
 By default the most variable genes are used to calculate the PCs, those are the genes that we detected in the FindVariableGenes step. 
 
@@ -159,7 +158,7 @@ PCElbowPlot(object = brainobject)
 
 ## Finding the clusters  
 
-Next step is to create the TSNE using the 15 first PCs. The resolution is a parameter that sets the granularity of the clusters. If you increse the resolution you will detect more clusters. 
+Next step is to sort the cells into clusters. Here we choose the first 15 PCs to do the calculation. The resolution is a parameter that sets the granularity of the clusters. If you increse the resolution you will detect more clusters. 
 
 ```
 brainobject <- FindClusters(object = brainobject, reduction.type = "pca", dims.use = 1:15, resolution = 0.6, print.output = 0, save.SNN = TRUE)
@@ -175,7 +174,7 @@ levels(brainobject@ident)
 
 A tSNE is similair to the PCA and is used for dimensionality reduction and visualization. But unlike the PCA the tSNE search for patterns in a non-linear style. 
 
-Next step is to plot the clusters that were detected in the FindClusters step into a tSNE. Here we display the tSNE plot for the first 15 PCs.
+Next up is to plot the clusters that were detected in the FindClusters step into a tSNE. Here we display the tSNE plot for the first 15 PCs.
 
 ```
 brainobject <- RunTSNE(object = brainobject, dims.use = 1:15, do.fast = TRUE)
@@ -194,7 +193,7 @@ cluster9.markers <- FindMarkers(object = brainobject, ident.1 = 9, min.pct = 0.2
 # Print top 5 cluster 9 markers 
 print(x = head(x = cluster9.markers, n = 5)) 
 ```
-Or you can compare one cluster to another. 
+Or you can compare one cluster to another. Below we look at the differences between cluster 2 and 3.
 
 ```
 cluster2vscluster3.markers = FindMarkers(object = brainobject, ident.1 = 2, ident.2 = 3, min.pct = 0.25)
