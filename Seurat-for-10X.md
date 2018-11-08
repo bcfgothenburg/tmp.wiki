@@ -136,3 +136,12 @@ Next step is to display the 10 most varianble genes from the first 12 PCS.
 ```
 PCHeatmap(object = brainobject, pc.use = 1:12, cells.use = 500, do.balanced = TRUE, label.columns = FALSE, use.full = FALSE, num.genes = 10)
 ```
+
+You can also save the most variable genes as a text file. Here we print the most 5 most variable genes (5 negative and 5 positive) from the first 5 PCs. 
+
+```
+PrintPCA(object = brainobject, pcs.print = 1:5, genes.print = 5, use.full = FALSE) 
+```
+
+
+
