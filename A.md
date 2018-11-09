@@ -11,6 +11,11 @@ In total, we have 96 samples (cells), these were sorted according to cell cycle 
 
 The Smart-seq2 protocol was used to generate the libraries and they were sequenced in an Illumina NextSeq500. ERCC  spike-in controls were used.
 
+You can download the required files from the [GU-box](https://gubox.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca):
+* raw_multiqc.html
+* alignment_multiqc.html
+* all.counts
+
 ## From QC to gene counts
 
 For this section you will be interpreting the results from a series of processes. Most of the tools mentioned here, run in a Unix environment and you will not be running them, however we are providing you with the code to process one sample as an example. If you want to know more on how to run these tools, you can have look [here](https://github.com/bcfgothenburg/VT18/wiki/RNAseq-II:-QC-and-data-preprocessing). 
