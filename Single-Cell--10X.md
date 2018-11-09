@@ -40,11 +40,10 @@ The lasso tool is a way to define your own clusters of interest. This might be h
 
 >Q. Which are your top 3 most significant genes you detected? Google them to see if they can be used as a marker. 
 
-Finally import the list that defines marker genes. Do a global expression analysis for the celltype *** 
-
+Finally import the file `CelltypeMarkers.csv` which contains a subset of marker genes for mouse braincells. Click your way to the gene expression and colour the expression by Cajal-Retzius cell type (Based on the marker gene reln). Use the lasso tool to caputure the cluster. Run a global expression analysis where your Cajal-Retzius cluster is compared to all the other cells. 
+ 
 >Q. Which is your highest expressed gene among your significant genes in your analysis? 
 
-## Cell Ranger R-kit 
 
 
 
