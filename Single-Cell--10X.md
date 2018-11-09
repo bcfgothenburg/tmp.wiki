@@ -10,7 +10,7 @@ To dowload the software Cloupe click the following [link](https://support.10xgen
 
 ## Quality Control 
 
-The summary report gathers different statistics from the cell ranger pipeline. Have a look at it to display the overall sample quality. 
+The summary report gathers different statistics from the cell ranger pipeline. Have a look at `neuron_9k_web_summary.html` to display the overall sample quality. 
 
 >Q. How many reads mapped in intronic regions?  
 
