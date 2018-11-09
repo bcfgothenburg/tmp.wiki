@@ -30,16 +30,18 @@ There are two different clustering algorithms from cellranger. The graphbased an
 
 >Q. Give an example of a case were you would want to use K-mean clustering over the graph-based. 
 
+>Q. Which gene is the most significant gene for cluster 1, globally when using the graph-Based clustering? How many siginificant genes are there in this analysis when using a treshold of 0.05? Hint: You can export the all genes as a csv file. 
 
->Q. Which gene is the most significant gene for cluster 1, globally when using kmer clustering? How many siginificant genes are there in this analysis when using a treshold of 0.05? 
+Maybe you know that two clusters contains two different celltypes. In that case a good idea would be to do a local comparison between these two clusters. Do a local comparison based on the graph-based clustering for cluster 1 and cluster 2. 
 
->Q. Which gene is the most significant gene when comparing cluster 1 and cluster 2 locally? 
+>Q. Which gene is the most significant gene in this comparison? 
 
-Use the lasso tool to create your own cluster of cells, any one that you find interesting and run an global analysis of your cluster. 
+The lasso tool is a way to define your own clusters of interest. This might be handy when you know that you have a certain cell type in a not very well defined cluster. Use this tool to create your own cluster of cells, any one that you find interesting and run an global analysis of your cluster. 
 
->Q. Read about your top 3 highest significant genes. Did you detect any cell markers? 
+>Q. Which are your top 3 most significant genes you detected? Google them to see if they can be used as a marker. 
 
 Finally import the list that defines marker genes. Do a global expression analysis for the celltype *** 
+
 >Q. Which is your highest expressed gene among your significant genes in your analysis? 
 
 ## Cell Ranger R-kit 
