@@ -8,7 +8,7 @@ Download the cloupe file `neuron_9k_cloupe.cloupe`, the quality html file `neuro
 
 To dowload the software Cloupe click the following [link](https://support.10xgenomics.com/single-cell-gene-expression/software/downloads/latest). 
 
-## Quality Control 
+### Quality Control 
 
 The cell-ranger pipeline is a software from 10X that performes the typical preprocessing steps to get to the counts (Quality filtering, mapping and quantification). Due to lack of time we skip these steps today and start at the analyzis of the cellranger outputs. To make sure that the dataset is of good quality the cellranger outputs a html file that summarizes the statistics. Have a look at `neuron_9k_web_summary.html` to display the overall sample quality. 
 
