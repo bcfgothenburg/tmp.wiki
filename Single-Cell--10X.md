@@ -2,7 +2,7 @@
 
 ### Dataset
 
-In this practical will will focus on the expression dataset from E18 mouse. The sample contains 9K brain-cells. You can find the data on the 10X [homepage](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k). 
+In this practical will will focus on the expression dataset from E18 mouse. The sample contains 9K brain cells. You can find the data on the 10X [homepage](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k). 
 
 Download the cloupe file `neuron_9k_cloupe.cloupe`, the quality html file `neuron_9k_web_summary.html` and the marker gene annotation `CelltypeMarkers.csv` from the [gubox](https://gubox.app.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca). 
 
@@ -38,7 +38,7 @@ By using the lasso tool you can define your own clusters of interest. This might
 
 >Q. Which are your top 3 most significant genes you detected? Google them to see if they can be used as a marker. 
 
-Finally import the file `CelltypeMarkers.csv` which contains a subset of marker genes for mouse braincells. Click your way to the gene expression and colour the expression by Cajal-Retzius cell type (Based on the marker gene reln). Use the lasso tool to caputure the cluster. Run a global expression analysis where your Cajal-Retzius cluster is compared to all the other cells. 
+Finally import the file `CelltypeMarkers.csv` which contains a subset of marker genes for mouse brain cells. Click your way to the gene expression and colour the expression by Cajal-Retzius cell type (Based on the marker gene reln). Use the lasso tool to caputure the cluster. Run a global expression analysis where your Cajal-Retzius cluster is compared to all the other cells. 
  
 >Q. Which is your highest expressed gene among your significant genes in your analysis? 
 
