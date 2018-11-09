@@ -38,7 +38,7 @@ By using the lasso tool you can define your own clusters of interest. This might
 
 >Q. Which are your top 3 most significant genes you detected? Google them to see if they can be used as a marker. 
 
-Finally import the file `CelltypeMarkers.csv` which contains a subset of marker genes for mouse brain cells. Click your way to the gene expression and colour the expression by Cajal-Retzius cell type (Based on the marker gene reln). Use the lasso tool to capture the cluster. Run a global expression analysis where your Cajal-Retzius cluster is compared to all the other cells. 
+Finally import the file `CelltypeMarkers.csv` which contains a subset of marker genes for mouse brain cells. Click your way to the gene expression and colour the expression by Cajal-Retzius cell type (Based on the marker gene reln). Use the lasso tool to capture the cluster. Run a global expression analysis where your Cajal-Retzius cluster is compared to all other cells. 
  
 >Q. Which is your highest expressed gene among your significant genes in your analysis? 
 
