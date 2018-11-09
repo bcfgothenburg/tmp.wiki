@@ -1,6 +1,6 @@
 ## Cloupe 
 
-### Downloads
+### Dataset
 
 In this practical will will focus on the expression dataset from E18 mouse. The sample contains 9K brain-cells. You can find the data on the 10X [homepage](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k). 
 
@@ -10,7 +10,7 @@ To dowload the software Cloupe click the following [link](https://support.10xgen
 
 ## Quality Control 
 
-The summary report gathers different statistics from the cell ranger pipeline. Have a look at `neuron_9k_web_summary.html` to display the overall sample quality. 
+The cell-ranger pipeline is a software from 10X that performes the typical preprocessing steps to get to the counts (Quality filtering, mapping and quantification). Due to lack of time we skip these steps today and start at the analyzis of the cellranger outputs. To make sure that the dataset is of good quality the cellranger outputs a html file that summarizes the statistics. Have a look at `neuron_9k_web_summary.html` to display the overall sample quality. 
 
 >Q. How many reads mapped in intronic regions?  
 
@@ -20,9 +20,7 @@ The summary report gathers different statistics from the cell ranger pipeline. H
 
 ### Loupe cell browser
 
-Loupe cell browser is a software developed by 10X. The cellranger pipeline outputs a .cloupe file that you can load into the software. Here you can perform differential expression analyses for the computed clusters. 
-
-Load the 9K .cloupe file into Loupe cell browser. 
+Loupe cell browser is a software that can perform differential expression analyses on precomputed clusters. The cellranger pipeline produces a .cloupe file that you can load into the software. Load the 9K .cloupe file into Loupe cell browser. 
 
 There are two different clustering algorithms from cellranger. The graphbased and the K-means. 
 * The `graph-based` clustering builds a sparse nearest-neighbor graph. The amount of K (neighbours) are scaled by the total amount of cells. 
@@ -36,7 +34,7 @@ Maybe you know that two clusters contains two different celltypes. In that case 
 
 >Q. Which gene is the most significant gene in this comparison? 
 
-The lasso tool is a way to define your own clusters of interest. This might be handy when you know that you have a certain cell type in a not very well defined cluster. Use this tool to create your own cluster of cells, any one that you find interesting and run an global analysis of your cluster. 
+By using the lasso tool you can define your own clusters of interest. This might be handy when you know that you have a certain cell type in a not very well defined cluster. Use this tool to create your own cluster of cells, any one that you find interesting and run an global analysis of your cluster. 
 
 >Q. Which are your top 3 most significant genes you detected? Google them to see if they can be used as a marker. 
 
