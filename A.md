@@ -502,8 +502,8 @@ num.cells <- nexprs(sce, byrow=TRUE)
 head(num.cells)
 
 # visualizing the average counts across cells
-smoothScatter(log10(ave.counts), num.cells, ylab="Number of cells", 
-xlab=expression(Log[10]~"average count"))
+ave.counts <- calcAverage(sce, use_size_factors=FALSE)
+smoothScatter(log10(ave.counts), num.cells, ylab="Number of cells", xlab=expression(Log[10]~"average count"))
 
 # removing genes that are not expressed in at least 5 cells
 to.keep <- num.cells > 5
