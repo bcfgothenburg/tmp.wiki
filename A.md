@@ -22,11 +22,11 @@ For this section you will be interpreting the results from a series of processes
 
 ### QC
 
-A first in any sequencing project is to check the quality of the sequencing data. 
+A first step in any sequencing project is to check the quality of the sequencing data. 
 
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program
 that generates general statistics from high throughput data (and pipelines), creating an HTML 
-report per sample. To gather all the statistics from all the samples we use [MultiQC](http://multiqc.info/), a tool that summarizes different types of analysis into a single report:
+report per sample. To gather all the statistics from all the samples, we use [MultiQC](http://multiqc.info/), a tool that summarizes different types of analysis into a single report:
 
 ```
 fastqc -o . G1_34.1.fastq
@@ -37,21 +37,21 @@ multiqc -i raw -n raw_multiqc .
 
 Open the ``raw_multiqc.html`` report in a web browser and answer the following:
 
->Q. Why are there 2 files from the same sample, for instance: S_99.1 and S_99.2? 
+>Q1. Why are there 2 files from the same sample, for instance: S_99.1 and S_99.2? 
 
->Q. Which sample has the higher amount of reads?
+>Q2. Which sample has the higher amount of reads?
 
->Q. Are there any samples labeled as "Failed" under the "Sequence Quality Histograms"? Would you keep those samples for further analysis?
+>Q3. Are there any samples labeled as "Failed" under the "Sequence Quality Histograms"? Would you keep those samples for further analysis?
 
->Q. Why do all the samples "Failed" the "Per Base Sequence Content"? 
+>Q4. Why do all the samples "Failed" the "Per Base Sequence Content"? 
 
->Q. Why do most of the samplers are labeled as "Warning" under the "Sequence Duplication Levels"?
+>Q5. Why do most of the samplers are labeled as "Warning" under the "Sequence Duplication Levels"?
 
->Q. What does having "Adapter Content" mean?
+>Q6. What does having "Adapter Content" mean?
 
 ### Filtering/trimming
 
-The next step is to filter/trim our data based on its quality. There are different tools for doing this such as [FastX](http://hannonlab.cshl.edu/fastx_toolkit/), [Trim Galore!](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/) and [PRINSEQ](http://prinseq.sourceforge.net/) among others. For this example, we used ``PRINSEQ``.
+The next step is to filter/trim our data based on its quality. There are different tools for doing this such as [FastX](http://hannonlab.cshl.edu/fastx_toolkit/), [Trim Galore!](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/) and [PRINSEQ](http://prinseq.sourceforge.net/) among others. For this example, we used ``PRINSEQ``:
 
 ```
 prinseq_lite -fastq G1_34.1.fastq -fastq2 G1_34.2.fastq \
@@ -62,13 +62,13 @@ prinseq_lite -fastq G1_34.1.fastq -fastq2 G1_34.2.fastq \
      -out_bad null \
      -out_good G1_34 
 ```
->Q. Explain how we are filtering the data, according to the expression above
+>Q7. Explain how we are filtering the data, according to the expression above
 
 ### Mapping
 
 Once you have a really nice dataset, it is time to map our reads to the reference genome. When using ERCC controls, it is common to add all these sequences to the reference genome, so we can identify these reads and use them for normalization. 
 
-There are different mappers for RNAseq data, the most common are: [Tophat](http://ccb.jhu.edu/software/tophat/index.shtml), [STAR](https://github.com/alexdobin/STAR) and [HISAT](https://ccb.jhu.edu/software/hisat2/index.shtml). For our example, ``STAR`` was used for the mapping and we used ``MultiQC`` again to compile the results. 
+There are different mappers for RNAseq data, the most common are: [Tophat](http://ccb.jhu.edu/software/tophat/index.shtml), [STAR](https://github.com/alexdobin/STAR) and [HISAT](https://ccb.jhu.edu/software/hisat2/index.shtml). For our example, ``STAR`` was used for the mapping and we used ``MultiQC`` again to compile the results:
 
 ```
 STAR --genomeDir GRCh38.90_ECCR/StarIndex_2.5.2b \
@@ -82,15 +82,13 @@ multiqc -i alignment -n alignment_multiqc .
 
 Open the ``alignment_multiqc.html`` report and answer the following:
 
->Q. What is the range of "% Aligned" reads among your samples?
+>Q8. What is the range of "% Aligned" reads among your samples?
 
->Q. What percentage of "Unmapped" reads do you have among your samples (approx)?  
-
->Q. Are there any samples we should remove due to low number of mapped reads? Which ones?
+>Q9. What percentage of "Unmapped" reads do you have among your samples (approx)?  
 
 ### Feature counts
 
-Now that we have our reads mapped to the reference genome, we need to count the amount of reads per gene. For that you can use [HTseq](http://htseq.readthedocs.io/en/master/count.html) or [featureCounts](http://bioinf.wehi.edu.au/featureCounts/), among others. These tools take a GTF file (a gene description text file) and counts the amount of reads on those regions. Here we used ``HTSeq`` and generated the ``all.counts`` file with a costume script.
+Now that we have our reads mapped to the reference genome, we need to count the amount of reads per gene. For that you can use [HTseq](http://htseq.readthedocs.io/en/master/count.html) or [featureCounts](http://bioinf.wehi.edu.au/featureCounts/), among others. These tools take a GTF file (a gene description text file) and counts the amount of reads on those regions. Here we used ``HTSeq`` and generated the ``all.counts`` file with a costume script:
 
 ```
 htseq-count -f bam -r pos -s no -m union G1_34_Aligned.sortedByCoord.out.bam Homo_sapiens.GRCh38.90.ERCC.gtf
@@ -98,9 +96,11 @@ mergeCountsRNA.pl > all.counts
 ```
 Open the ``all.counts`` file and inspect its content.
 
->Q. What are the columns and rows? 
+>Q10. What are the columns and rows? 
 
->Q. How many genes and ERCC controls are quantified?
+>Q11. How many samples(cells) we have? 
+
+>Q12. How many genes and ERCC controls are quantified?
 
 ## Data analyses 
 
@@ -131,25 +131,38 @@ require("scater")
 library("scales")
 library("scran")
 
+# In case you need to install them
+
+#if (!requireNamespace("BiocManager", quietly = TRUE))
+#    install.packages("BiocManager")
+#BiocManager::install("SingleCellExperiment", version = "3.8")
+
+#if (!requireNamespace("BiocManager", quietly = TRUE))
+#    install.packages("BiocManager")
+#BiocManager::install("scater", version = "3.8")
+
+#if (!requireNamespace("BiocManager", quietly = TRUE))
+#    install.packages("BiocManager")
+#BiocManager::install("scran", version = "3.8")
+
 ```
 
-Read the data into R.
-
-With the following code we will:
-
-* read the ``all.counts`` matrix into a variable named ``counts``
-* inpsect the data by looking at the first 5 columns and 10 rows and
-* display the dimensions the ``counts`` matrix
+Read the data into R:
 
 ```r 
 
+# read the file into a variable
 counts <- read.delim("all.counts", header=TRUE, row.names=1, as.is=TRUE)
+
+# display some lines of the variable to check the data
 head(counts[1:10,1:5])
+
+# calculating the dimensions of the variable
 dim(counts)
 
 ```
 
->Q. Do the dimensions of this matrix correspond to the numbers you got earlier, when you look at the ``all.counts`` file?
+>Q13. Do the dimensions of this matrix correspond to the numbers you got earlier, when you looked at the ``all.counts`` file?
 
 ## Data preparation
 
@@ -174,9 +187,9 @@ head(SampleNames)
 
 ```
 
->Q. How many cells do we have at each cycle phase?
+>Q14. How many cells do we have at each cycle phase?
 
-Now we need to create an ``object`` with this data so it can be properly managed by the R packages we will be using.
+Now we need to create an ``object`` with this data so it can be properly managed by the R packages we will be using:
 
 ```r
 
@@ -194,7 +207,7 @@ sce
 
 ```
 
->Q. What kind of information is it stored under the ``rownnames`` attribute? What metadata do we have (look under the ``ColData names`` attribute)
+>Q15. What kind of information is it stored under the ``rownnames`` attribute? What metadata do we have (look under the ``ColData names`` attribute)
 
 Remember that the dataset contains spike-ins, so let's track them and identify them as such:
 
@@ -202,7 +215,6 @@ Remember that the dataset contains spike-ins, so let's track them and identify t
 
 # Labelig spike-ins
 isSpike(sce, "ERCC") <- grepl("ERCC-", rownames(sce))
-
 sce
 
 ```
@@ -215,14 +227,11 @@ An indicator of cell quality is the proportion of mitochondrial reads since they
 
 # Labeling some mitochondrial genes
 isSpike(sce, "MT") <- rownames(sce) %in% c("ENSG00000198899", "ENSG00000198727", "ENSG00000198888", "ENSG00000198886", "ENSG00000212907", "ENSG00000198786", "ENSG00000198695", "ENSG00000198712", "ENSG00000198804", "ENSG00000198763", "ENSG00000228253", "ENSG00000198938", "ENSG00000198840")
-
 sce
 
 ```
 
-As you can see, the mitochondrial annotation is also under the ``spikeNames`` attribute.
-
->Q. Why do you think the mitochondrial genes are treated as a spike-in?
+As you can see, the mitochondrial annotation ``MT`` is also under the ``spikeNames`` attribute.
 
 ## QC metrics
 
@@ -231,12 +240,11 @@ With ``scater`` we can generate some general QC metrics:
 ```r
 
 sce <- calculateQCMetrics(sce, feature_controls=list(ERCC=isSpike(sce, "ERCC"), MT=isSpike(sce, "MT")))
-
 sce
 
 ```
 
->Q. How many metrics were calculated? Hint: Look under the ``colData`` attribure 
+>Q16. How many metrics were calculated? Hint: Look under the ``colData`` attribute 
 
 To display these metrics run:
 
@@ -248,15 +256,15 @@ colnames(colData(sce))
 
 ## Cell quality
 
-Now let's identify poor quality cells so we can clean out dataset. Some useful metrics include looking at:
+Now let's identify poor quality cells so we can clean out the dataset. Some useful metrics include:
 
-* Library size: This is defined as the total sum of counts across all genes. Cells with small amount of reads are a signal of failure during capture step during the library preparation. 
+* Library size: This is defined as the total sum of counts across all genes. Cells with small amount of reads are a signal of failure during the capture step in the library preparation. 
 
-* Number of detected genes: Cells with very few expressed genes/High amount of dropouts indicate a lack of transcript diversity and therfore a poor capture. 
+* Number of detected genes: Cells with very few expressed genes/High amount of dropouts indicate a lack of transcript diversity and therefore a poor capture. 
 
 * Proportion of spike-in: High proportions of spike-in indicate that endogenous RNA has been lost during processing (e.g., due to cell lysis or RNA degradation).
 
-* Proportion of MT genes: High proportions of reads in mitochondrial genes indicate the loss of cytoplasmic RNA from perforated cells. 
+* Proportion of MT genes: High proportions of  mitochondrial genes indicate the loss of cytoplasmic RNA (e.g., perforated cells).
 
 
 ```r
@@ -280,7 +288,7 @@ hist(sce$pct_counts_MT, breaks=10, xlab="Mitochondrial prop. (%)", ylab="Number 
 
 ```
 
->Q. What can you conclude from these metrics?
+>Q17. What can you conclude from these metrics?
 
 Now if we compare these metrics wih respect to the detected genes, we could identify discrepancies that may be due to technical differences, like difference between batches:
 
@@ -307,14 +315,14 @@ legend("center", legend=c("G1","G2.M","S"), fill=my.palette, border=FALSE, box.c
     
 ```
 
-Our data was sequenced in one single run, so it is difficult to assess any batch effect. However if you would have this dataset instead: ``batch.png``
+Our data was sequenced in one single run, so it is difficult to assess any batch effect. However if you would have this dataset instead: <img src="https://github.com/bcfgothenburg/HT18/blob/master/batch.png" width="50%">
 
->Q. What are your conclusions on the sample ``A.r2``?
+>Q18. What are your conclusions on the sample ``A.r2``?
 
 
 ### Cell classification
 
-Before filtering our datset, we can use ``scran`` to classify our cells into the different cell cycle phases based on the gene expression data. In general terms the package contains a pre-trained dataset of marker pairs that we can use to predict the cell phase.
+Before filtering our datset, we can use ``scran`` to classify our cells into the different cell cycle phases based on the gene expression data. In general terms, the package contains a pre-trained dataset of marker pairs that is used to predict the cell cycle phase.
 
 Let's see how our cells are classified:
 
@@ -328,6 +336,7 @@ pairs <- readRDS(system.file("exdata", "human_cycle_markers.rds", package="scran
 
 # classifying the cells
 assignments <- cyclone(sce, pairs, gene.names=rownames(sce))
+head(assignments$scores)
 
 # adding the classification to our object
 sce$phases <- assignments$phases
@@ -342,11 +351,11 @@ Cells are classified into the different phases as follows:
 * G1 phase: if the G1 score is above 0.5 and the G2/M score is below 0.5
 * G2/M phase: if the G2/M score is above 0.5 and the G1 score is below 0.5
 * S phase: if both scores are below 0.5
-* Unknown, if both scores are above 0.5
+* Unknown: if both scores are above 0.5
 
->Q. How many cells were classified to each phase? Hint: use ``table(sce$phases)``
+>Q19. How many cells were classified to each phase? Hint: use ``table(sce$phases)``
 
-To visualize the classification let's add some color:
+To assess the classification let's add some color:
 
 ```r
 
@@ -354,8 +363,8 @@ To visualize the classification let's add some color:
 plot(assignments$score$G1, assignments$score$G2M, xlab="G1 score", ylab="G2M score", pch=19 ,col=my.color)
 
 # coloring the different sections
-rect(0.5,-0.1,1.1,0.5, col= rgb(1,0,0,alpha=0.1),border=FALSE)
-rect(-0.1,0.5,0.5,1.1, col= rgb(0,0,1,alpha=0.1),border=FALSE)
+rect(0.5,-0.1,1.1,0.5, col= rgb(0,0,1,alpha=0.1),border=FALSE)
+rect(-0.1,0.5,0.5,1.1, col= rgb(1,0,0,alpha=0.1),border=FALSE)
 rect(-0.1,-0.1,0.5,0.5, col= rgb(0,1,0,alpha=0.1),border=FALSE)
 
 # adding a legend
@@ -363,7 +372,7 @@ legend(0.1,0.2, legend=c("G1","G2.M","S"), fill=my.palette, border=FALSE, box.co
 
 ```
 
->Q. How did the classifier performed?
+>Q20. How did the classifier performed?
 
 _NOTE:The classifier may not be accurate for data that are substantially different from those used in the training set, e.g., due to the use of a different protocol. In such cases, we should construct a custom classifier from our own training data!_
 
@@ -380,10 +389,10 @@ plot(rank(-colSums(counts(sce)>0)), colSums(counts(sce)>0), pch=19, xlab="Cell r
 
 ```
 
->Q. Draw a line where you think the ``shoulder`` happens. Hint: use ``abline(h=SHOULDER, col="red", lty=2)`` replace SHOULDER with the y-coordinate where you want to place the threshold.
+Draw a line where you think the ``shoulder`` happens. Hint: use ``abline(h=SHOULDER, col="red", lty=2)`` replace SHOULDER with the y-coordinate where you want to place the threshold.
 
 
-* Fraction of MT reads: As we said before high fractions of mitochondial reads might indicate damaged cells. Here we can set a threshold where the fraction of MT read appEAr to rise sharply:
+* Fraction of MT reads: As we said before high fractions of mitochondrial reads might indicate damaged cells. Here we can set a threshold where the fraction of MT reads appear to rise sharply:
 
 
 ```r
@@ -392,7 +401,7 @@ plot(rank(sce$pct_counts_MT), sce$pct_counts_MT, col=my.color, pch=19, xlab="Cel
 
 ```
 
->Q Draw a line where you consider the ``sudden rise`` happens. Hint: use ``abline(h=RISE, col="red", lty=2)`` replace RISE with the y-coordinate where you want to place the threshold. 
+Draw a line where you consider the ``sudden rise`` happens. Hint: use ``abline(h=RISE, col="red", lty=2)`` replace RISE with the y-coordinate where you want to place the threshold. 
 
 
 Now let's put the thresholds together. Remember to replace your thresholds accordingly:
@@ -404,13 +413,13 @@ plot(colSums(counts(sce)>0), sce$pct_counts_MT, xlab="Number of detected genes",
 abline(h=RISE, col="red", lty=2)
 abline(v=SHOULDER, col="red", lty=2)
 text(6000, 3, "low genes detected")
-text(8700, 6.5, "hihg MT content")
+text(8700, 6.5, "higg MT content")
 
 ```
 
->Q. How many cells would we remove with this method?
+>Q21. How many cells would you remove with your thresholds?
 
-As you could experience setting thresholds is always tricky. Another method to do this is to use the median absolute deviation (MADs) which uses the median value of each metric across cells as a refence point. Usually, cells that are more than 3 MADs below the median of a certain metric should be removed.
+As you could experience setting thresholds is always tricky. Another method to do this is to use the median absolute deviation (MADs) which uses the median value of each metric across cells as a reference point. Usually, cells that are more than 3 MADs below the median of a certain metric should be removed.
 
 ```r
 
@@ -435,17 +444,17 @@ sce
 
 ```
 
->Q. How many cells were removed? Hint: You can run this code to know how many cells failed for each metric 
+>Q22. How many cells were removed? Hint: You can run this code to know how many cells failed for each metric 
 
 ```
 data.frame(ByLibSize=sum(libsize.drop), ByFeature=sum(feature.drop), BySpike=sum(spike.drop), Remaining=sum(keep))
 ```
 
->Q. What differences do you see between both filtering strategies?-
+>Q23. What differences do you see between both filtering strategies?
 
 ## Gene-level expression metrics 
 
-Our aim here is to remove genes that donot offer any information, such as biological variance.
+Our aim here is to remove genes that do not offer any information, such as lack of biological variance.
 
 ### Highly expressed genes
 
@@ -459,46 +468,51 @@ plotHighestExprs(sce, n=20) + fontsize
 
 ```
 
->Q. Are there any mitochondrial or ribosomal genes in the top 20 expressed genes? Do you have any spike-ins? Hint: You can use [BioMart](https://www.ensembl.org/index.html) to convert the Ensembl IDs.
+>Q24. Are there any mitochondrial or ribosomal genes in the top 20 expressed genes? Do you have any spike-ins? Hint: You can use [BioMart](https://www.ensembl.org/index.html) to convert the Ensembl IDs.
 
 ### Low abundance genes
 
 Genes that have zero or near-zero counts do not conatin much information for reliable statistical testing and they increase the severity of the multiple testing correction.
 
-There are different ways to define a low-abundant gene. Here we will use the average count. In this example we are removing genes with average count less than 0:
+There are different ways to define a low-abundant gene. Here we will use the average count. In this example we are removing genes with average count equal or less than 1:
 
 ```r
 
 # calculating average counts
 ave.counts <- calcAverage(sce, use_size_factors=FALSE)
+head(ave.counts)
 
 # plotting the average counts 
 hist(log10(ave.counts), breaks=50, main="", col="skyblue", border=FALSE, xlab=expression(Log[10]~"average count"))
 
 # selecting genes to keep
 to.keep <- ave.counts >= 1
-filtered.sce <- sce[to.keep,]
+sce <- sce[to.keep,]
 summary(to.keep)
 
 ```
+>Q.25 How many genes were removed?
 
-Also, genes that are expressed in very few samples are often not interesting as they may be driven by amplification artifacts. So we remove genes that are expressed in fewer than N cells, in our case those with zero counts.
+Also, genes that are expressed in very few samples are often not interesting as they may be driven by amplification artifacts. So we remove genes that are expressed in fewer than N cells:
 
 ```r
 
 # extracting the number of cells with expressed genes
 num.cells <- nexprs(sce, byrow=TRUE)
+head(num.cells)
 
 # visualizing the average counts across cells
 smoothScatter(log10(ave.counts), num.cells, ylab="Number of cells", 
 xlab=expression(Log[10]~"average count"))
 
-# removing genes that are not expressed in any cell
-to.keep <- num.cells > 0
+# removing genes that are not expressed in at least 5 cells
+to.keep <- num.cells > 5
 sce <- sce[to.keep,]
 summary(to.keep)
 
 ```
+
+>Q.26 With how many genes will we be analyzing?
 
 ## Normalization
 
@@ -508,24 +522,37 @@ Normalization is required to eliminate cell-specific biases (capture efficiency,
 
 # computing size factors for cells
 sce <- computeSumFactors(sce)
+head(sizeFactors(sce))
+
+# plotting the size factors
+plot(sce$total_counts/1e6, sizeFactors(sce), log="xy", xlab="Library size (millions)", ylab="Size factor", col=my.color, pch=19)
+legend("topleft", legend=c("G1","G2.M","S"), fill=my.palette, border=FALSE, cex=0.9)
 
 # computing size factors for spike-in
 sce <- computeSpikeFactors(sce, type="ERCC", general.use=FALSE)
-summary(sizeFactors(sce))
 
 ```
 
-Then we use thises size facdtors to normalize our counts
+>Q27. What does a factor of 0.5932101 mean?
+
+Then we use these size factors to normalize our counts:
 
 ```r
 
 # normalizing step
 sce <- normalize(sce)
+sce
+
+# comparing counts vs logcounts
+counts(sce)[1:5,1:3]
+logcounts(sce)[1:5,1:3]
 
 ```
 
-To remove the technical noise, we need first to model it. We use the spike-ins which should not show any biological variability. Here we fit a mean-dependent trend to the spike-ins and use this as an estimate for the noise, which then is substracted from the total variance of each gene.
+Note that the ``logcounts`` are now under the ``assays`` attribute.
 
+
+To remove the technical noise, we need first to model it. We use the spike-ins which should not show any biological variability. Here we fit a mean-dependent trend to the spike-ins and use this as an estimate for the noise, which then is substracted from the total variance of each gene:
 
 ```r
 
@@ -535,12 +562,6 @@ var.fit <- trendVar(sce, parametric=TRUE, loess.args=list(span=0.3))
 # Substracting the noise
 var.out <- decomposeVar(sce, var.fit)
 head(var.out)
-
-```
-
-We then visually inspect the trend to confirm that it corresponds to the spike-in variances
-
-```r
 
 # plotting the mean log-expresion vs the variance
 plot(var.out$mean, var.out$total, pch=16, cex=0.6, xlab="Mean log-expression", ylab="Variance of log-expression")
@@ -554,7 +575,11 @@ points(var.out$mean[cur.spike], var.out$total[cur.spike], col="red", pch=16)
 
 ```
 
-Once the technical noise is modelled, we can use principal components analysis (PCA) to remove random technical noise. 
+The blue line represents the mean-dependent trend fitted to the variances of the spike-in transcripts (red). Endogenous genes are in black.
+ 
+>Q28. Does the trend corresponds to the spike-in variances?
+
+Once the technical noise is modeled, we can use principal components analysis (PCA) to remove random technical noise:
 
 ```r
 
@@ -563,6 +588,7 @@ sce <- denoisePCA(sce, technical=var.out)
 sce
 
 ```
+Note that ``PCA`` is no under the ``reducedDimNames`` attribute.
 
 The removal of batch effects is another importan step. This can be done by applying the ``removeBatchEffect()`` function from the [limma package](https://bioconductor.org/packages/release/bioc/html/limma.html), however for our example, we are not removing the batch effect since our samples were all sequenced in the same run.
 
@@ -572,16 +598,15 @@ Now it is time to visualize the relationships between cells.
 
 ### PCA
 
-We assume that cells with similar expression profiles should be located close together in a PCA plot, and far apart if they are dissimilar. 
+We assume that cells with similar expression profiles should be located close together in a PCA plot, and far apart if they are dissimilar: 
 
 ```r
 
 # plotting a PCA
-plotReducedDim(sce, use_dimred="PCA", ncomponents=3, colour_by="cycle") + fontsize
-    
+plotReducedDim(sce, use_dimred="PCA", ncomponents=3, colour_by="cycle") + fontsize    
 ```
 
->Q. Do you think there is a good separation among our cells?
+>Q29. Do you think there is a good separation among our cells?
 
 ### t-SNE
 
@@ -589,27 +614,22 @@ Another widely used approach for dimensionality reduction is the t-stochastic ne
 
 ```r
 
-# to get the same results everytime
-set.seed(100)
-
 # t-SNE with perplexity 5
+set.seed(100)
 out5 <- plotTSNE(sce, run_args=list(use_dimred="PCA", perplexity=5), colour_by="cycle") + fontsize + ggtitle("Perplexity = 5")
 
-set.seed(100)
-
 # t-SNE with perplexity 10
+set.seed(100)
 out10 <- plotTSNE(sce, run_args=list(use_dimred="PCA", perplexity=10),
     colour_by="cycle") + fontsize + ggtitle("Perplexity = 10")
 
-set.seed(100)
-
 # t-SNE with perplexity 20
+set.seed(100)
 out20 <- plotTSNE(sce, run_args=list(use_dimred="PCA", perplexity=20),
     colour_by="cycle") + fontsize + ggtitle("Perplexity = 20")
 
-set.seed(100)
-
 # t-SNE with perplexity 30
+set.seed(100)
 out30 <- plotTSNE(sce, run_args=list(use_dimred="PCA", perplexity=30),
     colour_by="cycle") + fontsize + ggtitle("Perplexity = 30")
 
@@ -618,30 +638,32 @@ multiplot(out5, out10, out20, out30, cols=2)
 
 ```
     
->Q. Which perplexity value do you think gives the best representation of the data?
+>Q30. Which perplexity value do you think gives the best representation of the data?
 
 Let's save the best t-SNE. Remember to replace the PERPLEXITY for the value that you have chossen:
 
 ```r
 
-set.seed(100)
-
 # saving the t-SNE
-sce <- runTSNE(sce, use_dimred="PCA", perplexity=30)
+set.seed(100)
+sce <- runTSNE(sce, use_dimred="PCA", perplexity=PERPLEXITY)
 reducedDimNames(sce)
 
 ```
 
 ### Difussion map
 
-This dimensionality reduction technique places cells along a continuous trajectory and is suited for visualizing graduated processes like differentiation.
+This dimensionality reduction technique places cells along a continuous trajectory and is suited for visualizing graduated processes like differentiation:
 
 ```r
 
-set.seed(100)
-
 # plotting the difussion map
+set.seed(100)
 plotDiffusionMap(sce, colour_by = "cycle")
+
+# saving the difussion map
+sce <- runDiffusionMap(sce, use_dimred="PCA")
+reducedDimNames(sce)
 
 ```
 
@@ -649,7 +671,7 @@ plotDiffusionMap(sce, colour_by = "cycle")
 
 We could identify clusters of cells based on their expression profiles, however we already have the cells clustered so we will skip this step. Just have in mind that it can be done.
 
-So let's identify genes that could help us differentiate the clusters, or in our case, the phases. These genes are called markers and they are identified by using the Welch t-test on the expression values for every gene between clusters. Usually the top differentially expressed genes are good markers candidates.
+So let's identify genes that could help us differentiate the clusters, or in our case, the phases. These genes are called markers and they are identified by using the Welch t-test on the expression values for every gene between clusters. Usually the top differentially expressed genes are good markers candidates:
 
 ```r
 
@@ -659,6 +681,7 @@ table(sce$cycle)
 # defining our clusters
 clusters<-rep(c("1","2","3"), table(sce$cycle))
 sce$cluster <- factor(clusters)
+sce
 
 # finding gene markers according to our clusters
 markers <- findMarkers(sce, clusters)
@@ -669,7 +692,7 @@ head(markers.set)
 
 ```
 
->Q. How many markers are statistically significant? Hint: Run ``table(markers.set$FDR<0.01)``
+>Q31. How many markers are statistically significant? Hint: Run ``table(markers.set$FDR<0.01)``
 
 Let's visualize the top 20 markers:
 
@@ -677,6 +700,7 @@ Let's visualize the top 20 markers:
 
 # selecting the top 20 markers
 top.markers <- rownames(markers.set)[markers.set$Top <= 20]
+top.markers
 
 # ploting a heatmap
 plotHeatmap(sce, features=top.markers, columns=order(sce$cluster), colour_columns_by="cycle", fontsize_col=5, cluster_cols=FALSE, center=TRUE, symmetric=TRUE, zlim=c(-5, 5), main="Top marker genes") 
@@ -685,9 +709,9 @@ plotHeatmap(sce, features=top.markers, columns=order(sce$cluster), colour_column
 
 Rerun the plotting, but use ``cluster_cols=TRUE``
 
->Q. Are the cells correctly clustered by phase? 
+>Q32. Are the cells correctly clustered by phase? 
 
-We can also visualize general expression patterns:
+We can also visualize general gene expression patterns:
 
 ```r
 
@@ -700,9 +724,7 @@ plotExpression(sce, rownames(sce)[top10])
 # plotting exp. profiles per phase
 plotExpression(sce, rownames(sce)[top10], colour_by = "cycle", shape_by = "cycle", exprs_values="logcounts", log2_values = TRUE , xlab="Top genes")
 ````
-
-
-Or focus on specific genes expression patterns:
+and overlay the expression of other genes:
 
 ```r
 
@@ -714,9 +736,9 @@ plotExpression(sce, rownames(sce)[head(which(rownames(sce)%in%top.markers),10)],
 
 ```
 
->Q. Visually, In which phase do the genes seem to have a higher expression?
+>Q33. Visually, in which cell cycle phase do ENSG00000144354 seem to have a higher expression? What about ENSG00000137135 ?
 
-As well as their expression per cycle:
+Or just visualize gene expression versus the cell cycle phase:
 
 ```r
 
@@ -725,7 +747,7 @@ plotExpression(sce, c("ENSG00000144354","ENSG00000137135","ENSG00000075218","ENS
 
 ```
 
->Q. Which genes can be used to distinguish between the phases?
+>Q34. Which genes can be used to distinguish between the phases?
 
 **Now you have an idea of the basic steps towards analyzing single-cell data. Remember that there are no golden standards and this is an active area of development. Before working with your data be sure to check what is out there!**
 
