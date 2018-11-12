@@ -48,7 +48,7 @@ brainobject
 
 ## Filtering
 
-Here we are creating the violin plots that shows the amount of genes per cell and the umi-counts per cell. 
+Create the `violin plots` that displays the amount of genes per cell and the umi-counts per cell. 
 
 ```r
 VlnPlot(object = brainobject, features.plot = c("nGene", "nUMI"), nCol = 2)
@@ -134,7 +134,7 @@ By default the most variable genes are used to calculate the PCs, those are the 
 ```r
 brainobject <- RunPCA(object = brainobject, pc.genes = brainobject@var.genes, do.print = FALSE)
 ```
-Next step is to visualize the PCA. Here we are using the first 2 dimensions to plot the common PCA. 
+Next step is to visualize the `PCA`. Here we are using the first 2 dimensions to plot the common `PCA`. 
 
 ```r
 PCAPlot(object = brainobject, dim.1 = 1, dim.2 = 2)
@@ -162,7 +162,7 @@ Change in the code so you print most variable genes from PC 10.
 > Q. Which are the 10 most variable genes from the PC10 (both directions)? 
 
 Seurat clusters the cells based on the PC score therefore you need to know how many PCs to use for the `tSNE` clustering. 
-You need to ask yourself how many PCs you need to capture the overall variation through the dataset. You can descide how many PCs to choose by looking at their standard deviation. You can estimate this by using the bowelplot, choosing the PCs you have before you detect a elbow in the graph. 
+You need to ask yourself how many PCs you need to capture the overall variation through the dataset. You can descide how many PCs to choose by looking at their standard deviation. You can estimate this by using the `bowelplot`, choosing the PCs you have before you detect a elbow in the graph. 
 
 ```r
 PCElbowPlot(object = brainobject) 
