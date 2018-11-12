@@ -161,7 +161,7 @@ Change in the code so you print most variable genes from PC 10.
 
 > Q. Which are the 10 most variable genes from the PC10 (both directions)? 
 
-Seurat clusters the cells based on the PC score therefore you need to know how many pcs to use for the tSNE clustering. 
+Seurat clusters the cells based on the PC score therefore you need to know how many PCs to use for the `tSNE` clustering. 
 You need to ask yourself how many PCs you need to capture the overall variation through the dataset. You can descide how many PCs to choose by looking at their standard deviation. You can estimate this by using the bowelplot, choosing the PCs you have before you detect a elbow in the graph. 
 
 ```r
@@ -196,7 +196,7 @@ TSNEPlot(object = brainobject, do.label = T) # Add the labels to each clusters
 
 ## Cell Markers through the clusters 
 
-You can use the clusters to detect specfic cluster markers. These markers can be used as potential cell markers. There are 2 ways of extracting the markers, you can compare one cluster to the rest.
+You can use the clusters to detect specfic cluster markers. These markers can be used as potential cell markers. There are two ways of extracting the markers, you can compare one cluster to the rest.
 
 ```r
 # Find markers of cluster 9 compared to the rest of the clusters 
