@@ -2,7 +2,7 @@
 
 For this analysis we will be using the 9K brain-cells [dataset](https://support.10xgenomics.com/single-cell-gene-expression/datasets/2.1.0/neuron_9k) (download needs registration) from the E18 Mouse. The data was developed by 10X. 
 
-You can download the required files from the [GU-box](https://gubox.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca). Download the compressed folder ``filtered_gene_bc_matrices.zip`` and unzip it in a folder of your choice. 
+You can download the required files from the [GU-box](https://gubox.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca). Download the compressed folder `filtered_gene_bc_matrices.zip` and unzip it in a folder of your choice. 
 
 Install the required packages `dplyr` and `seurat`. If you already have them installed it is enough to load them using the library function. 
 
@@ -17,7 +17,7 @@ Set working path to directory containing the filtered_gene_bc_matrices folder.
 ```r
 # change the path to the full path to your `filtered_gene_bc_matrices`
 
-setwd("/filtered_gene_bc_matrices")
+setwd("filtered_gene_bc_matrices/")
 
 ```
 Read in the 10X data by putting the path to the `mm10` folder within `filtered_gene_bc_matrices`
@@ -25,8 +25,7 @@ Read in the 10X data by putting the path to the `mm10` folder within `filtered_g
 ```r
 brain.data <- Read10X(data.dir = "filtered_gene_bc_matrices/mm10/")
 ```
-
-Lets have a look at the dimensions of the brain.data rawdata object. 
+Lets have a look at the dimensions of the `brain.data` rawdata object. 
 
 ```r
 brain.data@Dim
@@ -40,7 +39,7 @@ Next step is to create the seurat object. We are doing a first filtering step he
 brainobject <- CreateSeuratObject(raw.data = brain.data, min.cells = 3, min.genes = 200, 
     project = "10X_Mbrain")
 ```
-Have a look at the created brainobject
+Have a look at the created `brainobject`
 
 ```r
 brainobject
@@ -76,13 +75,13 @@ raw.filt<-as.matrix(brainobject@data)
 ```
 ## Normalization
 
-Seurat uses a global scaling normalization method called LogNormalize that normalizes the gene expression measurments for each cell by the total amount of counts in the cell, multiplies this by a scaling factor (10 000) and log transforms the results. This is similair to cpm counts. 
+Seurat uses a global scaling normalization method called `LogNormalize` that normalizes the gene expression measurments for each cell by the total amount of counts in the cell, multiply this by a scaling factor (10 000) and log transforms the results. This is similair to cpm counts. 
 
 ```r
 brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", scale.factor = 10000)
 ```
 
-The filtered normalized values are saved under data in the seurat object. Below we are plotting the count distributions between the filtered dataset and the normalized filtered dataset. 
+The filtered normalized values are saved under `data` in the seurat object. Below we are plotting the count distributions between the filtered dataset and the normalized filtered dataset. 
 
 ```r
 par(mfrow=c(1,2))
