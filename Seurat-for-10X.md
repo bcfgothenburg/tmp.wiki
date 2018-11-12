@@ -14,21 +14,21 @@ library(Seurat)
 library(dplyr)
 ```
 Set working path to directory containing the filtered_gene_bc_matrices folder.
-```
-# change the path to the full path to your filtered_gene_bc_matrices
+```r
+# change the path to the full path to your `filtered_gene_bc_matrices`
 
 setwd("/filtered_gene_bc_matrices")
 
 ```
-Read in the 10X data by putting the path to the `mm10` folder within filtered_gene_bc_matrices
+Read in the 10X data by putting the path to the `mm10` folder within `filtered_gene_bc_matrices`
 
-```
+```r
 brain.data <- Read10X(data.dir = "filtered_gene_bc_matrices/mm10/")
 ```
 
 Lets have a look at the dimensions of the brain.data rawdata object. 
 
-```
+```r
 brain.data@Dim
 ```
 
@@ -36,13 +36,13 @@ brain.data@Dim
 
 Next step is to create the seurat object. We are doing a first filtering step here were we only keep cells that have atlest 200 detected genes. For gene filtering we are keeping the genes that are found in atleast 3 cells. 
 
-```
+```r
 brainobject <- CreateSeuratObject(raw.data = brain.data, min.cells = 3, min.genes = 200, 
     project = "10X_Mbrain")
 ```
 Have a look at the created brainobject
 
-```{r}
+```r
 brainobject
 ```
 > Q. How many genes and cells were removed in the importing step? 
@@ -51,19 +51,19 @@ brainobject
 
 Here we are creating the violin plots that shows the amount of genes per cell and the umi-counts per cell. 
 
-```
+```r
 VlnPlot(object = brainobject, features.plot = c("nGene", "nUMI"), nCol = 2)
 ```
 > Q. How many genes are approximately detected on average in all the cells? 
 
 Next step is to do a harsher filtering removing the cells that have a gene count of > 2 500 or < 200.  
 
-```
+```r
 brainobject <- FilterCells(object = brainobject, subset.names = "nGene", low.thresholds = 200, high.thresholds = 2500)
 ```
 Lets have a look at the dimensions of the newly filtered dataset. 
 
-```
+```r
 dim(brainobject@data)
 ```
 
@@ -71,20 +71,20 @@ dim(brainobject@data)
 
 Saving the raw data filtered raw data as a matrix.  
 
-```
+```r
 raw.filt<-as.matrix(brainobject@data)
 ```
 ## Normalization
 
 Seurat uses a global scaling normalization method called LogNormalize that normalizes the gene expression measurments for each cell by the total amount of counts in the cell, multiplies this by a scaling factor (10 000) and log transforms the results. This is similair to cpm counts. 
 
-```
+```r
 brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", scale.factor = 10000)
 ```
 
 The filtered normalized values are saved under data in the seurat object. Below we are plotting the count distributions between the filtered dataset and the normalized filtered dataset. 
 
-```
+```r
 par(mfrow=c(1,2))
 hist(raw.filt, main="Filtered Raw", xlab="Raw", col = "red")
 hist(as.matrix(brainobject@data), main = "Filtered Normalized", xlab="Norm", col="blue") 
@@ -93,13 +93,13 @@ hist(as.matrix(brainobject@data), main = "Filtered Normalized", xlab="Norm", col
 
 The dispersion plot is for detecting the highest variable genes. The algorithm calculates the average expression and dispersion for each gene and places them into bins. A z-score is then calculated within each bin, this is for controlling the relationship between variability and average expression. These are the genes that will be used for creating the clusters. 
 
-```
+```r
 par(mfrow=c(1,1))
 brainobject <- FindVariableGenes(object = brainobject, mean.function = ExpMean, dispersion.function = LogVMR, x.low.cutoff = 0.0125, x.high.cutoff = 3, y.cutoff = 0.5)  #  Cut offs for displaying the variable genes. 
 ```
 Counting amount of genes from the var.genes from the brainobject. 
 
-```
+```r
 length(x = brainobject@var.genes)
 ```
 > Q. How many genes did we detect as highly variable in the dataset? 
@@ -108,7 +108,7 @@ length(x = brainobject@var.genes)
 
 Data scaling is for removing sources of variation that are not of interest to you, this variation might be due to technical noice, batch effects etc. You can use multiple models to regress out the different variations, in the example below we are using the UMI counts to scale out depth dependend effects that were not removed in the first normalization. 
 
-```
+```r
 brainobject <- ScaleData(object = brainobject, vars.to.regress ="nUMI",display.progress = FALSE)
 ```
 
@@ -118,29 +118,29 @@ Remember that the PCA is a linear algorithm. The idea is to find the first PC wh
 
 By default the most variable genes are used to calculate the PCs, those are the genes that we detected in the FindVariableGenes step. 
 
-```
+```r
 brainobject <- RunPCA(object = brainobject, pc.genes = brainobject@var.genes, do.print = FALSE)
 ```
 Next step is to visualize the PCA. Here we are using the first 2 dimensions to plot the common PCA. 
 
-```
+```r
 PCAPlot(object = brainobject, dim.1 = 1, dim.2 = 2)
 ```
 Maybe you are interested in to see which genes that pulls the highest variation in the different PCs. You can almost see these genes as biomarkers. You can get a quick overview of these by visualize them in a heatmap. 
 
-```
+```r
 PCHeatmap(object = brainobject, pc.use = 1, cells.use = 500, do.balanced = TRUE, label.columns = FALSE)
 ```
 All sources of variation are not captured in PC1 or PC2, there might also be interesting variation in the remaning PCs. 
 Next step is to display the 10 most varianble genes from the first 12 PCS. 
 
-```
+```r
 PCHeatmap(object = brainobject, pc.use = 1:12, cells.use = 500, do.balanced = TRUE, label.columns = FALSE, use.full = FALSE, num.genes = 10)
 ```
 
 You can also save the most variable genes as a text file. Here we print the most 5 most variable genes (5 negative and 5 positive) from the first 5 PCs. 
 
-```
+```r
 PrintPCA(object = brainobject, pcs.print = 1:5, genes.print = 5, use.full = FALSE) 
 ```
 
@@ -151,7 +151,7 @@ Change in the code so you print most variable genes from PC 10.
 Seurat clusters the cells based on the PC score therefore you need to know how many pcs to use for the tSNE clustering. 
 You need to ask yourself how many PCs you need to capture the overall variation through the dataset. You can descide how many PCs to choose by looking at their standard deviation. You can estimate this by using the bowelplot, choosing the PCs you have before you detect a elbow in the graph. 
 
-```
+```r
 PCElbowPlot(object = brainobject) 
 ```
 > Q. How many PCs would you use throughout the rest of the clustering analysis? 
@@ -160,12 +160,12 @@ PCElbowPlot(object = brainobject)
 
 Next step is to sort the cells into clusters. Here we choose the first 15 PCs to do the calculation. The resolution is a parameter that sets the granularity of the clusters. If you increse the resolution you will detect more clusters. 
 
-```
+```r
 brainobject <- FindClusters(object = brainobject, reduction.type = "pca", dims.use = 1:15, resolution = 0.6, print.output = 0, save.SNN = TRUE)
 ```
 Your clusters are saved in the brainobject where every cell is sorted into a cluster. By using the level function in R you can display the different groups within the brainobject identity.  
 
-```
+```r
 levels(brainobject@ident)
 ```
 > Q. How many clusters did you find? 
@@ -176,7 +176,7 @@ A tSNE is similair to the PCA and is used for dimensionality reduction and visua
 
 Next up is to plot the clusters that were detected in the FindClusters step into a tSNE. Here we display the tSNE plot for the first 15 PCs.
 
-```
+```r
 brainobject <- RunTSNE(object = brainobject, dims.use = 1:15, do.fast = TRUE)
 TSNEPlot(object = brainobject, do.label = T) # Add the labels to each clusters
 ```
@@ -185,7 +185,7 @@ TSNEPlot(object = brainobject, do.label = T) # Add the labels to each clusters
 
 You can use the clusters to detect specfic cluster markers. These markers can be used as potential cell markers. There are 2 ways of extracting the markers, you can compare one cluster to the rest.
 
-```
+```r
 # Find markers of cluster 9 compared to the rest of the clusters 
 cluster9.markers <- FindMarkers(object = brainobject, ident.1 = 9, min.pct = 0.25)
 # min.pct, gene must be detected in atleast 25% in one of the two groups
@@ -195,13 +195,13 @@ print(x = head(x = cluster9.markers, n = 5))
 ```
 Or you can compare one cluster to another. Below we look at the differences between cluster 2 and 3.
 
-```
+```r
 cluster2vscluster3.markers = FindMarkers(object = brainobject, ident.1 = 2, ident.2 = 3, min.pct = 0.25)
 print(x = head(x = cluster2vscluster3.markers, n = 5)) 
 ```
 You can summarize your findings by printing all cluster markers compared to the remaning cells. Here we display the top 3 most significant markers for all the clusters (with a positive foldchange).
 
-```
+```r
 brainobject.markers <- FindAllMarkers(object = brainobject, only.pos = TRUE, min.pct = 0.25, thresh.use = 0.25)
 as.data.frame(brainobject.markers %>% group_by(cluster) %>% top_n(2, avg_diff)) 
 ``` 
@@ -210,19 +210,19 @@ as.data.frame(brainobject.markers %>% group_by(cluster) %>% top_n(2, avg_diff))
 
 Olig1 is a known marker for oligodendrocytes. Displaying the counts in a vioploin plot gives a quick overview of the amount of counts (normalized) in all the different clusters. 
 
-```
+```r
 VlnPlot(object = brainobject, features.plot = "Olig1")
 ```
 When you have your cell markers you can colour your tSNE by the expression of these markers. Here we plot a couple of the highest variable genes detected through the clusters. Higher expression means a darker colour.  
 
-```
+```r
 FeaturePlot(object = brainobject, features.plot = c("Pcp4", "Lhx6", "Htr3a", "Islr2", "Dok5", "Opcml", "Fabp7", "Olig1","Reln"), cols.use = c("grey", "red"), reduction.use = "tsne")
 ```
 > Q. Which cluster is  Lhx6 a marker for? 
 
 Finally we can visualize the top 5 markers (based on highest difference, significant) for each cluster. The values are the filtered and normalized from the brain object. 
 
-```
+```r
 top5 <- brainobject.markers %>% group_by(cluster) %>% top_n(5, avg_diff)
 DoHeatmap(object = brainobject, genes.use = top5$gene, slim.col.label = TRUE, col.low = "blue",col.mid = "grey",col.high = "red",remove.key = TRUE)
 ```
