@@ -72,6 +72,7 @@ Saving the raw data filtered raw data as a matrix.
 
 ```r
 raw.filt<-as.matrix(brainobject@data)
+row.names(raw.filt)<-row.names(brainobject@data)
 ```
 ## Normalization
 
@@ -79,14 +80,29 @@ Seurat uses a global scaling normalization method called `LogNormalize` that nor
 
 ```r
 brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", scale.factor = 10000)
+
+# Saving the normalized values to a matrix
+Normalized<-as.matrix(brainobject@data)
+row.names(Normalized)<-row.names(brainobject@data)
+
 ```
 
-The filtered normalized values are saved under `data` in the seurat object. Below we are plotting the count distributions between the filtered dataset and the normalized filtered dataset. 
+The filtered normalized values are saved under `data` in the seurat object. Have a look at the first 5 genes from the 5 first cells, raw counts vs Normalized counts.
+
+```r
+raw.filt[c(1:5),c(1:5)]
+Normalized[c(1:5),c(1:5)]
+
+```
+
+
+
+It is important to make sure that your normalized data follows the correct distribution for the suggested statistical test. You can rapidly investigate this by using a histogram. Let´s plot the change of the distribution between the raw counts and the normalized counts. 
 
 ```r
 par(mfrow=c(1,2))
 hist(raw.filt, main="Filtered Raw", xlab="Raw", col = "red")
-hist(as.matrix(brainobject@data), main = "Filtered Normalized", xlab="Norm", col="blue") 
+hist(Normalized, main = "Filtered Normalized", xlab="Norm", col="blue") 
 ```
 > Q. What is the new range of count values that is most common after the normalization? 
 
@@ -94,9 +110,9 @@ The dispersion plot is for detecting the highest variable genes. The algorithm c
 
 ```r
 par(mfrow=c(1,1))
-brainobject <- FindVariableGenes(object = brainobject, mean.function = ExpMean, dispersion.function = LogVMR, x.low.cutoff = 0.0125, x.high.cutoff = 3, y.cutoff = 0.5)  #  Cut offs for displaying the variable genes. 
+brainobject <- FindVariableGenes(object = brainobject, mean.function = ExpMean, dispersion.function = LogVMR, x.low.cutoff = 0.0125, x.high.cutoff = 3, y.cutoff = 0.5)  
 ```
-Counting amount of genes from the var.genes from the brainobject. 
+Count the amount of genes from the `var.genes` from the `brainobject`. 
 
 ```r
 length(x = brainobject@var.genes)
@@ -105,7 +121,7 @@ length(x = brainobject@var.genes)
 
 ## Scaling
 
-Data scaling is for removing sources of variation that are not of interest to you, this variation might be due to technical noice, batch effects etc. You can use multiple models to regress out the different variations, in the example below we are using the UMI counts to scale out depth dependend effects that were not removed in the first normalization. 
+`Data scaling` is for removing sources of variation that are not of interest to you, this variation might be due to technical noice, batch effects etc. You can use multiple models to regress out the different variations, in the example below we are using the UMI counts to scale out depth dependend effects that were not removed in the first normalization. 
 
 ```r
 brainobject <- ScaleData(object = brainobject, vars.to.regress ="nUMI",display.progress = FALSE)
@@ -113,9 +129,9 @@ brainobject <- ScaleData(object = brainobject, vars.to.regress ="nUMI",display.p
 
 ## PCA  
 
-Remember that the PCA is a linear algorithm. The idea is to find the first PC which captures the largest variance in the data. When that "line" is set the second PC is set to be orthogonal to the first that has the highest variance among the possible outcomes.  
+Remember that the `PCA` is a linear algorithm. The idea is to find the first PC which captures the largest variance in the data. When that "dimension" is set the second PC is set to be orthogonal to the first that has the highest variance among the possible outcomes.  
 
-By default the most variable genes are used to calculate the PCs, those are the genes that we detected in the FindVariableGenes step. 
+By default the most variable genes are used to calculate the PCs, those are the genes that we detected in the `FindVariableGenes` step. 
 
 ```r
 brainobject <- RunPCA(object = brainobject, pc.genes = brainobject@var.genes, do.print = FALSE)
@@ -125,7 +141,7 @@ Next step is to visualize the PCA. Here we are using the first 2 dimensions to p
 ```r
 PCAPlot(object = brainobject, dim.1 = 1, dim.2 = 2)
 ```
-Maybe you are interested in to see which genes that pulls the highest variation in the different PCs. You can almost see these genes as biomarkers. You can get a quick overview of these by visualize them in a heatmap. 
+Maybe you are interested in seeing which genes that pulls the highest variation in the different PCs. You can almost group these genes as biomarkers. You can get a quick overview of these by visualize them in a `heatmap`. 
 
 ```r
 PCHeatmap(object = brainobject, pc.use = 1, cells.use = 500, do.balanced = TRUE, label.columns = FALSE)
@@ -171,9 +187,9 @@ levels(brainobject@ident)
 
 ## tSNE
 
-A tSNE is similair to the PCA and is used for dimensionality reduction and visualization. But unlike the PCA the tSNE search for patterns in a non-linear style. 
+A `tSNE` is similair to the `PCA` and is used for dimensionality reduction and visualization. But unlike the PCA the tSNE search for patterns in a non-linear style. 
 
-Next up is to plot the clusters that were detected in the FindClusters step into a tSNE. Here we display the tSNE plot for the first 15 PCs.
+Next up is to plot the clusters that were detected in the `FindClusters` step into a `tSNE`. Lets display the `tSNE` plot for the first 15 PCs.
 
 ```r
 brainobject <- RunTSNE(object = brainobject, dims.use = 1:15, do.fast = TRUE)
@@ -198,7 +214,7 @@ Or you can compare one cluster to another. Below we look at the differences betw
 cluster2vscluster3.markers = FindMarkers(object = brainobject, ident.1 = 2, ident.2 = 3, min.pct = 0.25)
 print(x = head(x = cluster2vscluster3.markers, n = 5)) 
 ```
-You can summarize your findings by printing all cluster markers compared to the remaning cells. Here we display the top 3 most significant markers for all the clusters (with a positive foldchange).
+You can summarize your findings by printing all cluster markers compared to the remaning cells. Here we display the top 3 most significant markers for all the clusters (with a positive foldchange). Note: This code takes some time to run. 
 
 ```r
 brainobject.markers <- FindAllMarkers(object = brainobject, only.pos = TRUE, min.pct = 0.25, thresh.use = 0.25)
@@ -207,19 +223,19 @@ as.data.frame(brainobject.markers %>% group_by(cluster) %>% top_n(2, avg_diff))
 
 > Q. Olig1 is a marker for which cluster? What is the P-value? 
 
-Olig1 is a known marker for oligodendrocytes. Displaying the counts in a vioploin plot gives a quick overview of the amount of counts (normalized) in all the different clusters. 
+Olig1 is a known marker for oligodendrocytes. Displaying the counts in a `vioploin plot` gives a quick overview of the amount of counts (normalized) in all the different clusters. 
 
 ```r
 VlnPlot(object = brainobject, features.plot = "Olig1")
 ```
-When you have your cell markers you can colour your tSNE by the expression of these markers. Here we plot a couple of the highest variable genes detected through the clusters. Higher expression means a darker colour.  
+When you have your cell markers you can colour your tSNE by the expression of these markers. Here we plot a couple of the highest variable genes detected throughout the clusters. Higher expression means a darker colour.  
 
 ```r
 FeaturePlot(object = brainobject, features.plot = c("Pcp4", "Lhx6", "Htr3a", "Islr2", "Dok5", "Opcml", "Fabp7", "Olig1","Reln"), cols.use = c("grey", "red"), reduction.use = "tsne")
 ```
 > Q. Which cluster is  Lhx6 a marker for? 
 
-Finally we can visualize the top 5 markers (based on highest difference, significant) for each cluster. The values are the filtered and normalized from the brain object. 
+Finally we can visualize the top 5 markers (based on highest difference, significant) for each cluster. The values are filtered and normalized from the brain object. 
 
 ```r
 top5 <- brainobject.markers %>% group_by(cluster) %>% top_n(5, avg_diff)
