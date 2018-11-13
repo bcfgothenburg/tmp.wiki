@@ -25,7 +25,7 @@ Read in the 10X data by putting the path to the `mm10` folder within `filtered_g
 ```r
 brain.data <- Read10X(data.dir = "filtered_gene_bc_matrices/mm10/")
 ```
-Lets have a look at the dimensions of the `rawdata` from the `brain.data object`.  
+Have a look at the dimensions of the `rawdata` from the `brain.data object`.  
 
 ```r
 brain.data@Dim
@@ -76,7 +76,7 @@ row.names(raw.filt)<-row.names(brainobject@data)
 ```
 ## Normalization
 
-Seurat uses a global scaling normalization method called `LogNormalize` that normalizes the gene expression measurments for each cell by the total amount of counts in the cell, multiply this by a scaling factor (10 000) and log transforms the results. This is similair to `cpm`. 
+Seurat uses a global scaling normalization method called `LogNormalize` that normalizes the gene expression measurements for each cell by the total amount of counts in the cell, multiply this by a scaling factor (10 000) and log transforms the results. This is similair to `cpm`. 
 
 ```r
 brainobject<-NormalizeData(object = brainobject, normalization.method = "LogNormalize", scale.factor = 10000)
@@ -87,7 +87,7 @@ row.names(Normalized)<-row.names(brainobject@data)
 
 ```
 
-The filtered normalized values are saved under `data` in the `seurat object`. Have a look at the first 5 genes from the 5 first cells, raw counts vs Normalized counts.
+The filtered normalized values are saved under `data` in the `seurat object`. Have a look at the first 5 genes from the 5 first cells, raw counts vs normalized counts.
 
 ```r
 raw.filt[c(1:5),c(1:5)]
