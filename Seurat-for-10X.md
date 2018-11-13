@@ -233,10 +233,10 @@ FeaturePlot(object = brainobject, features.plot = c("Pcp4", "Lhx6", "Htr3a", "Is
 ```
 > Q. Which cluster is  Lhx6 a marker for? 
 
-Finally we can visualize the top 5 markers (based on highest difference, significant) for each cluster. The values are filtered and normalized from the `brain object`. 
+Finally we can visualize the top 5 markers (based on highest logfoldchange, significant) for each cluster. The values are filtered and normalized from the `brain object`. 
 
 ```r
-top5 <- brainobject.markers %>% group_by(cluster) %>% top_n(5, avg_diff)
+top5 <- brainobject.markers %>% group_by(cluster) %>% top_n(5, avg_logFC)
 DoHeatmap(object = brainobject, genes.use = top5$gene, slim.col.label = TRUE, col.low = "blue",col.mid = "grey",col.high = "red",remove.key = TRUE)
 ```
 
