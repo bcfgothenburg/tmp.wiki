@@ -216,7 +216,7 @@ You can summarize your findings by printing all cluster markers compared to the 
 
 ```r
 brainobject.markers <- FindAllMarkers(object = brainobject, only.pos = TRUE, min.pct = 0.25, thresh.use = 0.25)
-as.data.frame(brainobject.markers %>% group_by(cluster) %>% top_n(2, avg_diff)) 
+as.data.frame(brainobject.markers %>% group_by(cluster) %>% top_n(2, avg_logFC)) 
 ``` 
 
 > Q. Olig1 is a marker for which cluster? What is the P-value? 
