@@ -34,7 +34,15 @@ grep ">" ncbi_genome_viruses.fasta  | grep corona -i | grep human -i | grep geno
 3
 -->
 
-* Build the database using ``makeblastdb``. If you type ``makeblastdb -h`` you will get information on all the flags you can use. For our case, use ``-in``, ``-input_type``, ``-dbtype``, ``-parse_seqids`` and ``-out ncbi_genome_viruses_db``. 
+* Build the database using ``makeblastdb``. If you type ``makeblastdb -h`` you will get information on all the flags you can use. For our case, use:
+
+```
+  -in            input_file                         
+  -input_type    type
+  -dbtype        molecule_type
+  -parse_seqids
+  -out           ncbi_genome_viruses_db
+```
 
 <!--
 makeblastdb -in ncbi_genome_viruses.fasta -input_type fasta -dbtype nucl -out ncbi_genome_viruses_db -parse_seqids
@@ -43,13 +51,35 @@ makeblastdb -in ncbi_genome_viruses.fasta -input_type fasta -dbtype nucl -out nc
 
 Now, let's check if there are homologous sequences of the ``human spike protein`` in our virus database. There are different flavors of ``blast``: blastn, blastx, blastp and tblastn (Check the [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) webpage to read about the programs). For this exercise we will use ``tblastn``. 
 
-Run ``tblastn`` using ``-db``, ``-query`` and ``-out P59594.blastout``. Remember that you can type tblastn -h to check the different flags.
+Run ``tblastn`` using: 
+```
+   -db       database_name
+   -query    input_file
+   -out      P59594.blastout
+```
+
+Remember that you can type ``tblastn -h`` to check the different flags.
 
 <!--
 tblastn -db ncbi_genome_viruses_db -query P59594.fasta -out P59594.blastout
 -->
 
-Inspect ``P59594.blastout``. You will see it is the same report format if you would use the web application. However this is a difficult format if you would like to automate a process. Rerun your command adding ``-outfmt 6`` and save the output as ``P59594.tab.blastout``. The column names are: ``1-qaccver``, ``2-saccver``, ``3-pident``, ``4-length``, ``5-mismatch``, ``6-gapopen``, ``7-qstart``, ``8-qend``, ``9-sstart``, ``10-send``, ``11-evalue`` and ``12-bitscore``. To understand what they mean, you can either google about this format or read the help of ``tblastn``.
+Inspect ``P59594.blastout``. You will see it is the same report format if you would use the web application. However this is a difficult format if you would like to automate a process. Rerun your command adding ``-outfmt 6`` and save the output as ``P59594.tab.blastout``. The column names are: 
+
+```
+   1  qaccver   means Query accesion.version
+   2  saccver   means Subject accession.version
+   3  pident    means Percentage of identical matches
+   4  length    means Alignment length
+   5  mismatch  means Number of mismatches
+   6  gapopen   means Number of gap openings
+   7  qstart    means Start of alignment in query
+   8  qend      means End of alignment in query
+   9  sstart    means Start of alignment in subject
+   10 send      means End of alignment in subject
+   11 evalue    means Expect value
+   12 bitscore  means Bit score
+```
 
 Usually hits with E-values lower than 0.001 show good degree of similarity while hits with higher E-values show distant phylogenetic relationship.
 
@@ -59,7 +89,14 @@ Usually hits with E-values lower than 0.001 show good degree of similarity while
 57
 -->
 
-Let´s extract the sequences. As an example, take the first identifier of your blast table and run ``blastdbcmd``, a tool to extract sequences from a BLAST database. Use ``-db``, ``-dbtype``, ``-entry`` and ``-range``
+Let´s extract the sequences. As an example, take the first identifier of your blast table and run ``blastdbcmd``, a tool to extract sequences from a BLAST database. Use:
+
+```
+  -db       dbname
+  -dbtype   molecule_type
+  -entry    sequence_identifier
+  -range    numbers
+```
  
 <!--
 blastdbcmd -db ncbi_genome_viruses_db -dbtype nucl -entry NC_007803.1 -range 21492-25256
@@ -98,17 +135,17 @@ make install
 ```
 Have a look under the ``bin`` directoy, you should see ``meme`` as an executable program along with other programs.
 
-* Open your ~/.bash_profile with a text editor and add the following line, so you can run meme via commandline:
+* Open your ``~/.bash_profile`` with a text editor and add the following line, so you can run ``meme`` via commandline:
 
 ```
 export PATH=/home/path_to/meme_installation/bin:/home/path_to/meme_installation/libexec/meme-5.3.3:$PATH
 ```
-* Execute your this command with:
+* Run this command to update your ``~/.bash_profile``:
 ```
 source ~/.bash_profile
 ```
 
-Now you can run meme with default parameters to identify possible motifs in ``P59594_hits.fasta``.
+Now you can run ``meme`` with default parameters to identify possible motifs in ``P59594_hits.fasta``.
 
 <!--
 meme P59594_hits.fasta 
