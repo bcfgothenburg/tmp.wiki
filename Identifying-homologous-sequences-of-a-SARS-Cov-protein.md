@@ -2,7 +2,12 @@
 <hr>
 
 
-**Here we will extract homologous sequences to the spike protein of the coronavirus and identify possible sequence motifs.**
+**Here we will extract homologous sequences of the coronavirus spike protein and identify possible sequence motifs.**
+
+
+***
+![Motif](https://github.com/bcfgothenburg/VT21/blob/main/motif.png)
+***
 
 SARS-CoV carries the _S_ gene which encodes for the spike glycoprotein responsible for the fusion of the virus membrane with the host membrane. Download the protein from the Uniprot database, using this link: https://www.uniprot.org/uniprot/P59594.fasta. _Note:_ You can use ``wget``
 
@@ -11,13 +16,15 @@ SARS-CoV carries the _S_ gene which encodes for the spike glycoprotein responsib
 <!--more P59594.fasta  | grep -v ">" | fold -1  |cat -n | tail-->
 
 
-To investigate if we can find homologous sequences in other organisms, we will be using [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi), a tool that finds regions of similarity between biological sequences. 
+To investigate if we can find homologous sequences in other organisms, we will be using [BLAST+ executables](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download), a suite of command-line tools to run BLAST in the command line. This allows users to perform BLAST searches on their own server without size, volume and database restrictions. And it can be integrated directly into workflows.
+
+
 
 The first step is to set up the database where we will be searching for our protein:
 * Create a ``db`` directory
+* Go into the directory
 * Download the nucleotide virus database from the NCBI, use ``ftp://ftp.ncbi.nlm.nih.gov/genomes/Viruses/all.fna.tar.gz`` and ``wget``
-* Go to the ``db`` directory and extract the data. 
-     * To avoid changing directory, you can use ``-C db`` in your ``tar`` command, this will change to the directory before performing any operations (one less command!)
+* Extract the data 
 
 Have a look at the data. As you see, each organism is downloaded separately (one directory per organism) 
 
@@ -34,7 +41,7 @@ grep ">" ncbi_genome_viruses.fasta  | grep corona -i | grep human -i | grep geno
 3
 -->
 
-* Build the database using ``makeblastdb``. If you type ``makeblastdb -h`` you will get information on all the flags you can use. For our case, use:
+* Build the database using ``makeblastdb``, one of the tools from BLAST+ that produces BLAST databases from FASTA files. If you type ``makeblastdb -h`` you will get information on all the flags you can use. For this exercise, use the following flags with the correct parameters:
 
 ```
   -in            input_file                         
@@ -49,22 +56,26 @@ makeblastdb -in ncbi_genome_viruses.fasta -input_type fasta -dbtype nucl -out nc
 -->
 
 
-Now, let's check if there are homologous sequences of the ``human spike protein`` in our virus database. There are different flavors of ``blast``: blastn, blastx, blastp and tblastn (Check the [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) webpage to read about the programs). For this exercise we will use ``tblastn``. 
 
-Run ``tblastn`` using: 
+Now, let's check if there are homologous sequences of the ``human spike protein`` in our virus database. ``blast`` is a tool that finds regions of similarity between biological sequences and there are different flavors: blastn, blastx, blastp and tblastn (check the [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) webpage to read about the programs). We will be using ``tblastn``, run it using: 
+
 ```
    -db       database_name
    -query    input_file
    -out      P59594.blastout
 ```
 
-Remember that you can type ``tblastn -h`` to check the different flags.
+Remember that you can type ``tblastn -h`` to check the different flags and you can add other thresholds if you want.
 
 <!--
 tblastn -db ncbi_genome_viruses_db -query P59594.fasta -out P59594.blastout
 -->
 
-Inspect ``P59594.blastout``. You will see it is the same report format if you would use the web application. However this is a difficult format if you would like to automate a process. Rerun your command adding ``-outfmt 6`` and save the output as ``P59594.tab.blastout``. The column names are: 
+Inspect ``P59594.blastout``. You will see it is the same report format if you would use the web application. 
+
+>**Q3. From which organisms are the best hits? Are the sequences with high E-values coronaviruses?**
+
+This is a difficult format if you would like to automate a process. Rerun your command adding ``-outfmt 6`` and save the output as ``P59594.tab.blastout``. The column names are: 
 
 ```
    1  qaccver   means Query accesion.version
@@ -81,12 +92,14 @@ Inspect ``P59594.blastout``. You will see it is the same report format if you wo
    12 bitscore  means Bit score
 ```
 
-Usually hits with E-values lower than 0.001 show good degree of similarity while hits with higher E-values show distant phylogenetic relationship.
+Usually hits with E-values less than 0.001 show good degree of similarity while hits with greater E-values show a distant phylogenetic relationship.
 
->**Q3. How many sequences have E-value larger than 0.001?**
+>**Q4. How many sequences have E-value equal or greater than 0.001?. Comparing the length of our protein (see Q1) to the alignment length of the hits we found, what is the range (in percentage) of the hits with E-value less than 0.001?**
 <!--
  more P59594.tab.blastout | awk '$11<=0.001{print $0}' | wc -l
 57
+more P59594.tab.blastout    | awk '$11>0.001 {print 100*$4/1255,$0}'| cut -f1| sort -n
+4.54183 to 8.5259 
 -->
 
 Let´s extract the sequences. As an example, take the first identifier of your blast table and run ``blastdbcmd``, a tool to extract sequences from a BLAST database. Use:
@@ -112,9 +125,7 @@ more P59594.tab.blastout    | awk '{print $2,$9"-"$10}'  > hits.range
 -->
 
 
->**Q4. Are the sequences with high E-values coronavirus?**
-
-First we need to install [MEME](https://meme-suite.org/meme/index.html), a software tool for finding patterns in sequences.
+Now, let´s find some motifs. First we need to install [MEME](https://meme-suite.org/meme/index.html), a software tool for finding patterns in sequences.
 
 * Download and untar the software from ``https://meme-suite.org/meme/meme-software/5.3.3/meme-5.3.3.tar.gz``
 <!--
@@ -135,12 +146,13 @@ make install
 ```
 Have a look under the ``bin`` directoy, you should see ``meme`` as an executable program along with other programs.
 
-* Open your ``~/.bash_profile`` with a text editor and add the following line, so you can run ``meme`` via commandline:
+* To run ``meme`` via the command line without having to type the absolute path, open your ``~/.bash_profile`` with a text editor and add the following line (don´t forget to add the correct path):
 
 ```
 export PATH=/home/path_to/meme_installation/bin:/home/path_to/meme_installation/libexec/meme-5.3.3:$PATH
 ```
-* Run this command to update your ``~/.bash_profile``:
+* Save the document and close it
+* Run this command to excute the ``export`` command you just added:
 ```
 source ~/.bash_profile
 ```
